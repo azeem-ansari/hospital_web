@@ -1,0 +1,709 @@
+[
+  {
+    "slug": "dr-arvind-mehrotra",
+    "name": "Dr. Arvind Mehrotra",
+    "gender": "male",
+    "designation": "Director & Head, Cardiology",
+    "qualifications": ["MBBS", "MD (Medicine)", "DM (Cardiology)", "FACC"],
+    "experienceYears": 26,
+    "languages": ["English", "Hindi"],
+    "specialities": ["cardiology"],
+    "branches": ["hazratganj-lucknow", "gomti-nagar-lucknow"],
+    "schedule": [
+      {
+        "branch": "hazratganj-lucknow",
+        "days": ["mon", "tue", "wed", "thu", "fri"],
+        "start": "10:00",
+        "end": "14:00"
+      },
+      { "branch": "gomti-nagar-lucknow", "days": ["sat"], "start": "10:00", "end": "13:00" }
+    ],
+    "bio": [
+      "Dr. Mehrotra has performed more than 12,000 angioplasties and leads the hospital's 24 × 7 heart-attack programme.",
+      "He has a special interest in complex coronary interventions and preventive cardiology, and mentors young cardiologists across the region."
+    ],
+    "expertise": [
+      "Complex angioplasty",
+      "Primary angioplasty for heart attack",
+      "Heart failure management",
+      "Preventive cardiology"
+    ],
+    "consultationFee": 1200,
+    "featured": true
+  },
+  {
+    "slug": "dr-sunita-rao",
+    "name": "Dr. Sunita Rao",
+    "gender": "female",
+    "designation": "Senior Consultant, Interventional Cardiology",
+    "qualifications": ["MBBS", "MD (Medicine)", "DM (Cardiology)"],
+    "experienceYears": 15,
+    "languages": ["English", "Hindi", "Telugu"],
+    "specialities": ["cardiology"],
+    "branches": ["sigra-varanasi"],
+    "schedule": [
+      {
+        "branch": "sigra-varanasi",
+        "days": ["mon", "tue", "wed", "thu", "fri", "sat"],
+        "start": "11:00",
+        "end": "16:00"
+      }
+    ],
+    "bio": [
+      "Dr. Rao specialises in coronary and structural heart interventions, and set up the cath lab at our Varanasi hospital.",
+      "She is known for patient education on heart disease in women, which often shows different symptoms."
+    ],
+    "expertise": [
+      "Coronary angioplasty",
+      "Women's heart health",
+      "Echocardiography",
+      "Pacemaker implantation"
+    ],
+    "consultationFee": 900
+  },
+  {
+    "slug": "dr-rajeev-khanna",
+    "name": "Dr. Rajeev Khanna",
+    "gender": "male",
+    "designation": "Head, Neurosciences",
+    "qualifications": ["MBBS", "MS (General Surgery)", "MCh (Neurosurgery)"],
+    "experienceYears": 22,
+    "languages": ["English", "Hindi", "Punjabi"],
+    "specialities": ["neurology"],
+    "branches": ["hazratganj-lucknow"],
+    "schedule": [
+      {
+        "branch": "hazratganj-lucknow",
+        "days": ["mon", "wed", "fri"],
+        "start": "09:30",
+        "end": "13:30"
+      },
+      { "branch": "hazratganj-lucknow", "days": ["sat"], "start": "10:00", "end": "12:00" }
+    ],
+    "bio": [
+      "Dr. Khanna is a neurosurgeon with wide experience in brain tumour and complex spine surgery using neuro-navigation.",
+      "He leads the hospital's stroke-ready team and its neuro-ICU."
+    ],
+    "expertise": [
+      "Brain tumour surgery",
+      "Minimally invasive spine surgery",
+      "Head injury management",
+      "Stroke intervention"
+    ],
+    "consultationFee": 1200,
+    "featured": true
+  },
+  {
+    "slug": "dr-meera-iyer",
+    "name": "Dr. Meera Iyer",
+    "gender": "female",
+    "designation": "Consultant Neurologist",
+    "qualifications": ["MBBS", "MD (Medicine)", "DM (Neurology)"],
+    "experienceYears": 12,
+    "languages": ["English", "Hindi", "Tamil"],
+    "specialities": ["neurology"],
+    "branches": ["sigra-varanasi"],
+    "schedule": [
+      {
+        "branch": "sigra-varanasi",
+        "days": ["mon", "tue", "thu", "fri"],
+        "start": "10:00",
+        "end": "15:00"
+      }
+    ],
+    "bio": [
+      "Dr. Iyer treats epilepsy, migraine, movement disorders and stroke, with a focus on long-term care plans that fit daily life.",
+      "She runs a monthly epilepsy clinic and community awareness programmes."
+    ],
+    "expertise": ["Epilepsy", "Migraine and headache", "Parkinson's disease", "Stroke prevention"],
+    "consultationFee": 900
+  },
+  {
+    "slug": "dr-vikram-singh",
+    "name": "Dr. Vikram Singh",
+    "gender": "male",
+    "designation": "Head, Orthopaedics & Joint Replacement",
+    "qualifications": ["MBBS", "MS (Orthopaedics)", "Fellowship in Arthroplasty (UK)"],
+    "experienceYears": 20,
+    "languages": ["English", "Hindi"],
+    "specialities": ["orthopaedics"],
+    "branches": ["swaroop-nagar-kanpur", "gomti-nagar-lucknow"],
+    "schedule": [
+      {
+        "branch": "swaroop-nagar-kanpur",
+        "days": ["mon", "tue", "wed", "thu"],
+        "start": "10:00",
+        "end": "14:00"
+      },
+      { "branch": "gomti-nagar-lucknow", "days": ["fri", "sat"], "start": "16:00", "end": "19:00" }
+    ],
+    "bio": [
+      "Dr. Singh has performed over 6,000 knee and hip replacements and pioneered rapid-recovery joint replacement in the region.",
+      "Most of his patients walk on the day after surgery and go home within three days."
+    ],
+    "expertise": [
+      "Total knee replacement",
+      "Hip replacement",
+      "Revision joint surgery",
+      "Complex trauma"
+    ],
+    "consultationFee": 1000,
+    "featured": true
+  },
+  {
+    "slug": "dr-farhan-qureshi",
+    "name": "Dr. Farhan Qureshi",
+    "gender": "male",
+    "designation": "Consultant, Sports Medicine & Arthroscopy",
+    "qualifications": ["MBBS", "MS (Orthopaedics)", "Fellowship in Sports Medicine"],
+    "experienceYears": 11,
+    "languages": ["English", "Hindi", "Urdu"],
+    "specialities": ["orthopaedics"],
+    "branches": ["hazratganj-lucknow", "sigra-varanasi"],
+    "schedule": [
+      {
+        "branch": "hazratganj-lucknow",
+        "days": ["mon", "wed", "fri"],
+        "start": "15:00",
+        "end": "19:00"
+      },
+      { "branch": "sigra-varanasi", "days": ["tue", "thu"], "start": "11:00", "end": "15:00" }
+    ],
+    "bio": [
+      "Dr. Qureshi treats ligament, cartilage and shoulder injuries in athletes and active adults using keyhole surgery.",
+      "He works closely with our physiotherapists on return-to-sport programmes."
+    ],
+    "expertise": [
+      "ACL reconstruction",
+      "Shoulder arthroscopy",
+      "Cartilage repair",
+      "Sports injury rehabilitation"
+    ],
+    "consultationFee": 800
+  },
+  {
+    "slug": "dr-anjali-saxena",
+    "name": "Dr. Anjali Saxena",
+    "gender": "female",
+    "designation": "Head, Medical Oncology",
+    "qualifications": ["MBBS", "MD (Medicine)", "DM (Medical Oncology)"],
+    "experienceYears": 18,
+    "languages": ["English", "Hindi"],
+    "specialities": ["oncology"],
+    "branches": ["cancer-centre-kanpur", "hazratganj-lucknow"],
+    "schedule": [
+      {
+        "branch": "cancer-centre-kanpur",
+        "days": ["mon", "tue", "wed", "thu"],
+        "start": "09:00",
+        "end": "14:00"
+      },
+      { "branch": "hazratganj-lucknow", "days": ["sat"], "start": "10:00", "end": "14:00" }
+    ],
+    "bio": [
+      "Dr. Saxena treats solid tumours and blood cancers with chemotherapy, targeted therapy and immunotherapy.",
+      "She chairs the weekly tumour board and has a special interest in breast and lung cancer."
+    ],
+    "expertise": ["Breast cancer", "Lung cancer", "Immunotherapy", "Targeted therapy"],
+    "consultationFee": 1200,
+    "featured": true
+  },
+  {
+    "slug": "dr-harish-pandey",
+    "name": "Dr. Harish Pandey",
+    "gender": "male",
+    "designation": "Senior Consultant, Surgical Oncology",
+    "qualifications": ["MBBS", "MS (General Surgery)", "MCh (Surgical Oncology)"],
+    "experienceYears": 16,
+    "languages": ["English", "Hindi"],
+    "specialities": ["oncology"],
+    "branches": ["cancer-centre-kanpur"],
+    "schedule": [
+      {
+        "branch": "cancer-centre-kanpur",
+        "days": ["mon", "wed", "fri", "sat"],
+        "start": "10:00",
+        "end": "15:00"
+      }
+    ],
+    "bio": [
+      "Dr. Pandey performs cancer surgery for head and neck, breast and gastrointestinal cancers, including organ-preserving operations.",
+      "He has a strong interest in early detection and oral cancer screening camps."
+    ],
+    "expertise": [
+      "Head and neck cancer surgery",
+      "Breast-conserving surgery",
+      "GI cancer surgery",
+      "Oral cancer screening"
+    ],
+    "consultationFee": 1000
+  },
+  {
+    "slug": "dr-kavita-joshi",
+    "name": "Dr. Kavita Joshi",
+    "gender": "female",
+    "designation": "Head, Obstetrics & Gynaecology",
+    "qualifications": ["MBBS", "MS (Obstetrics & Gynaecology)", "FICOG"],
+    "experienceYears": 21,
+    "languages": ["English", "Hindi", "Marathi"],
+    "specialities": ["obstetrics-gynaecology"],
+    "branches": ["hazratganj-lucknow", "gomti-nagar-lucknow"],
+    "schedule": [
+      {
+        "branch": "hazratganj-lucknow",
+        "days": ["mon", "tue", "thu", "fri"],
+        "start": "10:00",
+        "end": "14:00"
+      },
+      { "branch": "gomti-nagar-lucknow", "days": ["wed", "sat"], "start": "16:00", "end": "19:00" }
+    ],
+    "bio": [
+      "Dr. Joshi has guided thousands of mothers through safe pregnancies and specialises in high-risk obstetrics.",
+      "She also performs laparoscopic gynaecological surgery for fibroids, cysts and endometriosis."
+    ],
+    "expertise": [
+      "High-risk pregnancy",
+      "Normal and painless delivery",
+      "Laparoscopic hysterectomy",
+      "PCOS management"
+    ],
+    "consultationFee": 1000,
+    "featured": true
+  },
+  {
+    "slug": "dr-nidhi-agarwal",
+    "name": "Dr. Nidhi Agarwal",
+    "gender": "female",
+    "designation": "Consultant, High-Risk Pregnancy & IVF",
+    "qualifications": [
+      "MBBS",
+      "DNB (Obstetrics & Gynaecology)",
+      "Fellowship in Reproductive Medicine"
+    ],
+    "experienceYears": 13,
+    "languages": ["English", "Hindi"],
+    "specialities": ["obstetrics-gynaecology"],
+    "branches": ["swaroop-nagar-kanpur"],
+    "schedule": [
+      {
+        "branch": "swaroop-nagar-kanpur",
+        "days": ["mon", "tue", "wed", "thu", "fri", "sat"],
+        "start": "11:00",
+        "end": "17:00"
+      }
+    ],
+    "bio": [
+      "Dr. Agarwal helps couples facing infertility with evaluation, IUI and IVF, and cares for high-risk pregnancies.",
+      "She believes in clear, honest counselling at every step of fertility treatment."
+    ],
+    "expertise": [
+      "Infertility evaluation",
+      "IUI and IVF",
+      "Recurrent pregnancy loss",
+      "High-risk pregnancy"
+    ],
+    "consultationFee": 900
+  },
+  {
+    "slug": "dr-sameer-kapoor",
+    "name": "Dr. Sameer Kapoor",
+    "gender": "male",
+    "designation": "Senior Consultant, Paediatrics & Neonatology",
+    "qualifications": ["MBBS", "MD (Paediatrics)", "Fellowship in Neonatology"],
+    "experienceYears": 17,
+    "languages": ["English", "Hindi"],
+    "specialities": ["paediatrics"],
+    "branches": ["hazratganj-lucknow", "gomti-nagar-lucknow"],
+    "schedule": [
+      {
+        "branch": "hazratganj-lucknow",
+        "days": ["mon", "tue", "wed", "thu", "fri"],
+        "start": "09:00",
+        "end": "13:00"
+      },
+      { "branch": "gomti-nagar-lucknow", "days": ["sat", "sun"], "start": "10:00", "end": "13:00" }
+    ],
+    "bio": [
+      "Dr. Kapoor looks after newborns, including premature babies in the NICU, and children with asthma and allergies.",
+      "Parents value his calm, unhurried approach and clear explanations."
+    ],
+    "expertise": [
+      "Newborn and premature baby care",
+      "Childhood asthma",
+      "Vaccination",
+      "Growth and nutrition"
+    ],
+    "consultationFee": 800,
+    "featured": true
+  },
+  {
+    "slug": "dr-ritu-bansal",
+    "name": "Dr. Ritu Bansal",
+    "gender": "female",
+    "designation": "Consultant Neonatologist",
+    "qualifications": ["MBBS", "MD (Paediatrics)", "DM (Neonatology)"],
+    "experienceYears": 10,
+    "languages": ["English", "Hindi"],
+    "specialities": ["paediatrics"],
+    "branches": ["swaroop-nagar-kanpur"],
+    "schedule": [
+      {
+        "branch": "swaroop-nagar-kanpur",
+        "days": ["mon", "tue", "wed", "thu", "fri", "sat"],
+        "start": "10:00",
+        "end": "14:00"
+      }
+    ],
+    "bio": [
+      "Dr. Bansal leads the level-3 neonatal ICU at our Kanpur hospital, caring for premature and critically ill newborns.",
+      "She runs a follow-up clinic that tracks development after NICU discharge."
+    ],
+    "expertise": [
+      "Neonatal intensive care",
+      "Premature baby care",
+      "Neonatal jaundice",
+      "Breastfeeding support"
+    ],
+    "consultationFee": 800
+  },
+  {
+    "slug": "dr-ashok-tiwari",
+    "name": "Dr. Ashok Tiwari",
+    "gender": "male",
+    "designation": "Head, Gastroenterology & Hepatology",
+    "qualifications": ["MBBS", "MD (Medicine)", "DM (Gastroenterology)"],
+    "experienceYears": 19,
+    "languages": ["English", "Hindi", "Bhojpuri"],
+    "specialities": ["gastroenterology"],
+    "branches": ["cancer-centre-kanpur", "hazratganj-lucknow"],
+    "schedule": [
+      {
+        "branch": "cancer-centre-kanpur",
+        "days": ["mon", "tue", "wed"],
+        "start": "10:00",
+        "end": "15:00"
+      },
+      { "branch": "hazratganj-lucknow", "days": ["thu", "fri"], "start": "10:00", "end": "14:00" }
+    ],
+    "bio": [
+      "Dr. Tiwari performs advanced diagnostic and therapeutic endoscopy, including ERCP and endoscopic ultrasound.",
+      "He has a special interest in liver disease and pancreatitis."
+    ],
+    "expertise": [
+      "Therapeutic endoscopy",
+      "ERCP",
+      "Fatty liver and hepatitis",
+      "Pancreatic disease"
+    ],
+    "consultationFee": 1000
+  },
+  {
+    "slug": "dr-pooja-malhotra",
+    "name": "Dr. Pooja Malhotra",
+    "gender": "female",
+    "designation": "Senior Consultant, Nephrology",
+    "qualifications": ["MBBS", "MD (Medicine)", "DM (Nephrology)"],
+    "experienceYears": 14,
+    "languages": ["English", "Hindi", "Punjabi"],
+    "specialities": ["nephrology"],
+    "branches": ["hazratganj-lucknow", "swaroop-nagar-kanpur"],
+    "schedule": [
+      {
+        "branch": "hazratganj-lucknow",
+        "days": ["mon", "wed", "fri"],
+        "start": "10:00",
+        "end": "14:00"
+      },
+      {
+        "branch": "swaroop-nagar-kanpur",
+        "days": ["tue", "thu", "sat"],
+        "start": "11:00",
+        "end": "15:00"
+      }
+    ],
+    "bio": [
+      "Dr. Malhotra treats chronic kidney disease, manages dialysis programmes and prepares patients for kidney transplant.",
+      "She focuses on slowing kidney damage in people with diabetes and high blood pressure."
+    ],
+    "expertise": ["Chronic kidney disease", "Dialysis", "Kidney transplant care", "Hypertension"],
+    "consultationFee": 900
+  },
+  {
+    "slug": "dr-manoj-verma",
+    "name": "Dr. Manoj Verma",
+    "gender": "male",
+    "designation": "Senior Consultant, Urology",
+    "qualifications": ["MBBS", "MS (General Surgery)", "MCh (Urology)"],
+    "experienceYears": 18,
+    "languages": ["English", "Hindi"],
+    "specialities": ["urology"],
+    "branches": ["hazratganj-lucknow", "swaroop-nagar-kanpur"],
+    "schedule": [
+      {
+        "branch": "hazratganj-lucknow",
+        "days": ["tue", "thu", "sat"],
+        "start": "10:00",
+        "end": "14:00"
+      },
+      { "branch": "swaroop-nagar-kanpur", "days": ["mon", "wed"], "start": "15:00", "end": "18:00" }
+    ],
+    "bio": [
+      "Dr. Verma treats kidney stones and prostate problems with laser and endoscopic surgery, avoiding cuts wherever possible.",
+      "He also performs reconstructive urology and urological cancer surgery."
+    ],
+    "expertise": [
+      "Laser kidney stone surgery",
+      "Prostate surgery (TURP)",
+      "Urological cancers",
+      "Male infertility"
+    ],
+    "consultationFee": 900
+  },
+  {
+    "slug": "dr-shalini-dubey",
+    "name": "Dr. Shalini Dubey",
+    "gender": "female",
+    "designation": "Consultant, Pulmonology & Sleep Medicine",
+    "qualifications": ["MBBS", "MD (Respiratory Medicine)", "Fellowship in Sleep Medicine"],
+    "experienceYears": 12,
+    "languages": ["English", "Hindi"],
+    "specialities": ["pulmonology"],
+    "branches": ["hazratganj-lucknow", "sigra-varanasi"],
+    "schedule": [
+      {
+        "branch": "hazratganj-lucknow",
+        "days": ["mon", "tue", "wed"],
+        "start": "14:00",
+        "end": "18:00"
+      },
+      { "branch": "sigra-varanasi", "days": ["fri", "sat"], "start": "10:00", "end": "14:00" }
+    ],
+    "bio": [
+      "Dr. Dubey treats asthma, COPD and lung infections, and runs our sleep lab for snoring and sleep apnoea.",
+      "She is passionate about helping patients use inhalers correctly — the key to good asthma control."
+    ],
+    "expertise": ["Asthma and COPD", "Sleep apnoea", "Bronchoscopy", "Tuberculosis"],
+    "consultationFee": 800
+  },
+  {
+    "slug": "dr-amit-srivastava",
+    "name": "Dr. Amit Srivastava",
+    "gender": "male",
+    "designation": "Head, General & Laparoscopic Surgery",
+    "qualifications": ["MBBS", "MS (General Surgery)", "FMAS", "FIAGES"],
+    "experienceYears": 23,
+    "languages": ["English", "Hindi"],
+    "specialities": ["general-surgery"],
+    "branches": ["hazratganj-lucknow", "swaroop-nagar-kanpur"],
+    "schedule": [
+      {
+        "branch": "hazratganj-lucknow",
+        "days": ["mon", "tue", "wed", "thu"],
+        "start": "16:00",
+        "end": "19:00"
+      },
+      { "branch": "swaroop-nagar-kanpur", "days": ["sat"], "start": "10:00", "end": "13:00" }
+    ],
+    "bio": [
+      "Dr. Srivastava has performed more than 15,000 laparoscopic operations, including hernia, gallbladder and bariatric surgery.",
+      "He champions day-care surgery so patients can recover at home."
+    ],
+    "expertise": [
+      "Laparoscopic hernia repair",
+      "Gallbladder surgery",
+      "Bariatric surgery",
+      "Laser piles treatment"
+    ],
+    "consultationFee": 900
+  },
+  {
+    "slug": "dr-neha-chauhan",
+    "name": "Dr. Neha Chauhan",
+    "gender": "female",
+    "designation": "Consultant, ENT & Head-Neck Surgery",
+    "qualifications": ["MBBS", "MS (ENT)"],
+    "experienceYears": 9,
+    "languages": ["English", "Hindi"],
+    "specialities": ["ent"],
+    "branches": ["hazratganj-lucknow", "swaroop-nagar-kanpur"],
+    "schedule": [
+      {
+        "branch": "hazratganj-lucknow",
+        "days": ["mon", "wed", "fri"],
+        "start": "10:00",
+        "end": "14:00"
+      },
+      { "branch": "swaroop-nagar-kanpur", "days": ["tue", "thu"], "start": "15:00", "end": "18:00" }
+    ],
+    "bio": [
+      "Dr. Chauhan treats sinus, ear and throat conditions in adults and children, and performs endoscopic sinus surgery.",
+      "She also runs a voice clinic for teachers, singers and other professional voice users."
+    ],
+    "expertise": ["Endoscopic sinus surgery", "Ear surgery", "Paediatric ENT", "Voice disorders"],
+    "consultationFee": 700
+  },
+  {
+    "slug": "dr-rakesh-gupta",
+    "name": "Dr. Rakesh Gupta",
+    "gender": "male",
+    "designation": "Senior Consultant, Ophthalmology",
+    "qualifications": ["MBBS", "MS (Ophthalmology)", "FRCS (Glasgow)"],
+    "experienceYears": 24,
+    "languages": ["English", "Hindi"],
+    "specialities": ["ophthalmology"],
+    "branches": ["gomti-nagar-lucknow", "hazratganj-lucknow"],
+    "schedule": [
+      {
+        "branch": "gomti-nagar-lucknow",
+        "days": ["mon", "tue", "wed", "thu", "fri"],
+        "start": "09:00",
+        "end": "13:00"
+      },
+      { "branch": "hazratganj-lucknow", "days": ["sat"], "start": "09:00", "end": "12:00" }
+    ],
+    "bio": [
+      "Dr. Gupta has performed more than 20,000 cataract operations and treats glaucoma and diabetic eye disease.",
+      "He leads free eye-screening camps for senior citizens every quarter."
+    ],
+    "expertise": [
+      "Phaco cataract surgery",
+      "Premium lens implants",
+      "Glaucoma",
+      "Diabetic retinopathy"
+    ],
+    "consultationFee": 700
+  },
+  {
+    "slug": "dr-isha-arora",
+    "name": "Dr. Isha Arora",
+    "gender": "female",
+    "designation": "Consultant, Dental & Implant Surgery",
+    "qualifications": ["BDS", "MDS (Prosthodontics)"],
+    "experienceYears": 8,
+    "languages": ["English", "Hindi"],
+    "specialities": ["dental"],
+    "branches": ["gomti-nagar-lucknow"],
+    "schedule": [
+      {
+        "branch": "gomti-nagar-lucknow",
+        "days": ["mon", "tue", "wed", "thu", "fri", "sat"],
+        "start": "10:00",
+        "end": "18:00"
+      }
+    ],
+    "bio": [
+      "Dr. Arora provides family dentistry, implants and smile makeovers with a gentle, pain-free approach.",
+      "Children and anxious patients are especially comfortable in her care."
+    ],
+    "expertise": [
+      "Dental implants",
+      "Root canal treatment",
+      "Smile design",
+      "Children's dentistry"
+    ],
+    "consultationFee": 500
+  },
+  {
+    "slug": "dr-tanya-sethi",
+    "name": "Dr. Tanya Sethi",
+    "gender": "female",
+    "designation": "Consultant Dermatologist",
+    "qualifications": ["MBBS", "MD (Dermatology, Venereology & Leprosy)"],
+    "experienceYears": 11,
+    "languages": ["English", "Hindi"],
+    "specialities": ["dermatology"],
+    "branches": ["gomti-nagar-lucknow", "swaroop-nagar-kanpur"],
+    "schedule": [
+      {
+        "branch": "gomti-nagar-lucknow",
+        "days": ["mon", "wed", "fri"],
+        "start": "11:00",
+        "end": "17:00"
+      },
+      { "branch": "swaroop-nagar-kanpur", "days": ["sat"], "start": "11:00", "end": "15:00" }
+    ],
+    "bio": [
+      "Dr. Sethi treats acne, eczema, psoriasis and hair loss, and offers safe laser and aesthetic procedures.",
+      "She focuses on treatments suited to Indian skin types."
+    ],
+    "expertise": ["Acne and acne scars", "Psoriasis", "Hair loss", "Laser treatments"],
+    "consultationFee": 700
+  },
+  {
+    "slug": "dr-sanjay-mishra",
+    "name": "Dr. Sanjay Mishra",
+    "gender": "male",
+    "designation": "Senior Consultant, Endocrinology & Diabetes",
+    "qualifications": ["MBBS", "MD (Medicine)", "DM (Endocrinology)"],
+    "experienceYears": 16,
+    "languages": ["English", "Hindi", "Bhojpuri"],
+    "specialities": ["endocrinology"],
+    "branches": ["hazratganj-lucknow", "sigra-varanasi", "gomti-nagar-lucknow"],
+    "schedule": [
+      { "branch": "hazratganj-lucknow", "days": ["mon", "tue"], "start": "10:00", "end": "14:00" },
+      { "branch": "sigra-varanasi", "days": ["wed", "thu"], "start": "10:00", "end": "14:00" },
+      { "branch": "gomti-nagar-lucknow", "days": ["sat"], "start": "16:00", "end": "19:00" }
+    ],
+    "bio": [
+      "Dr. Mishra treats diabetes, thyroid disease and hormone disorders, and leads our diabetes education programme.",
+      "He uses continuous glucose monitoring to fine-tune treatment for each patient."
+    ],
+    "expertise": [
+      "Type 2 diabetes",
+      "Type 1 diabetes and insulin pumps",
+      "Thyroid disorders",
+      "Obesity"
+    ],
+    "consultationFee": 900
+  },
+  {
+    "slug": "dr-alok-yadav",
+    "name": "Dr. Alok Yadav",
+    "gender": "male",
+    "designation": "Head, Emergency & Critical Care",
+    "qualifications": ["MBBS", "MD (Anaesthesiology)", "IDCCM"],
+    "experienceYears": 15,
+    "languages": ["English", "Hindi"],
+    "specialities": ["emergency-critical-care"],
+    "branches": ["hazratganj-lucknow"],
+    "schedule": [
+      {
+        "branch": "hazratganj-lucknow",
+        "days": ["mon", "tue", "wed", "thu", "fri", "sat"],
+        "start": "09:00",
+        "end": "17:00"
+      }
+    ],
+    "bio": [
+      "Dr. Yadav leads the emergency department and ICUs, and trains staff in trauma and cardiac life support.",
+      "Under his leadership the emergency team sees critical patients within minutes of arrival."
+    ],
+    "expertise": ["Trauma resuscitation", "Critical care", "Sepsis management", "Ventilator care"],
+    "consultationFee": 1000
+  },
+  {
+    "slug": "dr-priya-nair",
+    "name": "Dr. Priya Nair",
+    "gender": "female",
+    "designation": "Consultant Radiologist",
+    "qualifications": ["MBBS", "MD (Radiodiagnosis)"],
+    "experienceYears": 13,
+    "languages": ["English", "Hindi", "Malayalam"],
+    "specialities": ["radiology"],
+    "branches": ["hazratganj-lucknow"],
+    "schedule": [
+      {
+        "branch": "hazratganj-lucknow",
+        "days": ["mon", "tue", "wed", "thu", "fri"],
+        "start": "09:00",
+        "end": "17:00"
+      }
+    ],
+    "bio": [
+      "Dr. Nair reports MRI, CT and ultrasound studies and performs image-guided biopsies.",
+      "She has a special interest in breast imaging and women's health screening."
+    ],
+    "expertise": ["MRI and CT", "Breast imaging", "Image-guided biopsy", "Foetal ultrasound"],
+    "consultationFee": 600
+  }
+]

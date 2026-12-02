@@ -1,0 +1,126 @@
+// Buttons. Apply with the appButton directive:  <a appButton variant="primary" size="lg">…</a>
+@use 'mixins' as *;
+
+.btn {
+  --btn-bg: var(--primary-500);
+  --btn-fg: var(--text-on-primary);
+  --btn-border: transparent;
+  --btn-bg-hover: var(--primary-600);
+  --btn-shadow: none;
+
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 44px;
+  padding: 0.65rem 1.25rem;
+  border: 1.5px solid var(--btn-border);
+  border-radius: var(--radius-full);
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+  font-family: var(--font-heading);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+  box-shadow: var(--btn-shadow);
+  transition:
+    background-color var(--duration-fast) var(--ease),
+    color var(--duration-fast) var(--ease),
+    border-color var(--duration-fast) var(--ease),
+    transform var(--duration-fast) var(--ease),
+    box-shadow var(--duration) var(--ease);
+
+  app-icon {
+    transition: transform var(--duration) var(--ease);
+  }
+
+  @include hover {
+    background: var(--btn-bg-hover);
+    transform: translateY(-1px);
+
+    .btn__arrow {
+      transform: translateX(3px);
+    }
+  }
+
+  &:active {
+    transform: translateY(0) scale(0.98);
+  }
+
+  &:disabled,
+  &[aria-disabled='true'] {
+    opacity: 0.55;
+    pointer-events: none;
+  }
+
+  // ---- Variants ----
+  &--primary {
+    --btn-shadow: var(--shadow-primary);
+  }
+
+  &--accent {
+    --btn-bg: var(--accent-500);
+    --btn-bg-hover: var(--accent-600);
+    --btn-fg: #1a1205;
+  }
+
+  &--secondary {
+    --btn-bg: var(--secondary-500);
+    --btn-bg-hover: var(--secondary-700);
+    --btn-fg: #ffffff;
+  }
+
+  &--outline {
+    --btn-bg: transparent;
+    --btn-fg: var(--primary-600);
+    --btn-border: var(--primary-300);
+    --btn-bg-hover: var(--primary-50);
+  }
+
+  &--ghost {
+    --btn-bg: transparent;
+    --btn-fg: var(--text);
+    --btn-bg-hover: var(--primary-50);
+  }
+
+  &--white {
+    --btn-bg: #ffffff;
+    --btn-fg: var(--secondary-700);
+    --btn-bg-hover: #f1f5f9;
+  }
+
+  &--glass {
+    --btn-bg: rgb(255 255 255 / 14%);
+    --btn-fg: #ffffff;
+    --btn-border: rgb(255 255 255 / 35%);
+    --btn-bg-hover: rgb(255 255 255 / 24%);
+
+    backdrop-filter: blur(8px);
+  }
+
+  // ---- Sizes ----
+  &--sm {
+    min-height: 36px;
+    padding: 0.45rem 0.9rem;
+    font-size: var(--text-xs);
+  }
+
+  &--lg {
+    min-height: 52px;
+    padding: 0.85rem 1.75rem;
+    font-size: var(--text-base);
+  }
+
+  &--block {
+    width: 100%;
+  }
+
+  &--icon {
+    min-width: 44px;
+    padding: 0;
+    aspect-ratio: 1;
+  }
+}

@@ -1,0 +1,68 @@
+:host {
+  display: block;
+  height: 100%;
+}
+
+.testimonial-card {
+  height: 100%;
+  margin: 0;
+}
+
+.testimonial-card__quote-mark {
+  color: var(--primary-200);
+}
+
+.testimonial-card__stars {
+  display: flex;
+  gap: 2px;
+  color: var(--border-strong);
+
+  .is-on {
+    color: #f5a524;
+
+    ::ng-deep svg {
+      fill: currentColor;
+    }
+  }
+}
+
+.testimonial-card__quote {
+  flex: 1;
+  margin: var(--space-2) 0 var(--space-4);
+
+  p {
+    margin: 0;
+    font-size: var(--text-base);
+    line-height: 1.7;
+    color: var(--text);
+  }
+}
+
+.testimonial-card__author {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--border);
+  font-size: var(--text-sm);
+
+  strong {
+    display: block;
+  }
+}
+
+.testimonial-card__avatar {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border-radius: var(--radius-full);
+  background: linear-gradient(135deg, var(--primary-500), var(--secondary-500));
+  color: #ffffff;
+  font-weight: var(--weight-bold);
+}
+
+.testimonial-card__meta {
+  color: var(--text-muted);
+}

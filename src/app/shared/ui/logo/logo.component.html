@@ -1,0 +1,19 @@
+@if (src()) {
+  <img class="logo__image" [src]="src()" [alt]="name()" height="44" width="180" />
+} @else {
+  <svg class="logo__mark" viewBox="0 0 40 40" aria-hidden="true">
+    <rect class="logo__mark-bg" width="40" height="40" rx="12" />
+    <path
+      class="logo__mark-cross"
+      d="M16.5 9h7v7.5H31v7h-7.5V31h-7v-7.5H9v-7h7.5z"
+      stroke-linejoin="round"
+    />
+    <path class="logo__mark-pulse" d="M9 20h6l2.5-4 4 8 2.5-4H31" fill="none" />
+  </svg>
+  <span class="logo__text">
+    <span class="logo__name">{{ name() }}</span>
+    @if (tagline()) {
+      <span class="logo__tagline">{{ tagline() }}</span>
+    }
+  </span>
+}

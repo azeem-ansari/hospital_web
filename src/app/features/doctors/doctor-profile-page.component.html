@@ -1,0 +1,142 @@
+@if (doctor(); as d) {
+  <section class="profile-hero">
+    <div class="container">
+      <nav aria-label="Breadcrumb">
+        <ol class="breadcrumb">
+          <li><a routerLink="/">Home</a></li>
+          <li><a routerLink="/doctors">Doctors</a></li>
+          <li>
+            <span aria-current="page">{{ d.name }}</span>
+          </li>
+        </ol>
+      </nav>
+
+      <div class="profile-card">
+        <app-media
+          class="profile-card__photo"
+          [image]="d.photo"
+          [initials]="initials()"
+          ratio="1"
+          sizes="(min-width: 768px) 20vw, 60vw"
+          priority
+        />
+        <div class="profile-card__info">
+          <div class="cluster">
+            @for (s of d.specialityList; track s.slug) {
+              <a class="badge" [routerLink]="['/specialities', s.slug]">{{ s.name }}</a>
+            }
+          </div>
+          <h1>{{ d.name }}</h1>
+          <p class="profile-card__designation">{{ d.designation }}</p>
+          <p class="profile-card__qualifications">{{ d.qualifications.join(', ') }}</p>
+          <ul class="profile-card__facts">
+            <li>
+              <app-icon name="award" size="20" />
+              <span
+                ><strong>{{ d.experienceYears }}+ years</strong> experience</span
+              >
+            </li>
+            <li>
+              <app-icon name="languages" size="20" />
+              <span>{{ d.languages.join(', ') }}</span>
+            </li>
+            <li>
+              <app-icon name="map-pin" size="20" />
+              <span>{{ d.cities.join(', ') }}</span>
+            </li>
+            @if (d.consultationFee) {
+              <li>
+                <app-icon name="badge-percent" size="20" />
+                <span
+                  >Consultation <strong>₹{{ d.consultationFee }}</strong></span
+                >
+              </li>
+            }
+          </ul>
+          <div class="cluster">
+            <a appButton size="lg" routerLink="/appointment" [queryParams]="{ doctor: d.slug }">
+              <app-icon name="calendar-check" size="18" />
+              Book appointment
+            </a>
+            <a appButton size="lg" variant="outline" [href]="contact().appointments | telHref">
+              <app-icon name="phone" size="18" />
+              {{ contact().appointments }}
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container profile-body">
+    <div class="profile-body__main">
+      <section aria-labelledby="about-title">
+        <h2 id="about-title">About {{ d.name }}</h2>
+        @for (paragraph of d.bio; track $index) {
+          <p>{{ paragraph }}</p>
+        }
+      </section>
+
+      @if (d.expertise.length) {
+        <section aria-labelledby="expertise-title">
+          <h2 id="expertise-title">Areas of expertise</h2>
+          <ul class="profile-list">
+            @for (item of d.expertise; track item) {
+              <li><app-icon name="circle-check" size="18" /> {{ item }}</li>
+            }
+          </ul>
+        </section>
+      }
+    </div>
+
+    <aside class="profile-body__side" aria-labelledby="timings-title">
+      <h2 id="timings-title">OPD timings</h2>
+      <ul class="timings">
+        @for (t of timings(); track $index) {
+          <li class="timings__item">
+            <p class="timings__branch">{{ t.branch?.name }}</p>
+            <p class="timings__when"><app-icon name="calendar-days" size="16" /> {{ t.days }}</p>
+            <p class="timings__when"><app-icon name="clock" size="16" /> {{ t.hours }}</p>
+            @if (t.branch; as b) {
+              <div class="timings__links">
+                <a [routerLink]="['/branches', b.slug]">Hospital details</a>
+                <a
+                  [href]="directions(b.coordinates.lat, b.coordinates.lng)"
+                  target="_blank"
+                  rel="noopener"
+                >
+                  Directions
+                </a>
+              </div>
+            }
+          </li>
+        }
+      </ul>
+      <p class="timings__note">
+        <app-icon name="info" size="16" />
+        Timings can change on holidays. Please book ahead or call to confirm.
+      </p>
+    </aside>
+  </div>
+
+  @if (related().length) {
+    <section class="section section--muted" aria-labelledby="related-title">
+      <div class="container">
+        <h2 id="related-title">Other doctors in {{ d.specialityList[0]?.name }}</h2>
+        <div class="grid grid--3">
+          @for (doctor of related(); track doctor.slug) {
+            <app-doctor-card [doctor]="doctor" />
+          }
+        </div>
+      </div>
+    </section>
+  }
+} @else if (!doctorResource.isLoading()) {
+  <app-empty-state
+    icon="user-round-search"
+    title="We couldn't find that doctor"
+    text="The profile may have moved. Search our directory to find the right specialist."
+    linkLabel="Find a doctor"
+    linkPath="/doctors"
+  />
+}

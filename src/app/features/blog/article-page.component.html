@@ -1,0 +1,114 @@
+@if (article(); as a) {
+  <article>
+    <header class="article-hero">
+      <div class="container article-hero__inner">
+        <nav aria-label="Breadcrumb">
+          <ol class="breadcrumb">
+            <li><a routerLink="/">Home</a></li>
+            <li><a routerLink="/blog">Health library</a></li>
+            <li>
+              <span aria-current="page">{{ a.title }}</span>
+            </li>
+          </ol>
+        </nav>
+        <div class="cluster">
+          @for (tag of a.tags; track tag) {
+            <span class="badge">{{ tag }}</span>
+          }
+        </div>
+        <h1>{{ a.title }}</h1>
+        <p class="lead">{{ a.excerpt }}</p>
+        <p class="article-hero__meta">
+          @if (author(); as d) {
+            <span class="article-hero__avatar" aria-hidden="true">{{ initials(d.name) }}</span>
+            <span
+              >By <a [routerLink]="['/doctors', d.slug]">{{ d.name }}</a> ·
+              {{ d.designation }}</span
+            >
+          }
+          <span>
+            <time [attr.datetime]="a.date">{{ a.date | date: 'd MMMM y' }}</time> ·
+            {{ a.readingMinutes }} min read
+          </span>
+        </p>
+      </div>
+    </header>
+
+    <div class="container article-body">
+      @if (a.cover) {
+        <app-media
+          class="article-body__cover"
+          [image]="a.cover"
+          ratio="21/9"
+          sizes="(min-width: 1024px) 70vw, 92vw"
+          priority
+        />
+      }
+      <div class="prose" [innerHTML]="a.html"></div>
+
+      <aside class="article-note">
+        <app-icon name="info" size="18" />
+        <p>
+          This article is for general information and is not a substitute for medical advice. Please
+          consult a doctor about your own health. In an emergency, call us immediately.
+        </p>
+      </aside>
+
+      <div class="article-share">
+        <span>Share:</span>
+        @for (link of shareLinks(); track link.label) {
+          <a
+            [href]="link.href"
+            target="_blank"
+            rel="noopener"
+            [attr.aria-label]="'Share on ' + link.label"
+          >
+            <app-icon [name]="link.icon" size="18" />
+          </a>
+        }
+      </div>
+
+      @if (author(); as d) {
+        <section class="author-card" aria-label="About the author">
+          <span class="article-hero__avatar article-hero__avatar--lg" aria-hidden="true">{{
+            initials(d.name)
+          }}</span>
+          <div>
+            <p class="author-card__label">Written by</p>
+            <h2>{{ d.name }}</h2>
+            <p>{{ d.designation }} · {{ d.experienceYears }}+ years of experience</p>
+            <div class="cluster">
+              <a appButton size="sm" variant="outline" [routerLink]="['/doctors', d.slug]"
+                >View profile</a
+              >
+              <a appButton size="sm" routerLink="/appointment" [queryParams]="{ doctor: d.slug }"
+                >Book a consultation</a
+              >
+            </div>
+          </div>
+        </section>
+      }
+    </div>
+  </article>
+
+  @if (related().length) {
+    <section class="section section--muted" aria-labelledby="related-title">
+      <div class="container">
+        <h2 id="related-title">Keep reading</h2>
+        <div class="grid grid--3">
+          @for (r of related(); track r.slug) {
+            <app-article-card [article]="r" />
+          }
+        </div>
+      </div>
+    </section>
+  }
+} @else if (!articleResource.isLoading()) {
+  <app-empty-state
+    icon="book-open"
+    title="We couldn't find that article"
+    text="Browse the health library for more advice from our doctors."
+    linkLabel="Go to the health library"
+    linkPath="/blog"
+  />
+}

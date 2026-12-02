@@ -1,0 +1,333 @@
+@use 'mixins' as *;
+
+// The whole header is sticky with a negative top equal to the utility bar height,
+// so the utility bar scrolls away and the main bar stays pinned.
+:host {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-header);
+  display: block;
+
+  @include up(lg) {
+    top: calc(var(--utility-bar-height) * -1);
+  }
+}
+
+// ---- Utility bar ----
+.utility-bar {
+  display: none;
+  height: var(--utility-bar-height);
+  background: var(--surface-inverse);
+  color: rgb(255 255 255 / 82%);
+  font-size: var(--text-xs);
+
+  @include up(lg) {
+    display: block;
+  }
+
+  app-icon {
+    opacity: 0.85;
+  }
+}
+
+.utility-bar__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 100%;
+}
+
+.utility-bar__hours {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+}
+
+.utility-bar__links {
+  display: flex;
+  gap: var(--space-6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    color: inherit;
+    text-decoration: none;
+    transition: color var(--duration-fast) var(--ease);
+
+    @include hover {
+      color: #ffffff;
+    }
+  }
+}
+
+.utility-bar__emergency {
+  color: #ffd2c2 !important;
+
+  strong {
+    color: #ffffff;
+  }
+}
+
+// ---- Main bar ----
+.main-bar {
+  background: var(--surface-glass);
+  border-bottom: 1px solid transparent;
+  backdrop-filter: blur(16px) saturate(170%);
+  -webkit-backdrop-filter: blur(16px) saturate(170%);
+  transition:
+    box-shadow var(--duration) var(--ease),
+    border-color var(--duration) var(--ease);
+}
+
+:host(.is-scrolled) .main-bar {
+  border-color: var(--border);
+  box-shadow: var(--shadow-sm);
+}
+
+.main-bar__inner {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+  height: var(--header-height);
+  transition: height var(--duration) var(--ease);
+}
+
+:host(.is-scrolled) .main-bar__inner {
+  height: calc(var(--header-height) - 12px);
+}
+
+.main-bar__logo {
+  flex-shrink: 0;
+  text-decoration: none;
+  border-radius: var(--radius-sm);
+}
+
+.main-bar__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-left: auto;
+}
+
+.main-bar__book {
+  display: none;
+
+  @include up(md) {
+    display: inline-flex;
+  }
+}
+
+// Below 1280 px the full menu does not fit, so the slide-in menu is used instead.
+.main-bar__menu {
+  @include up(xl) {
+    display: none !important;
+  }
+}
+
+// ---- Desktop navigation ----
+.nav {
+  position: relative;
+  display: none;
+  margin-inline: auto;
+
+  @include up(xl) {
+    display: block;
+  }
+}
+
+// Mega menus are centred on the whole nav, not on their own item, so they never run off-screen.
+.nav__item:has(.nav__panel--mega) {
+  position: static;
+}
+
+.nav__list {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nav__item {
+  position: relative;
+}
+
+.nav__link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 44px;
+  padding: 0 0.6rem;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: var(--text);
+  font-family: var(--font-heading);
+  font-size: 0.92rem;
+  font-weight: var(--weight-semibold);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color var(--duration-fast) var(--ease);
+
+  &::after {
+    content: '';
+    position: absolute;
+    left: 0.6rem;
+    right: 0.6rem;
+    bottom: 6px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--primary-500);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--duration) var(--ease);
+  }
+
+  @include hover {
+    color: var(--primary-600);
+
+    &::after {
+      transform: scaleX(1);
+    }
+  }
+
+  &.is-active,
+  &[aria-expanded='true'] {
+    color: var(--primary-600);
+
+    &::after {
+      transform: scaleX(1);
+    }
+  }
+}
+
+.nav__chevron {
+  transition: transform var(--duration) var(--ease);
+}
+
+[aria-expanded='true'] .nav__chevron {
+  transform: rotate(180deg);
+}
+
+// Dropdown panel
+.nav__panel {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  width: 340px;
+  padding: var(--space-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface-raised);
+  box-shadow: var(--shadow-lg);
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, 8px);
+  transition:
+    opacity var(--duration) var(--ease),
+    transform var(--duration) var(--ease),
+    visibility var(--duration);
+
+  &.is-open {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, 0);
+  }
+
+  // Invisible bridge so the pointer can travel from the link to the panel.
+  &::before {
+    content: '';
+    position: absolute;
+    inset: -12px 0 auto;
+    height: 12px;
+  }
+}
+
+.nav__panel--mega {
+  width: min(760px, 90vw);
+
+  .nav__panel-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .nav__panel-desc {
+    display: none;
+  }
+}
+
+.nav__panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin: 0 0 var(--space-3);
+  padding: 0 var(--space-2) var(--space-3);
+  border-bottom: 1px solid var(--border);
+
+  p {
+    margin: 0;
+    font-size: var(--text-sm);
+    color: var(--text-muted);
+  }
+}
+
+.nav__view-all {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  flex-shrink: 0;
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  text-decoration: none;
+}
+
+.nav__panel-list {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nav__panel-link {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
+  color: var(--text);
+  text-decoration: none;
+  transition: background-color var(--duration-fast) var(--ease);
+
+  @include hover {
+    background: var(--primary-50);
+
+    .nav__panel-label {
+      color: var(--primary-600);
+    }
+  }
+
+  &.is-active .nav__panel-label {
+    color: var(--primary-600);
+  }
+}
+
+.nav__panel-label {
+  display: block;
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  transition: color var(--duration-fast) var(--ease);
+}
+
+.nav__panel-desc {
+  display: block;
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+}

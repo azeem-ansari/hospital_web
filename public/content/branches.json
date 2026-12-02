@@ -1,0 +1,219 @@
+[
+  {
+    "slug": "hazratganj-lucknow",
+    "name": "Super Speciality Hospital, Hazratganj",
+    "city": "Lucknow",
+    "type": "hospital",
+    "summary": "Our flagship 400-bed hospital with 24 × 7 emergency, cardiac sciences, neurosciences and cancer care.",
+    "address": "Tower A, Ashok Marg, Hazratganj, Lucknow, Uttar Pradesh 226001",
+    "phone": "+91 00000 10801",
+    "email": "hazratganj@example.com",
+    "emergency": true,
+    "beds": 400,
+    "coordinates": {
+      "lat": 26.8507,
+      "lng": 80.9462
+    },
+    "timings": "Emergency 24 × 7 · OPD Mon – Sat, 9 am – 8 pm",
+    "facilities": [
+      "24 × 7 emergency & trauma",
+      "Cath lab",
+      "Modular operating theatres",
+      "ICU & NICU",
+      "MRI & CT",
+      "Pharmacy",
+      "Blood bank",
+      "Free parking"
+    ],
+    "specialities": [
+      "emergency-critical-care",
+      "cardiology",
+      "neurology",
+      "orthopaedics",
+      "oncology",
+      "obstetrics-gynaecology",
+      "paediatrics",
+      "gastroenterology",
+      "nephrology",
+      "urology",
+      "pulmonology",
+      "general-surgery",
+      "ent",
+      "ophthalmology",
+      "endocrinology",
+      "radiology",
+      "laboratory",
+      "physiotherapy"
+    ],
+    "order": 1,
+    "image": {
+      "src": "branches/hazratganj",
+      "alt": "Modern multi-storey hospital building with its emergency entrance",
+      "credit": "Unsplash"
+    }
+  },
+  {
+    "slug": "gomti-nagar-lucknow",
+    "name": "Speciality Clinic, Gomti Nagar",
+    "city": "Lucknow",
+    "type": "clinic",
+    "summary": "A neighbourhood clinic for consultations, health check-ups, dental and eye care, and sample collection.",
+    "address": "Plot 22, Vibhuti Khand, Gomti Nagar, Lucknow, Uttar Pradesh 226010",
+    "phone": "+91 00000 10802",
+    "email": "gomtinagar@example.com",
+    "emergency": false,
+    "coordinates": {
+      "lat": 26.8616,
+      "lng": 81.0076
+    },
+    "timings": "Mon – Sat, 8 am – 8 pm · Sun, 9 am – 1 pm",
+    "facilities": [
+      "Specialist OPD",
+      "Health check-ups",
+      "Dental studio",
+      "Eye clinic",
+      "Sample collection",
+      "Pharmacy"
+    ],
+    "specialities": [
+      "cardiology",
+      "orthopaedics",
+      "obstetrics-gynaecology",
+      "paediatrics",
+      "dental",
+      "ophthalmology",
+      "dermatology",
+      "endocrinology",
+      "laboratory"
+    ],
+    "order": 2,
+    "image": {
+      "src": "branches/gomti-nagar",
+      "alt": "Bright, clean clinic reception desk",
+      "credit": "Unsplash"
+    }
+  },
+  {
+    "slug": "swaroop-nagar-kanpur",
+    "name": "Multi Speciality Hospital, Swaroop Nagar",
+    "city": "Kanpur",
+    "type": "hospital",
+    "summary": "A 250-bed hospital known for joint replacement, mother-and-child care and kidney care.",
+    "address": "14/116 Civil Lines Road, Swaroop Nagar, Kanpur, Uttar Pradesh 208002",
+    "phone": "+91 00000 10803",
+    "email": "swaroopnagar@example.com",
+    "emergency": true,
+    "beds": 250,
+    "coordinates": {
+      "lat": 26.4829,
+      "lng": 80.3216
+    },
+    "timings": "Emergency 24 × 7 · OPD Mon – Sat, 9 am – 7 pm",
+    "facilities": [
+      "24 × 7 emergency",
+      "Joint replacement suite",
+      "Birthing suites",
+      "Level-3 NICU",
+      "Dialysis unit",
+      "CT scan",
+      "Pharmacy"
+    ],
+    "specialities": [
+      "emergency-critical-care",
+      "orthopaedics",
+      "obstetrics-gynaecology",
+      "paediatrics",
+      "nephrology",
+      "urology",
+      "general-surgery",
+      "ent",
+      "dermatology",
+      "radiology",
+      "laboratory",
+      "physiotherapy"
+    ],
+    "order": 3,
+    "image": {
+      "src": "branches/swaroop-nagar",
+      "alt": "Hospital building and entrance driveway on a sunny day",
+      "credit": "Unsplash"
+    }
+  },
+  {
+    "slug": "cancer-centre-kanpur",
+    "name": "Cancer & Digestive Care Centre, Sarvodaya Nagar",
+    "city": "Kanpur",
+    "type": "hospital",
+    "summary": "A dedicated centre for cancer treatment and advanced digestive and liver care.",
+    "address": "117/H-1 Pandu Nagar Road, Sarvodaya Nagar, Kanpur, Uttar Pradesh 208005",
+    "phone": "+91 00000 10804",
+    "email": "cancercentre@example.com",
+    "emergency": false,
+    "beds": 120,
+    "coordinates": {
+      "lat": 26.4725,
+      "lng": 80.3005
+    },
+    "timings": "Mon – Sat, 8 am – 8 pm · Day-care chemotherapy daily",
+    "facilities": [
+      "Day-care chemotherapy",
+      "Radiation therapy",
+      "Endoscopy suite",
+      "Tumour board",
+      "Counselling & support",
+      "Pharmacy"
+    ],
+    "specialities": ["oncology", "gastroenterology", "general-surgery", "radiology", "laboratory"],
+    "order": 4,
+    "image": {
+      "src": "branches/cancer-centre",
+      "alt": "Hospital building framed by green trees",
+      "credit": "Unsplash"
+    }
+  },
+  {
+    "slug": "sigra-varanasi",
+    "name": "Multi Speciality Hospital, Sigra",
+    "city": "Varanasi",
+    "type": "hospital",
+    "summary": "A 180-bed hospital with emergency, heart, neuro and critical care for eastern Uttar Pradesh.",
+    "address": "C-21/4 Sigra Main Road, Sigra, Varanasi, Uttar Pradesh 221010",
+    "phone": "+91 00000 10805",
+    "email": "sigra@example.com",
+    "emergency": true,
+    "beds": 180,
+    "coordinates": {
+      "lat": 25.3176,
+      "lng": 82.9888
+    },
+    "timings": "Emergency 24 × 7 · OPD Mon – Sat, 9 am – 7 pm",
+    "facilities": [
+      "24 × 7 emergency",
+      "Cath lab",
+      "ICU",
+      "Dialysis unit",
+      "MRI",
+      "Pharmacy",
+      "Ambulance network"
+    ],
+    "specialities": [
+      "emergency-critical-care",
+      "cardiology",
+      "neurology",
+      "orthopaedics",
+      "pulmonology",
+      "nephrology",
+      "general-surgery",
+      "endocrinology",
+      "radiology",
+      "laboratory",
+      "physiotherapy"
+    ],
+    "order": 5,
+    "image": {
+      "src": "branches/sigra",
+      "alt": "Large modern hospital campus with landscaped gardens",
+      "credit": "Unsplash"
+    }
+  }
+]

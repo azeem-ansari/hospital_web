@@ -1,0 +1,188 @@
+@let f = filters();
+<app-page-hero
+  title="Find a doctor"
+  lead="Search by name, speciality or condition, then narrow down by hospital, language or the day you'd like to visit."
+  [crumbs]="[{ label: 'Doctors' }]"
+/>
+
+<section class="container directory" aria-label="Doctor directory">
+  <div class="directory__toolbar">
+    <label class="directory__search">
+      <span class="visually-hidden">Search doctors</span>
+      <app-icon name="search" size="20" />
+      <input
+        type="search"
+        placeholder="Search by doctor, speciality or condition"
+        [value]="f.q"
+        (input)="onSearch($event)"
+      />
+    </label>
+    <label class="directory__sort">
+      <span>Sort by</span>
+      <select class="select" [value]="f.sort" (change)="update({ sort: selectValue($event) })">
+        <option value="recommended">Recommended</option>
+        <option value="experience">Most experienced</option>
+        <option value="name">Name (A–Z)</option>
+      </select>
+    </label>
+    <button
+      type="button"
+      appButton
+      variant="outline"
+      class="directory__filter-toggle"
+      [attr.aria-expanded]="filtersOpen()"
+      aria-controls="doctor-filters"
+      (click)="filtersOpen.set(!filtersOpen())"
+    >
+      <app-icon name="sliders-horizontal" size="18" />
+      Filters
+      @if (activeCount()) {
+        <span class="badge">{{ activeCount() }}</span>
+      }
+    </button>
+  </div>
+
+  <div class="directory__layout">
+    <aside
+      id="doctor-filters"
+      class="directory__filters"
+      [class.is-open]="filtersOpen()"
+      aria-label="Filters"
+    >
+      <label class="field">
+        <span class="field__label">Speciality</span>
+        <select
+          class="select"
+          [value]="f.speciality"
+          (change)="update({ speciality: selectValue($event) })"
+        >
+          <option value="">All specialities</option>
+          @for (s of specialities(); track s.slug) {
+            <option [value]="s.slug">{{ s.name }}</option>
+          }
+        </select>
+      </label>
+
+      <label class="field">
+        <span class="field__label">Hospital / clinic</span>
+        <select
+          class="select"
+          [value]="f.branch"
+          (change)="update({ branch: selectValue($event) })"
+        >
+          <option value="">All locations</option>
+          @for (b of branches(); track b.slug) {
+            <option [value]="b.slug">{{ b.city }} — {{ b.name }}</option>
+          }
+        </select>
+      </label>
+
+      <label class="field">
+        <span class="field__label">Language</span>
+        <select
+          class="select"
+          [value]="f.language"
+          (change)="update({ language: selectValue($event) })"
+        >
+          <option value="">Any language</option>
+          @for (language of languages(); track language) {
+            <option [value]="language">{{ language }}</option>
+          }
+        </select>
+      </label>
+
+      <fieldset class="directory__fieldset">
+        <legend class="field__label">Doctor</legend>
+        <div class="cluster">
+          <button
+            type="button"
+            class="chip"
+            [attr.aria-pressed]="f.gender === 'female'"
+            (click)="toggle('gender', 'female')"
+          >
+            Female
+          </button>
+          <button
+            type="button"
+            class="chip"
+            [attr.aria-pressed]="f.gender === 'male'"
+            (click)="toggle('gender', 'male')"
+          >
+            Male
+          </button>
+        </div>
+      </fieldset>
+
+      <fieldset class="directory__fieldset">
+        <legend class="field__label">Available on</legend>
+        <div class="directory__days">
+          @for (day of weekdays; track day.value) {
+            <button
+              type="button"
+              class="chip"
+              [attr.aria-pressed]="f.day === day.value"
+              (click)="toggle('day', day.value)"
+            >
+              {{ day.label }}
+            </button>
+          }
+        </div>
+      </fieldset>
+
+      @if (activeCount() || f.q) {
+        <button type="button" appButton variant="ghost" block (click)="clearAll()">
+          <app-icon name="x" size="16" />
+          Clear all filters
+        </button>
+      }
+    </aside>
+
+    <div class="directory__results">
+      <p class="directory__count" aria-live="polite">
+        @if (results().length) {
+          Showing <strong>{{ visible().length }}</strong> of <strong>{{ results().length }}</strong>
+          {{ results().length === 1 ? 'doctor' : 'doctors' }}
+        } @else {
+          No doctors found
+        }
+      </p>
+
+      @if (activeChips().length) {
+        <ul class="directory__chips" aria-label="Active filters">
+          @for (chip of activeChips(); track chip.key) {
+            <li>
+              <button type="button" class="chip is-active" (click)="removeFilter(chip.key)">
+                {{ chip.label }}
+                <app-icon name="x" size="14" label="Remove filter" />
+              </button>
+            </li>
+          }
+        </ul>
+      }
+
+      @if (results().length) {
+        <ul class="directory__grid">
+          @for (doctor of visible(); track doctor.slug) {
+            <li><app-doctor-card [doctor]="doctor" [headingLevel]="2" /></li>
+          }
+        </ul>
+        @if (visible().length < results().length) {
+          <div class="directory__more">
+            <button type="button" appButton variant="outline" size="lg" (click)="showMore()">
+              Show more doctors
+            </button>
+          </div>
+        }
+      } @else {
+        <div class="directory__empty">
+          <span class="icon-tile" style="--tile: 64px">
+            <app-icon name="user-round-search" size="30" />
+          </span>
+          <h2>No doctors match these filters</h2>
+          <p>Try removing a filter or searching for a broader term.</p>
+          <button type="button" appButton (click)="clearAll()">Clear all filters</button>
+        </div>
+      }
+    </div>
+  </div>
+</section>

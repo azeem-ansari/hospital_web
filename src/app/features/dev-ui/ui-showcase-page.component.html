@@ -1,0 +1,168 @@
+<div class="container showcase">
+  <header class="showcase__head">
+    <div>
+      <p class="eyebrow">Developer tools</p>
+      <h1>UI kit</h1>
+      <p class="lead">
+        Every shared component, driven by the design tokens in src/styles/_tokens.scss.
+      </p>
+    </div>
+    <button type="button" appButton variant="outline" (click)="theme.toggleColorMode()">
+      <app-icon [name]="theme.mode() === 'dark' ? 'sun' : 'moon'" size="18" />
+      Toggle {{ theme.mode() === 'dark' ? 'light' : 'dark' }} mode
+    </button>
+  </header>
+
+  <section class="showcase__block">
+    <h2>Colours</h2>
+    <ul class="swatches">
+      @for (swatch of swatches; track swatch) {
+        <li>
+          <span class="swatches__chip" [style.background]="'var(--' + swatch + ')'"></span>
+          <code>--{{ swatch }}</code>
+        </li>
+      }
+    </ul>
+  </section>
+
+  <section class="showcase__block">
+    <h2>Typography</h2>
+    <h1>Heading 1 — Expert care</h1>
+    <h2>Heading 2 — Our specialities</h2>
+    <h3>Heading 3 — Cardiology</h3>
+    <p class="eyebrow">Eyebrow label</p>
+    <p class="lead">Lead paragraph introduces a section in one or two sentences.</p>
+    <p>Body text in Inter for comfortable reading on every screen size.</p>
+    <p class="text-gradient" style="font-size: var(--text-3xl); font-weight: 800">Gradient text</p>
+  </section>
+
+  <section class="showcase__block">
+    <h2>Buttons</h2>
+    <div class="cluster">
+      @for (variant of variants; track variant) {
+        <button type="button" appButton [variant]="variant">{{ variant }}</button>
+      }
+      <button type="button" appButton variant="primary" size="sm">Small</button>
+      <button type="button" appButton variant="primary" size="lg">
+        Large with icon
+        <app-icon name="arrow-right" size="18" class="btn__arrow" />
+      </button>
+      <button type="button" appButton variant="outline" iconOnly aria-label="Search">
+        <app-icon name="search" />
+      </button>
+      <button type="button" appButton disabled>Disabled</button>
+    </div>
+    <div class="showcase__dark-band cluster">
+      <button type="button" appButton variant="white">White</button>
+      <button type="button" appButton variant="glass">Glass</button>
+    </div>
+  </section>
+
+  <section class="showcase__block">
+    <h2>Badges and chips</h2>
+    <div class="cluster">
+      <span class="badge">Primary</span>
+      <span class="badge badge--accent">Save 30%</span>
+      <span class="badge badge--success">Available today</span>
+      <span class="badge badge--danger">Emergency</span>
+      <span class="badge badge--neutral">Neutral</span>
+    </div>
+    <div class="cluster" style="margin-top: var(--space-4)">
+      <button type="button" class="chip" aria-pressed="true">All</button>
+      <button type="button" class="chip" aria-pressed="false">Cardiology</button>
+      <button type="button" class="chip" aria-pressed="false">Orthopaedics</button>
+    </div>
+  </section>
+
+  <section class="showcase__block">
+    <app-section-header
+      eyebrow="Section header"
+      title="Cards and icon tiles"
+      subtitle="Cards lift on hover; the whole card is clickable through its main link."
+    >
+      <button type="button" appButton variant="outline">View all</button>
+    </app-section-header>
+    <div class="grid grid--3">
+      @for (icon of ['heart-pulse', 'brain', 'bone']; track icon; let i = $index) {
+        <article class="card card--interactive">
+          <div class="card__body">
+            <span
+              class="icon-tile"
+              [class.icon-tile--solid]="i === 1"
+              [class.icon-tile--accent]="i === 2"
+            >
+              <app-icon [name]="icon" size="24" />
+            </span>
+            <h3 class="card__title">
+              <a class="card__link" href="#" (click)="$event.preventDefault()"
+                >Card title {{ i + 1 }}</a
+              >
+            </h3>
+            <p class="text-muted">Short supporting text explaining the card.</p>
+          </div>
+        </article>
+      }
+    </div>
+  </section>
+
+  <section class="showcase__block">
+    <h2>Form fields</h2>
+    <div class="grid grid--2">
+      <label class="field">
+        <span class="field__label">Full name</span>
+        <input class="input" placeholder="e.g. Asha Verma" />
+        <span class="field__hint">As on your ID.</span>
+      </label>
+      <label class="field">
+        <span class="field__label">Speciality</span>
+        <select class="select">
+          <option>Cardiology</option>
+          <option>Neurology</option>
+        </select>
+      </label>
+      <label class="field">
+        <span class="field__label">Mobile number</span>
+        <input class="input" aria-invalid="true" value="12345" />
+        <span class="field__error">Enter a 10-digit mobile number.</span>
+      </label>
+      <label class="field">
+        <span class="field__label">Message</span>
+        <textarea class="textarea" placeholder="How can we help?"></textarea>
+      </label>
+    </div>
+  </section>
+
+  <section class="showcase__block">
+    <h2>Tabs</h2>
+    <app-tabs label="Example cities">
+      <app-tab label="Lucknow"><p>Lucknow panel content.</p></app-tab>
+      <app-tab label="Kanpur"><p>Kanpur panel content.</p></app-tab>
+      <app-tab label="Noida"><p>Noida panel content.</p></app-tab>
+    </app-tabs>
+  </section>
+
+  <section class="showcase__block">
+    <h2>Carousel</h2>
+    <app-carousel label="Example slides" slideWidth="clamp(220px, 30%, 300px)">
+      @for (slide of slides; track slide) {
+        <div class="card showcase__slide">
+          <div class="card__body">Slide {{ slide }}</div>
+        </div>
+      }
+    </app-carousel>
+  </section>
+
+  <section class="showcase__block">
+    <h2>Accordion</h2>
+    <app-accordion [items]="faqs" [openFirst]="true" />
+  </section>
+
+  <section class="showcase__block">
+    <h2>Skeleton</h2>
+    <div class="stack" style="max-width: 420px">
+      <span class="skeleton" style="height: 180px"></span>
+      <span class="skeleton" style="height: 18px; width: 70%"></span>
+      <span class="skeleton" style="height: 14px; width: 50%"></span>
+    </div>
+  </section>
+</div>

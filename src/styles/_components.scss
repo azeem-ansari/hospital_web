@@ -1,0 +1,247 @@
+// Small global patterns used across many pages: badges, chips, cards, icon tiles, skeletons.
+@use 'mixins' as *;
+
+// ---- Badge: small status label ----
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 0.2rem 0.65rem;
+  border-radius: var(--radius-full);
+  background: var(--primary-100);
+  color: var(--primary-700);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+  line-height: 1.6;
+
+  &--accent {
+    background: var(--accent-100);
+    color: var(--accent-700);
+  }
+
+  &--success {
+    background: var(--success-bg);
+    color: var(--success);
+  }
+
+  &--danger {
+    background: var(--danger-bg);
+    color: var(--danger);
+  }
+
+  &--neutral {
+    background: var(--surface-muted);
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+  }
+}
+
+// ---- Chip: toggleable filter pill (use aria-pressed) ----
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 40px;
+  padding: 0.4rem 1rem;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-full);
+  background: var(--surface-raised);
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  transition: all var(--duration-fast) var(--ease);
+
+  @include hover {
+    border-color: var(--primary-300);
+    color: var(--primary-600);
+  }
+
+  &[aria-pressed='true'],
+  &.is-active {
+    border-color: var(--primary-500);
+    background: var(--primary-500);
+    color: var(--text-on-primary);
+  }
+}
+
+// ---- Card: surface with border and soft lift on hover ----
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface-raised);
+  overflow: hidden;
+  transition:
+    transform var(--duration) var(--ease),
+    box-shadow var(--duration) var(--ease),
+    border-color var(--duration) var(--ease);
+
+  &--interactive {
+    @include hover {
+      transform: translateY(-4px);
+      border-color: var(--primary-200);
+      box-shadow: var(--shadow);
+    }
+  }
+
+  &__body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: var(--space-2);
+    padding: var(--space-6);
+  }
+
+  &__title {
+    margin: 0;
+    font-size: var(--text-lg);
+  }
+
+  // Makes the whole card clickable through its main link while keeping valid markup.
+  &__link::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+  }
+}
+
+// ---- Icon tile: coloured square holding an icon ----
+.icon-tile {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: var(--tile, 52px);
+  height: var(--tile, 52px);
+  border-radius: calc(var(--radius) * 0.85);
+  background: var(--primary-100);
+  color: var(--primary-600);
+
+  &--accent {
+    background: var(--accent-100);
+    color: var(--accent-600);
+  }
+
+  &--solid {
+    background: linear-gradient(135deg, var(--primary-500), var(--primary-700));
+    color: #ffffff;
+    box-shadow: var(--shadow-primary);
+  }
+}
+
+// ---- Glass panel ----
+.glass {
+  background: var(--surface-glass);
+  border: 1px solid rgb(255 255 255 / 40%);
+  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+}
+
+// ---- Skeleton loader ----
+.skeleton {
+  display: block;
+  border-radius: var(--radius-sm);
+  background: linear-gradient(
+    90deg,
+    var(--surface-muted) 25%,
+    var(--border) 37%,
+    var(--surface-muted) 63%
+  );
+  background-size: 400% 100%;
+  animation: skeleton-shimmer 1.4s ease infinite;
+}
+
+@keyframes skeleton-shimmer {
+  0% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0 50%;
+  }
+}
+
+// ---- Breadcrumb ----
+.breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0 0 var(--space-4);
+  padding: 0;
+  list-style: none;
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+
+  li:not(:last-child)::after {
+    content: '/';
+    margin-left: var(--space-2);
+    color: var(--text-subtle);
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+
+    @include hover {
+      color: var(--primary-600);
+    }
+  }
+}
+
+// ---- Accordion (native <details>) ----
+.accordion {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface-raised);
+  overflow: hidden;
+
+  details + details {
+    border-top: 1px solid var(--border);
+  }
+
+  summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    padding: var(--space-5) var(--space-6);
+    font-family: var(--font-heading);
+    font-weight: var(--weight-semibold);
+    cursor: pointer;
+    list-style: none;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    &::after {
+      content: '';
+      flex-shrink: 0;
+      width: 10px;
+      height: 10px;
+      border-right: 2px solid currentColor;
+      border-bottom: 2px solid currentColor;
+      transform: rotate(45deg) translateY(-3px);
+      transition: transform var(--duration) var(--ease);
+    }
+
+    @include hover {
+      color: var(--primary-600);
+    }
+  }
+
+  details[open] summary {
+    color: var(--primary-600);
+
+    &::after {
+      transform: rotate(-135deg) translateY(-3px);
+    }
+  }
+
+  &__panel {
+    padding: 0 var(--space-6) var(--space-6);
+    color: var(--text-muted);
+  }
+}

@@ -1,0 +1,121 @@
+{
+  "brand": {
+    "name": "Medora Hospitals",
+    "shortName": "Medora",
+    "tagline": "Expert care, close to home",
+    "logo": "",
+    "logoDark": "",
+    "about": "A network of multi-speciality hospitals bringing experienced specialists, modern technology and compassionate nursing to every family we serve.",
+    "foundedYear": 1998,
+    "legalName": "Medora Healthcare Pvt. Ltd."
+  },
+  "theme": {
+    "primary": "#0E7C86",
+    "secondary": "#1B3A5C",
+    "accent": "#F2994A",
+    "radius": "16px",
+    "fontHeading": "Plus Jakarta Sans Variable",
+    "fontBody": "Inter Variable"
+  },
+  "contact": {
+    "emergency": "+91 00000 10800",
+    "appointments": "+91 00000 20900",
+    "whatsapp": "910000020900",
+    "email": "care@example.com",
+    "address": "Tower A, Ashok Marg, Hazratganj, Lucknow, Uttar Pradesh 226001",
+    "hours": "OPD: Mon – Sat, 9 am – 8 pm · Emergency: 24 × 7"
+  },
+  "links": {
+    "labReports": "",
+    "brochure": ""
+  },
+  "features": {
+    "symptomFinder": true,
+    "blog": true,
+    "careers": true,
+    "whatsappButton": true,
+    "darkMode": true
+  },
+  "forms": {
+    "provider": "whatsapp",
+    "web3formsAccessKey": "",
+    "email": "care@example.com"
+  },
+  "navigation": {
+    "main": [
+      { "label": "About", "path": "/about" },
+      {
+        "label": "Specialities",
+        "path": "/specialities",
+        "source": "specialities",
+        "description": "Expert teams across every major speciality"
+      },
+      { "label": "Doctors", "path": "/doctors" },
+      {
+        "label": "Hospitals",
+        "path": "/branches",
+        "source": "branches",
+        "description": "Hospitals and clinics near you"
+      },
+      { "label": "Health Packages", "path": "/packages" },
+      {
+        "label": "Resources",
+        "children": [
+          {
+            "label": "Health Library",
+            "path": "/blog",
+            "description": "Doctor-written articles and guides",
+            "icon": "book-open"
+          },
+          {
+            "label": "Careers",
+            "path": "/careers",
+            "description": "Join our team of caregivers",
+            "icon": "briefcase"
+          },
+          {
+            "label": "Patient Rights",
+            "path": "/patient-rights",
+            "description": "Your rights and responsibilities",
+            "icon": "shield-check"
+          }
+        ]
+      },
+      { "label": "Contact", "path": "/contact" }
+    ],
+    "footer": [
+      {
+        "title": "Quick links",
+        "links": [
+          { "label": "About us", "path": "/about" },
+          { "label": "Find a doctor", "path": "/doctors" },
+          { "label": "Book an appointment", "path": "/appointment" },
+          { "label": "Health packages", "path": "/packages" },
+          { "label": "Health library", "path": "/blog" },
+          { "label": "Careers", "path": "/careers" },
+          { "label": "Contact us", "path": "/contact" }
+        ]
+      },
+      { "title": "Specialities", "links": [], "source": "specialities" },
+      { "title": "Our hospitals", "links": [], "source": "branches" }
+    ],
+    "legal": [
+      { "label": "Privacy policy", "path": "/privacy" },
+      { "label": "Terms of use", "path": "/terms" },
+      { "label": "Patient rights", "path": "/patient-rights" }
+    ]
+  },
+  "social": {
+    "facebook": "https://www.facebook.com/",
+    "instagram": "https://www.instagram.com/",
+    "youtube": "https://www.youtube.com/",
+    "linkedin": "https://www.linkedin.com/"
+  },
+  "seo": {
+    "siteUrl": "https://azeem-ansari.github.io/hospital_web",
+    "titleTemplate": "%s | Medora Hospitals",
+    "defaultDescription": "Multi-speciality hospitals with experienced doctors, 24×7 emergency care and easy online appointments.",
+    "defaultImage": "/brand/og-default.jpg",
+    "locale": "en_IN"
+  }
+}

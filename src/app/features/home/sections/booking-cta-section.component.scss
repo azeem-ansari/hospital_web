@@ -1,0 +1,55 @@
+@use 'mixins' as *;
+
+.booking-cta {
+  display: grid;
+  gap: var(--space-10);
+  margin-block: var(--section-space) var(--space-8);
+  padding: var(--space-8);
+  border-radius: calc(var(--radius-lg) * 1.25);
+  background:
+    radial-gradient(60% 90% at 0% 100%, var(--primary-100), transparent 70%),
+    radial-gradient(50% 70% at 100% 0%, var(--accent-100), transparent 70%), var(--surface-muted);
+  border: 1px solid var(--border);
+
+  @include up(lg) {
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: var(--space-16);
+  }
+}
+
+.booking-cta__text p {
+  color: var(--text-muted);
+}
+
+.booking-cta__points {
+  display: grid;
+  gap: var(--space-2);
+  margin: var(--space-6) 0 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-weight: var(--weight-medium);
+  }
+
+  app-icon {
+    color: var(--success);
+  }
+}
+
+.booking-cta__form {
+  display: grid;
+  gap: var(--space-4);
+  padding: var(--space-6);
+  border-radius: var(--radius-lg);
+  background: var(--surface-raised);
+  box-shadow: var(--shadow-lg);
+
+  @include up(md) {
+    padding: var(--space-8);
+  }
+}

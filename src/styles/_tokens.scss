@@ -1,0 +1,149 @@
+// Design tokens. Every colour, size and timing used in the app comes from here.
+// Brand colours, radius and fonts are overwritten at runtime from site.config.json
+// by ThemeService, so rebranding never needs a code change.
+
+:root {
+  // ---- Brand (defaults; replaced from config) ----
+  --brand-primary: #0e7c86;
+  --brand-secondary: #1b3a5c;
+  --brand-accent: #f2994a;
+
+  // Base that tints are mixed with: white in light mode, deep navy in dark mode.
+  --tint-base: #ffffff;
+  --shade-base: #000000;
+
+  // ---- Brand scales (derived, never edited by hand) ----
+  --primary-50: color-mix(in oklab, var(--brand-primary) 6%, var(--tint-base));
+  --primary-100: color-mix(in oklab, var(--brand-primary) 12%, var(--tint-base));
+  --primary-200: color-mix(in oklab, var(--brand-primary) 24%, var(--tint-base));
+  --primary-300: color-mix(in oklab, var(--brand-primary) 45%, var(--tint-base));
+  --primary-500: var(--brand-primary);
+  --primary-600: color-mix(in oklab, var(--brand-primary) 85%, var(--shade-base));
+  --primary-700: color-mix(in oklab, var(--brand-primary) 68%, var(--shade-base));
+
+  --secondary-50: color-mix(in oklab, var(--brand-secondary) 5%, var(--tint-base));
+  --secondary-100: color-mix(in oklab, var(--brand-secondary) 10%, var(--tint-base));
+  --secondary-500: var(--brand-secondary);
+  --secondary-700: color-mix(in oklab, var(--brand-secondary) 75%, #000000);
+  --secondary-900: color-mix(in oklab, var(--brand-secondary) 50%, #000000);
+
+  --accent-100: color-mix(in oklab, var(--brand-accent) 15%, var(--tint-base));
+  --accent-500: var(--brand-accent);
+  --accent-600: color-mix(in oklab, var(--brand-accent) 82%, #000000);
+  // Dark enough for small text on --accent-100 (WCAG AA).
+  --accent-700: color-mix(in oklab, var(--brand-accent) 50%, #000000);
+
+  // ---- Surfaces and text (light mode) ----
+  --surface: #ffffff;
+  --surface-muted: color-mix(in oklab, var(--brand-primary) 3%, #f7f9fb);
+  --surface-raised: #ffffff;
+  --surface-glass: rgb(255 255 255 / 72%);
+  --surface-inverse: var(--secondary-900);
+  --border: #e2e8ee;
+  --border-strong: #cbd5df;
+  --text: #13222f;
+  --text-muted: #4d5c69;
+  --text-subtle: #5d6976; // 5.4:1 on white, 5:1 on --surface-muted (WCAG AA)
+  --text-inverse: #ffffff;
+  --text-on-primary: #ffffff;
+  --link: var(--primary-600);
+  --focus-ring: color-mix(in oklab, var(--brand-primary) 60%, #ffffff);
+
+  // ---- Status ----
+  --success: #16865a;
+  --success-bg: #e7f6ee;
+  --warning: #b45309;
+  --warning-bg: #fdf3e2;
+  --danger: #c8261b;
+  --danger-bg: #fdecea;
+
+  // ---- Typography ----
+  --font-heading: 'Plus Jakarta Sans Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-body: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: clamp(1.25rem, 1.15rem + 0.45vw, 1.5rem);
+  --text-2xl: clamp(1.5rem, 1.3rem + 0.9vw, 2rem);
+  --text-3xl: clamp(1.875rem, 1.5rem + 1.7vw, 2.75rem);
+  --text-4xl: clamp(2.25rem, 1.6rem + 2.9vw, 3.75rem);
+  --text-5xl: clamp(2.5rem, 1.7rem + 4vw, 4.5rem);
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+  --weight-extrabold: 800;
+
+  // ---- Spacing (4 px scale) ----
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
+  --section-space: clamp(3.5rem, 2.5rem + 4vw, 6.5rem);
+
+  // ---- Shape and depth ----
+  --radius-sm: 8px;
+  --radius: 16px;
+  --radius-lg: 24px;
+  --radius-full: 999px;
+  --shadow-sm: 0 1px 2px rgb(16 32 48 / 6%), 0 1px 3px rgb(16 32 48 / 8%);
+  --shadow: 0 4px 12px rgb(16 32 48 / 7%), 0 12px 32px rgb(16 32 48 / 7%);
+  --shadow-lg: 0 12px 28px rgb(16 32 48 / 10%), 0 32px 64px rgb(16 32 48 / 12%);
+  --shadow-primary: 0 10px 30px color-mix(in oklab, var(--brand-primary) 35%, transparent);
+
+  // ---- Motion ----
+  --duration-fast: 150ms;
+  --duration: 250ms;
+  --duration-slow: 450ms;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+  // ---- Layout ----
+  --container: 1240px;
+  --gutter: clamp(1rem, 0.5rem + 2.5vw, 2rem);
+  --header-height: 76px;
+  --utility-bar-height: 40px;
+  --quick-bar-height: 64px;
+
+  // ---- Layers ----
+  --z-raised: 10;
+  --z-fab: 80;
+  --z-header: 100;
+  --z-overlay: 1000;
+
+  color-scheme: light;
+}
+
+// ---- Dark mode: only surfaces, text and tint bases change; brand colours stay. ----
+:root[data-theme='dark'] {
+  --tint-base: #0d1620;
+  --shade-base: #ffffff;
+  --surface: #0d1620;
+  --surface-muted: #121e2a;
+  --surface-raised: #162433;
+  --surface-glass: rgb(13 22 32 / 72%);
+  --surface-inverse: #050b11;
+  --border: #22313f;
+  --border-strong: #33475a;
+  --text: #e8eef4;
+  --text-muted: #a9b6c3;
+  --text-subtle: #8494a3;
+  --link: var(--primary-300);
+  --success-bg: #0f2a1f;
+  --warning-bg: #2c2110;
+  --danger-bg: #2f1513;
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 30%);
+  --shadow: 0 6px 20px rgb(0 0 0 / 35%);
+  --shadow-lg: 0 20px 48px rgb(0 0 0 / 45%);
+
+  color-scheme: dark;
+}

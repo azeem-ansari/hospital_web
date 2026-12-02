@@ -1,0 +1,141 @@
+@use 'mixins' as *;
+
+.packages {
+  padding-block: var(--space-10) var(--space-16);
+}
+
+.packages__toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-bottom: var(--space-8);
+}
+
+.packages__select .select {
+  min-width: 240px;
+}
+
+.packages__grid {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.packages__item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+
+  app-package-card {
+    flex: 1;
+  }
+}
+
+.packages__compare {
+  justify-content: center;
+  font-weight: var(--weight-semibold);
+}
+
+.packages__empty {
+  padding: var(--space-12);
+  text-align: center;
+  color: var(--text-muted);
+}
+
+// ---- Comparison table ----
+.compare {
+  margin-top: var(--space-16);
+  scroll-margin-top: calc(var(--header-height) + var(--space-4));
+
+  h2 {
+    font-size: var(--text-2xl);
+  }
+}
+
+.compare__scroll {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+}
+
+.compare__table {
+  width: 100%;
+  min-width: 640px;
+  border-collapse: collapse;
+  font-size: var(--text-sm);
+
+  th,
+  td {
+    padding: var(--space-4);
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+    vertical-align: top;
+  }
+
+  thead th {
+    background: var(--surface-muted);
+    font-family: var(--font-heading);
+  }
+
+  tbody th {
+    width: 22%;
+    color: var(--text-muted);
+    font-weight: var(--weight-semibold);
+  }
+
+  ul {
+    margin: 0;
+    padding-left: 1rem;
+  }
+
+  tr:last-child th,
+  tr:last-child td {
+    border-bottom: 0;
+  }
+}
+
+.compare__price {
+  strong {
+    display: block;
+    font-size: var(--text-xl);
+  }
+
+  s {
+    color: var(--text-subtle);
+  }
+}
+
+.compare__none {
+  color: var(--text-subtle);
+}
+
+// ---- Floating tray while choosing ----
+.compare-tray {
+  position: fixed;
+  left: 50%;
+  bottom: calc(var(--quick-bar-height) + var(--space-3));
+  z-index: var(--z-fab);
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-2) var(--space-2) var(--space-5);
+  border-radius: var(--radius-full);
+  background: var(--surface-inverse);
+  color: #ffffff;
+  font-size: var(--text-sm);
+  box-shadow: var(--shadow-lg);
+  transform: translateX(-50%);
+  white-space: nowrap;
+
+  span {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  @include up(lg) {
+    bottom: var(--space-6);
+  }
+}

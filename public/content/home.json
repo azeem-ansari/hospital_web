@@ -1,0 +1,186 @@
+{
+  "hero": [
+    {
+      "eyebrow": "Trusted by families since 1998",
+      "title": "Expert care, close to home",
+      "highlight": "close to home",
+      "subtitle": "Experienced specialists, modern technology and 24 × 7 emergency care across our hospitals and clinics.",
+      "icon": "heart-pulse",
+      "primaryCta": {
+        "label": "Book an appointment",
+        "path": "/appointment"
+      },
+      "secondaryCta": {
+        "label": "Find a doctor",
+        "path": "/doctors"
+      },
+      "image": {
+        "src": "about/our-team",
+        "alt": "Two doctors reviewing a patient’s results together on a tablet",
+        "credit": "Unsplash"
+      }
+    },
+    {
+      "eyebrow": "Heart care",
+      "title": "Every minute matters for your heart",
+      "highlight": "your heart",
+      "subtitle": "A round-the-clock cath lab and heart team to treat heart attacks within the golden hour.",
+      "icon": "scan-heart",
+      "primaryCta": {
+        "label": "Explore cardiology",
+        "path": "/specialities/cardiology"
+      },
+      "secondaryCta": {
+        "label": "Book a heart check",
+        "path": "/packages"
+      },
+      "image": {
+        "src": "hero/heart-care",
+        "alt": "Cardiac monitor showing heart rhythm and vital signs",
+        "credit": "Unsplash"
+      }
+    },
+    {
+      "eyebrow": "Preventive health",
+      "title": "Stay ahead with a yearly health check",
+      "highlight": "health check",
+      "subtitle": "Packages for men, women, seniors and people with diabetes, with reports and a doctor's review on the same day.",
+      "icon": "shield-check",
+      "primaryCta": {
+        "label": "View health packages",
+        "path": "/packages"
+      },
+      "secondaryCta": {
+        "label": "Talk to us",
+        "path": "/contact"
+      },
+      "image": {
+        "src": "hero/health-check",
+        "alt": "Doctor measuring a patient’s blood pressure during a check-up",
+        "credit": "Unsplash"
+      }
+    }
+  ],
+  "stats": [
+    {
+      "value": 950,
+      "suffix": "+",
+      "label": "Hospital beds",
+      "icon": "bed-double"
+    },
+    {
+      "value": 240,
+      "suffix": "+",
+      "label": "Specialist doctors",
+      "icon": "stethoscope"
+    },
+    {
+      "value": 27,
+      "suffix": "",
+      "label": "Years of care",
+      "icon": "award"
+    },
+    {
+      "value": 15,
+      "suffix": " lakh+",
+      "label": "Patients treated",
+      "icon": "users"
+    }
+  ],
+  "highlights": [
+    {
+      "icon": "siren",
+      "title": "24 × 7 emergency",
+      "text": "Emergency physicians, trauma surgeons and ICU teams on site, day and night."
+    },
+    {
+      "icon": "award",
+      "title": "Accredited quality",
+      "text": "Clinical protocols, infection control and patient safety checked every day."
+    },
+    {
+      "icon": "scan",
+      "title": "Advanced technology",
+      "text": "3 Tesla MRI, 128-slice CT, cath labs and modular operating theatres."
+    },
+    {
+      "icon": "hand-heart",
+      "title": "Care that listens",
+      "text": "Clear explanations, transparent billing and a care coordinator for every admission."
+    }
+  ],
+  "sections": [
+    {
+      "id": "hero",
+      "enabled": true
+    },
+    {
+      "id": "quick-actions",
+      "enabled": true
+    },
+    {
+      "id": "why-us",
+      "enabled": true,
+      "eyebrow": "Why choose us",
+      "title": "Hospital care you can rely on",
+      "subtitle": "Experienced doctors and modern facilities, with the warmth of a family hospital."
+    },
+    {
+      "id": "specialities",
+      "enabled": true,
+      "eyebrow": "Our specialities",
+      "title": "Complete care under one roof",
+      "subtitle": "Specialist teams across more than 20 departments."
+    },
+    {
+      "id": "symptom-finder",
+      "enabled": true,
+      "eyebrow": "Not sure where to start?",
+      "title": "Find the right care for your symptoms",
+      "subtitle": "Type or pick a symptom to see the specialities and doctors who can help."
+    },
+    {
+      "id": "stats",
+      "enabled": true
+    },
+    {
+      "id": "doctors",
+      "enabled": true,
+      "eyebrow": "Our experts",
+      "title": "Meet our doctors",
+      "subtitle": "Experienced specialists who take time to listen."
+    },
+    {
+      "id": "branches",
+      "enabled": true,
+      "eyebrow": "Near you",
+      "title": "Our hospitals and clinics",
+      "subtitle": "Find the hospital or clinic closest to you."
+    },
+    {
+      "id": "packages",
+      "enabled": true,
+      "eyebrow": "Preventive care",
+      "title": "Health check-up packages",
+      "subtitle": "Catch problems early, with same-day reports and a doctor's review."
+    },
+    {
+      "id": "testimonials",
+      "enabled": true,
+      "eyebrow": "Patient stories",
+      "title": "In our patients' words",
+      "subtitle": "Shared with the permission of our patients."
+    },
+    {
+      "id": "articles",
+      "enabled": true,
+      "eyebrow": "Health library",
+      "title": "Advice from our doctors",
+      "subtitle": "Practical, trustworthy health information."
+    },
+    {
+      "id": "booking-cta",
+      "enabled": true
+    }
+  ]
+}

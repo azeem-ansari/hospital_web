@@ -1,0 +1,98 @@
+@if (home(); as home) {
+  @for (section of sections(); track section.id) {
+    @switch (section.id) {
+      @case ('hero') {
+        <app-hero-section
+          [slides]="home.hero"
+          [stats]="home.stats"
+          [emergencyPhone]="contact().emergency"
+        />
+      }
+      @case ('quick-actions') {
+        <app-quick-actions-section [emergencyPhone]="contact().emergency" />
+      }
+      @case ('why-us') {
+        <app-why-us-section
+          [section]="section"
+          [highlights]="home.highlights"
+          [foundedYear]="brand().foundedYear"
+        />
+      }
+      @case ('specialities') {
+        @defer (on viewport; hydrate on viewport) {
+          <app-specialities-section
+            [section]="section"
+            [specialities]="featuredSpecialities()"
+            [total]="specialities().length"
+          />
+        } @placeholder {
+          <div class="section-placeholder"></div>
+        }
+      }
+      @case ('symptom-finder') {
+        @defer (on viewport; hydrate on viewport) {
+          <app-symptom-finder-section
+            [section]="section"
+            [specialities]="specialities()"
+            [doctors]="doctors()"
+          />
+        } @placeholder {
+          <div class="section-placeholder"></div>
+        }
+      }
+      @case ('stats') {
+        <app-stats-section [stats]="home.stats" />
+      }
+      @case ('doctors') {
+        @defer (on viewport; hydrate on viewport) {
+          <app-doctors-section
+            [section]="section"
+            [doctors]="doctors()"
+            [specialities]="featuredSpecialities()"
+          />
+        } @placeholder {
+          <div class="section-placeholder"></div>
+        }
+      }
+      @case ('branches') {
+        @defer (on viewport; hydrate on viewport) {
+          <app-branches-section [section]="section" [branches]="branches()" />
+        } @placeholder {
+          <div class="section-placeholder"></div>
+        }
+      }
+      @case ('packages') {
+        @defer (on viewport; hydrate on viewport) {
+          <app-packages-section [section]="section" [packages]="packages()" />
+        } @placeholder {
+          <div class="section-placeholder"></div>
+        }
+      }
+      @case ('testimonials') {
+        @defer (on viewport; hydrate on viewport) {
+          <app-testimonials-section
+            [section]="section"
+            [testimonials]="testimonials()"
+            [specialities]="specialities()"
+          />
+        } @placeholder {
+          <div class="section-placeholder"></div>
+        }
+      }
+      @case ('articles') {
+        @defer (on viewport; hydrate on viewport) {
+          <app-articles-section [section]="section" [articles]="articles()" [doctors]="doctors()" />
+        } @placeholder {
+          <div class="section-placeholder"></div>
+        }
+      }
+      @case ('booking-cta') {
+        <app-booking-cta-section
+          [specialities]="specialities()"
+          [phone]="contact().appointments"
+          (submitted)="startBooking($event)"
+        />
+      }
+    }
+  }
+}

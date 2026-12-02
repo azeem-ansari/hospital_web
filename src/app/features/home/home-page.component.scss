@@ -1,0 +1,4 @@
+// Reserves space while a lazily loaded section is on its way (client-side navigation only).
+.section-placeholder {
+  min-height: 480px;
+}

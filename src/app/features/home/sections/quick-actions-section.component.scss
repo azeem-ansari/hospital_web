@@ -1,0 +1,96 @@
+@use 'mixins' as *;
+
+.quick-tiles {
+  position: relative;
+  z-index: var(--z-raised);
+  margin-top: calc(var(--space-16) * -1);
+}
+
+.quick-tiles__grid {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface-raised);
+  box-shadow: var(--shadow-lg);
+  list-style: none;
+
+  @include up(sm) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @include up(lg) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.quick-tiles__tile {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  height: 100%;
+  padding: var(--space-4);
+  border-radius: var(--radius);
+  color: var(--text);
+  text-decoration: none;
+  transition: background-color var(--duration) var(--ease);
+
+  .icon-tile {
+    transition: all var(--duration) var(--ease);
+  }
+
+  @include hover {
+    background: var(--primary-50);
+
+    .icon-tile {
+      background: var(--primary-500);
+      color: #ffffff;
+    }
+
+    .quick-tiles__arrow {
+      opacity: 1;
+      transform: translate(2px, -2px);
+    }
+  }
+
+  &--emergency {
+    background: var(--danger-bg);
+
+    .icon-tile {
+      background: var(--danger);
+      color: #ffffff;
+    }
+
+    @include hover {
+      background: var(--danger-bg);
+
+      .icon-tile {
+        background: var(--danger);
+      }
+    }
+  }
+}
+
+.quick-tiles__text {
+  flex: 1;
+  line-height: 1.35;
+
+  strong {
+    display: block;
+    font-family: var(--font-heading);
+  }
+
+  span {
+    font-size: var(--text-sm);
+    color: var(--text-muted);
+  }
+}
+
+.quick-tiles__arrow {
+  opacity: 0.4;
+  transition:
+    opacity var(--duration) var(--ease),
+    transform var(--duration) var(--ease);
+}

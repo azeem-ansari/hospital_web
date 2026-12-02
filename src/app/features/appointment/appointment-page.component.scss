@@ -1,0 +1,433 @@
+@use 'mixins' as *;
+
+.booking {
+  padding-block: var(--space-10) var(--space-16);
+}
+
+// ---- Stepper ----
+.stepper {
+  display: flex;
+  gap: var(--space-2);
+  margin: 0 0 var(--space-8);
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+  scroll-margin-top: calc(var(--header-height) + var(--space-4));
+}
+
+.stepper__step {
+  flex: 1;
+
+  button {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    width: 100%;
+    padding: var(--space-3);
+    border: 0;
+    border-bottom: 3px solid var(--border);
+    background: none;
+    color: var(--text-muted);
+    text-align: left;
+
+    &:disabled {
+      cursor: default;
+    }
+  }
+
+  &.is-current button {
+    border-color: var(--primary-500);
+    color: var(--text);
+  }
+
+  &.is-done button {
+    border-color: var(--primary-300);
+  }
+}
+
+.stepper__num {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--surface-muted);
+  font-weight: var(--weight-bold);
+
+  .is-current & {
+    background: var(--primary-500);
+    color: #ffffff;
+  }
+
+  .is-done & {
+    background: var(--primary-100);
+    color: var(--primary-600);
+  }
+}
+
+.stepper__label {
+  display: none;
+  font-weight: var(--weight-semibold);
+
+  @include up(md) {
+    display: inline;
+  }
+}
+
+// ---- Layout ----
+.booking__layout {
+  display: grid;
+  gap: var(--space-8);
+
+  // Let wide children (the scrollable date strip) shrink instead of widening the page.
+  > * {
+    min-width: 0;
+  }
+
+  @include up(lg) {
+    grid-template-columns: 1fr 340px;
+    align-items: start;
+  }
+}
+
+.booking__panel {
+  padding: var(--space-6);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface-raised);
+  box-shadow: var(--shadow-sm);
+
+  @include up(md) {
+    padding: var(--space-8);
+  }
+}
+
+.booking__title {
+  margin-bottom: var(--space-6);
+  font-size: var(--text-2xl);
+}
+
+.booking__fieldset {
+  margin: 0 0 var(--space-6);
+  padding: 0;
+  border: 0;
+
+  legend {
+    margin-bottom: var(--space-3);
+  }
+}
+
+.booking__speciality {
+  max-width: 420px;
+}
+
+.booking__package {
+  display: flex;
+  gap: var(--space-3);
+  margin-bottom: var(--space-6);
+  padding: var(--space-4);
+  border-radius: var(--radius);
+  background: var(--primary-50);
+  color: var(--primary-700);
+
+  span {
+    display: block;
+    font-size: var(--text-sm);
+    color: var(--text-muted);
+  }
+}
+
+// ---- Selectable cards (radio inputs) ----
+.choice-grid {
+  display: grid;
+  gap: var(--space-3);
+
+  @include up(sm) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.choice {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: var(--space-3);
+  align-items: center;
+  padding: var(--space-4);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface-raised);
+  cursor: pointer;
+  transition:
+    border-color var(--duration-fast) var(--ease),
+    box-shadow var(--duration-fast) var(--ease);
+
+  input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  &:hover {
+    border-color: var(--primary-300);
+  }
+
+  &:focus-within {
+    box-shadow: 0 0 0 4px var(--primary-100);
+  }
+
+  &.is-selected {
+    border-color: var(--primary-500);
+    background: var(--primary-50);
+  }
+}
+
+.choice__title {
+  grid-column: 2;
+  font-weight: var(--weight-semibold);
+}
+
+.choice__meta {
+  grid-column: 2;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+}
+
+.choice__avatar {
+  grid-row: span 2;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--primary-500), var(--secondary-500));
+  color: #ffffff;
+  font-weight: var(--weight-bold);
+
+  &--any {
+    background: var(--surface-muted);
+    color: var(--primary-600);
+  }
+}
+
+// When there is no avatar, the title and meta sit in the first column.
+.choice:not(:has(.choice__avatar)) {
+  grid-template-columns: 1fr;
+
+  .choice__title,
+  .choice__meta {
+    grid-column: 1;
+  }
+}
+
+// ---- Dates and times ----
+.date-strip {
+  display: flex;
+  gap: var(--space-2);
+  margin-bottom: var(--space-6);
+  padding-bottom: var(--space-2);
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+}
+
+.date-strip__day {
+  display: grid;
+  justify-items: center;
+  flex: 0 0 68px;
+  padding: var(--space-3) var(--space-2);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface-raised);
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+  scroll-snap-align: start;
+
+  strong {
+    font-family: var(--font-heading);
+    font-size: var(--text-xl);
+    color: var(--text);
+  }
+
+  &:hover:not(:disabled) {
+    border-color: var(--primary-300);
+  }
+
+  &.is-selected {
+    border-color: var(--primary-500);
+    background: var(--primary-500);
+    color: rgb(255 255 255 / 85%);
+
+    strong {
+      color: #ffffff;
+    }
+  }
+
+  &:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    text-decoration: line-through;
+  }
+}
+
+.date-strip__skeleton {
+  flex: 0 0 68px;
+  height: 84px;
+}
+
+.slots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+// ---- Details form ----
+.details {
+  display: grid;
+  gap: var(--space-4);
+
+  @include up(md) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.details__row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-3);
+}
+
+.details__full {
+  @include up(md) {
+    grid-column: 1 / -1;
+  }
+}
+
+.booking__note {
+  padding: var(--space-4);
+  border-radius: var(--radius-sm);
+  background: var(--surface-muted);
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+}
+
+.booking__error {
+  display: flex;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-sm);
+  background: var(--danger-bg);
+  color: var(--danger);
+}
+
+.booking__nav {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-3);
+  margin-top: var(--space-8);
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--border);
+}
+
+// ---- Summary ----
+.booking__summary {
+  padding: var(--space-6);
+  border-radius: var(--radius-lg);
+  background: var(--surface-muted);
+
+  @include up(lg) {
+    position: sticky;
+    top: calc(var(--header-height) + var(--space-4));
+  }
+
+  h2 {
+    font-size: var(--text-lg);
+  }
+
+  dl {
+    display: grid;
+    gap: var(--space-3);
+    margin: 0;
+
+    div {
+      display: grid;
+      gap: 2px;
+    }
+  }
+
+  dt {
+    font-size: var(--text-xs);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-subtle);
+  }
+
+  dd {
+    margin: 0;
+    font-weight: var(--weight-semibold);
+  }
+}
+
+.booking__help {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin: var(--space-6) 0 0;
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--border);
+  font-size: var(--text-sm);
+}
+
+// ---- Confirmation ----
+.confirm {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-4);
+  max-width: 640px;
+  margin-inline: auto;
+  padding: var(--space-10) var(--space-6);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface-raised);
+  box-shadow: var(--shadow);
+  text-align: center;
+
+  h2 {
+    margin: var(--space-2) 0 0;
+  }
+}
+
+.confirm__details {
+  display: grid;
+  gap: var(--space-2);
+  width: 100%;
+  margin: var(--space-4) 0;
+  padding: var(--space-5);
+  border-radius: var(--radius);
+  background: var(--surface-muted);
+  text-align: left;
+
+  div {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-4);
+  }
+
+  dt {
+    color: var(--text-muted);
+  }
+
+  dd {
+    margin: 0;
+    text-align: right;
+  }
+}
+
+.confirm__help {
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+}

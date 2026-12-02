@@ -1,0 +1,94 @@
+<div class="drawer">
+  <div class="drawer__head">
+    <a routerLink="/" (click)="close()" [attr.aria-label]="brand().name + ' home'">
+      <app-logo [name]="brand().name" [src]="brand().logo" />
+    </a>
+    <button
+      type="button"
+      appButton
+      variant="ghost"
+      iconOnly
+      aria-label="Close menu"
+      (click)="close()"
+    >
+      <app-icon name="x" />
+    </button>
+  </div>
+
+  <nav class="drawer__nav" aria-label="Main">
+    <ul>
+      @for (item of menu(); track item.label) {
+        <li>
+          @if (item.children?.length) {
+            <details class="drawer__group">
+              <summary>
+                {{ item.label }}
+                <app-icon name="chevron-down" size="18" />
+              </summary>
+              <ul class="drawer__sub">
+                @if (item.path) {
+                  <li>
+                    <a [routerLink]="item.path" (click)="close()" class="drawer__view-all">
+                      All {{ item.label }}
+                    </a>
+                  </li>
+                }
+                @for (child of item.children; track child.label) {
+                  <li>
+                    @if (child.path) {
+                      <a [routerLink]="child.path" routerLinkActive="is-active" (click)="close()">
+                        {{ child.label }}
+                      </a>
+                    } @else {
+                      <a [href]="child.href" target="_blank" rel="noopener">{{ child.label }}</a>
+                    }
+                  </li>
+                }
+              </ul>
+            </details>
+          } @else if (item.path) {
+            <a
+              class="drawer__link"
+              [routerLink]="item.path"
+              routerLinkActive="is-active"
+              ariaCurrentWhenActive="page"
+              (click)="close()"
+            >
+              {{ item.label }}
+            </a>
+          } @else {
+            <a class="drawer__link" [href]="item.href" target="_blank" rel="noopener">{{
+              item.label
+            }}</a>
+          }
+        </li>
+      }
+    </ul>
+  </nav>
+
+  <div class="drawer__actions">
+    <a appButton block size="lg" routerLink="/appointment" (click)="close()">
+      <app-icon name="calendar-check" size="18" />
+      Book appointment
+    </a>
+    <a appButton block variant="outline" [href]="contact().emergency | telHref">
+      <app-icon name="siren" size="18" />
+      Emergency {{ contact().emergency }}
+    </a>
+    @if (features().whatsappButton) {
+      <a
+        appButton
+        block
+        variant="ghost"
+        [href]="contact().whatsapp | whatsappHref"
+        target="_blank"
+        rel="noopener"
+      >
+        <app-icon name="message-circle" size="18" />
+        Chat on WhatsApp
+      </a>
+    }
+  </div>
+
+  <p class="drawer__hours">{{ contact().hours }}</p>
+</div>

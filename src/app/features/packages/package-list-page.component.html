@@ -1,0 +1,142 @@
+<app-page-hero
+  eyebrow="Preventive care"
+  title="Health check-up packages"
+  lead="Catch problems early. Every package includes a doctor's review of your reports on the same day."
+  [crumbs]="[{ label: 'Health packages' }]"
+/>
+
+<section class="container packages" aria-label="Packages">
+  <div class="packages__toolbar">
+    <div class="cluster" role="group" aria-label="Who is it for">
+      @for (a of audiences(); track a.value) {
+        <button
+          type="button"
+          class="chip"
+          [attr.aria-pressed]="audience() === a.value"
+          (click)="audience.set(a.value)"
+        >
+          {{ a.label }}
+        </button>
+      }
+    </div>
+    <div class="cluster">
+      <label class="packages__select">
+        <span class="visually-hidden">Location</span>
+        <select class="select" [value]="branch()" (change)="branch.set(selectValue($event))">
+          <option value="">All locations</option>
+          @for (b of branches(); track b.slug) {
+            <option [value]="b.slug">{{ b.city }} — {{ b.name }}</option>
+          }
+        </select>
+      </label>
+      <label class="checkbox">
+        <input
+          type="checkbox"
+          [checked]="sortByPrice()"
+          (change)="sortByPrice.set(!sortByPrice())"
+        />
+        Lowest price first
+      </label>
+    </div>
+  </div>
+
+  <ul class="grid grid--3 packages__grid">
+    @for (pkg of visible(); track pkg.slug) {
+      <li class="packages__item">
+        <app-package-card [pkg]="pkg" [visibleGroups]="8" />
+        <label class="checkbox packages__compare">
+          <input
+            type="checkbox"
+            [checked]="isCompared(pkg.slug)"
+            [disabled]="!isCompared(pkg.slug) && compareSlugs().length >= maxCompare"
+            (change)="toggleCompare(pkg.slug)"
+          />
+          Compare
+        </label>
+      </li>
+    }
+  </ul>
+
+  @if (!visible().length) {
+    <p class="packages__empty">No packages match these filters.</p>
+  }
+
+  @if (compared().length >= 2) {
+    <section class="compare" aria-labelledby="compare-title">
+      <h2 id="compare-title">Compare packages</h2>
+      <div class="compare__scroll">
+        <table class="compare__table">
+          <thead>
+            <tr>
+              <th scope="col">Included</th>
+              @for (p of compared(); track p.slug) {
+                <th scope="col">{{ p.name }}</th>
+              }
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="compare__price">
+              <th scope="row">Price</th>
+              @for (p of compared(); track p.slug) {
+                <td>
+                  <strong>{{ p.price | currency: 'INR' : 'symbol' : '1.0-0' }}</strong>
+                  <s>{{ p.mrp | currency: 'INR' : 'symbol' : '1.0-0' }}</s>
+                </td>
+              }
+            </tr>
+            @for (row of compareRows(); track row.name) {
+              <tr>
+                <th scope="row">{{ row.name }}</th>
+                @for (tests of row.cells; track $index) {
+                  <td>
+                    @if (tests.length) {
+                      <ul>
+                        @for (t of tests; track t) {
+                          <li>{{ t }}</li>
+                        }
+                      </ul>
+                    } @else {
+                      <span class="compare__none" aria-label="Not included">—</span>
+                    }
+                  </td>
+                }
+              </tr>
+            }
+            <tr>
+              <th scope="row"><span class="visually-hidden">Book</span></th>
+              @for (p of compared(); track p.slug) {
+                <td>
+                  <a
+                    appButton
+                    size="sm"
+                    routerLink="/appointment"
+                    [queryParams]="{ package: p.slug }"
+                    >Book</a
+                  >
+                </td>
+              }
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  }
+</section>
+
+@if (compared().length) {
+  <div class="compare-tray" role="status">
+    <span>
+      <app-icon name="check" size="18" />
+      {{ compared().length }} of {{ maxCompare }} selected
+      @if (compared().length < 2) {
+        — pick one more to compare
+      }
+    </span>
+    @if (compared().length >= 2) {
+      <a appButton size="sm" variant="white" href="#compare-title">View comparison</a>
+    }
+    <button type="button" appButton size="sm" variant="glass" (click)="compareSlugs.set([])">
+      Clear
+    </button>
+  </div>
+}

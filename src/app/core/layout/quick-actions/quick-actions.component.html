@@ -1,0 +1,44 @@
+<nav class="quick-bar" aria-label="Quick actions">
+  <a class="quick-bar__item quick-bar__item--emergency" [href]="contact().emergency | telHref">
+    <app-icon name="siren" />
+    <span>Emergency</span>
+  </a>
+  @if (features().whatsappButton) {
+    <a
+      class="quick-bar__item"
+      [href]="contact().whatsapp | whatsappHref: whatsappMessage()"
+      target="_blank"
+      rel="noopener"
+    >
+      <app-icon name="message-circle" />
+      <span>WhatsApp</span>
+    </a>
+  }
+  <a class="quick-bar__item quick-bar__item--primary" routerLink="/appointment">
+    <span class="quick-bar__bubble">
+      <app-icon name="calendar-check" />
+    </span>
+    <span>Book</span>
+  </a>
+  <a class="quick-bar__item" [href]="contact().appointments | telHref">
+    <app-icon name="phone" />
+    <span>Call</span>
+  </a>
+  <a class="quick-bar__item" [href]="directionsUrl()" target="_blank" rel="noopener">
+    <app-icon name="navigation" />
+    <span>Directions</span>
+  </a>
+</nav>
+
+@if (features().whatsappButton) {
+  <a
+    class="fab"
+    [href]="contact().whatsapp | whatsappHref: whatsappMessage()"
+    target="_blank"
+    rel="noopener"
+    aria-label="Chat with us on WhatsApp"
+  >
+    <app-icon name="message-circle" size="26" />
+    <span class="fab__label">Chat with us</span>
+  </a>
+}

@@ -1,0 +1,49 @@
+@use 'mixins' as *;
+
+:host {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  margin-bottom: var(--space-10);
+
+  @include up(md) {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+}
+
+.section-header__text {
+  max-width: 680px;
+}
+
+.section-header__title {
+  margin-bottom: var(--space-3);
+}
+
+.section-header__subtitle {
+  margin: 0;
+  font-size: var(--text-lg);
+  color: var(--text-muted);
+}
+
+.section-header__actions:empty {
+  display: none;
+}
+
+:host(.section-header--center) {
+  align-items: center;
+  text-align: center;
+
+  @include up(md) {
+    flex-direction: column;
+  }
+
+  .section-header__text {
+    margin-inline: auto;
+  }
+
+  .eyebrow {
+    justify-content: center;
+  }
+}

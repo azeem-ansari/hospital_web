@@ -1,0 +1,94 @@
+@use 'mixins' as *;
+
+.bento {
+  display: grid;
+  gap: var(--space-5);
+
+  @include up(md) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @include up(lg) {
+    grid-template-columns: 1.3fr 1fr 1fr;
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.bento__feature {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-end;
+  gap: var(--space-4);
+  min-height: 320px;
+  padding: var(--space-8);
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background:
+    radial-gradient(80% 80% at 100% 0%, var(--primary-300), transparent 60%),
+    linear-gradient(150deg, var(--primary-600), var(--secondary-700));
+  color: rgb(255 255 255 / 85%);
+
+  @include up(lg) {
+    grid-row: span 2;
+  }
+}
+
+.bento__years {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: var(--text-xl);
+  font-weight: var(--weight-semibold);
+  color: #ffffff;
+
+  span {
+    display: block;
+    font-size: clamp(4rem, 3rem + 4vw, 6rem);
+    font-weight: var(--weight-extrabold);
+    line-height: 1;
+    letter-spacing: -0.04em;
+  }
+}
+
+.bento__feature-text {
+  max-width: 38ch;
+  margin: 0;
+}
+
+.bento__watermark {
+  position: absolute;
+  top: -30px;
+  right: -40px;
+  color: rgb(255 255 255 / 10%);
+  pointer-events: none;
+}
+
+.bento__item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-6);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface-raised);
+  transition:
+    transform var(--duration) var(--ease),
+    box-shadow var(--duration) var(--ease);
+
+  @include hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow);
+  }
+
+  h3 {
+    margin: var(--space-2) 0 0;
+    font-size: var(--text-lg);
+  }
+
+  p {
+    margin: 0;
+    font-size: var(--text-sm);
+    color: var(--text-muted);
+  }
+}

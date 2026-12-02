@@ -1,0 +1,106 @@
+{
+  "intro": [
+    "What began in 1998 as a 30-bed nursing home in Lucknow has grown into a network of multi-speciality hospitals and clinics across Uttar Pradesh.",
+    "Through every stage of that growth we have kept one promise: to give every patient the care we would want for our own family — skilled, honest and kind."
+  ],
+  "mission": "To make expert, compassionate and affordable healthcare available close to every family we serve.",
+  "vision": "To be the most trusted name in healthcare in the region, known for clinical excellence and for treating every patient with dignity.",
+  "values": [
+    {
+      "icon": "heart",
+      "title": "Compassion",
+      "text": "We listen first and treat every patient as a person, not a case."
+    },
+    {
+      "icon": "shield-check",
+      "title": "Integrity",
+      "text": "Honest advice, clear costs and no unnecessary tests or procedures."
+    },
+    {
+      "icon": "award",
+      "title": "Excellence",
+      "text": "Evidence-based medicine, continuous training and measurable outcomes."
+    },
+    {
+      "icon": "users",
+      "title": "Teamwork",
+      "text": "Doctors, nurses and staff working together around the patient."
+    }
+  ],
+  "timeline": [
+    {
+      "year": "1998",
+      "title": "A 30-bed beginning",
+      "text": "Our first nursing home opens in Hazratganj, Lucknow, with general medicine, surgery and maternity care."
+    },
+    {
+      "year": "2006",
+      "title": "Super speciality hospital",
+      "text": "The Hazratganj hospital expands to 250 beds with cardiology, neurology and a 24 × 7 emergency department."
+    },
+    {
+      "year": "2012",
+      "title": "Kanpur hospital",
+      "text": "Our second hospital opens in Swaroop Nagar, Kanpur, with joint replacement and mother-and-child care."
+    },
+    {
+      "year": "2017",
+      "title": "Cancer & digestive centre",
+      "text": "A dedicated cancer and digestive care centre brings chemotherapy, radiation and advanced endoscopy together."
+    },
+    {
+      "year": "2021",
+      "title": "Varanasi hospital",
+      "text": "A 180-bed multi-speciality hospital opens in Sigra to serve eastern Uttar Pradesh."
+    },
+    {
+      "year": "2025",
+      "title": "Digital-first care",
+      "text": "Online appointments, digital reports and WhatsApp support make care easier to reach."
+    }
+  ],
+  "leadership": [
+    {
+      "name": "Dr. R. K. Saxena",
+      "role": "Founder & Chairman",
+      "bio": "A general surgeon who founded the first hospital in 1998 and still sees patients every week."
+    },
+    {
+      "name": "Mrs. Shalini Kapoor",
+      "role": "Managing Director",
+      "bio": "Leads strategy and operations across all hospitals, with a focus on patient experience."
+    },
+    {
+      "name": "Dr. Anil Verma",
+      "role": "Medical Director",
+      "bio": "Oversees clinical quality, protocols and medical education across the network."
+    },
+    {
+      "name": "Ms. Priya Menon",
+      "role": "Chief Nursing Officer",
+      "bio": "Leads more than 1,200 nurses and our nursing training and quality programmes."
+    }
+  ],
+  "accreditations": [
+    {
+      "icon": "award",
+      "title": "Hospital accreditation",
+      "text": "Our main hospitals follow national hospital accreditation standards for quality and patient safety."
+    },
+    {
+      "icon": "microscope",
+      "title": "Laboratory accreditation",
+      "text": "Our central laboratory follows national standards for testing and calibration laboratories."
+    },
+    {
+      "icon": "graduation-cap",
+      "title": "Teaching hospital",
+      "text": "Recognised for postgraduate medical and nursing training programmes."
+    }
+  ],
+  "image": {
+    "src": "hero/expert-care",
+    "alt": "Our surgical team at work in the operating theatre",
+    "credit": "Unsplash"
+  }
+}

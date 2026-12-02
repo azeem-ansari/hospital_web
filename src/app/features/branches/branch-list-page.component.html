@@ -1,0 +1,30 @@
+<app-page-hero
+  eyebrow="Near you"
+  title="Our hospitals and clinics"
+  [lead]="lead()"
+  [crumbs]="[{ label: 'Our hospitals' }]"
+/>
+
+<section class="container branches" aria-label="Locations">
+  <div class="cluster branches__filters" role="group" aria-label="Filter by city">
+    <button type="button" class="chip" [attr.aria-pressed]="!city()" (click)="city.set('')">
+      All cities
+    </button>
+    @for (c of cities(); track c) {
+      <button type="button" class="chip" [attr.aria-pressed]="city() === c" (click)="city.set(c)">
+        {{ c }}
+      </button>
+    }
+  </div>
+
+  <div class="branches__layout">
+    <ul class="branches__list">
+      @for (branch of visible(); track branch.slug) {
+        <li><app-branch-card [branch]="branch" /></li>
+      }
+    </ul>
+    <div class="branches__map">
+      <app-map [markers]="markers()" label="Map of our hospitals and clinics" height="100%" />
+    </div>
+  </div>
+</section>

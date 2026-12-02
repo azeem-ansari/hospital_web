@@ -1,0 +1,74 @@
+@use 'mixins' as *;
+
+:host {
+  display: block;
+  height: 100%;
+}
+
+.speciality-card {
+  height: 100%;
+
+  // Brand wash that slides in on hover.
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(160deg, var(--primary-50), transparent 65%);
+    opacity: 0;
+    transition: opacity var(--duration) var(--ease);
+  }
+
+  @include hover {
+    &::before {
+      opacity: 1;
+    }
+
+    .speciality-card__icon {
+      background: var(--primary-500);
+      color: #ffffff;
+      transform: rotate(-6deg) scale(1.05);
+    }
+
+    .speciality-card__more {
+      gap: var(--space-2);
+      color: var(--primary-600);
+    }
+  }
+}
+
+.card__body {
+  position: relative;
+}
+
+.speciality-card__icon {
+  margin-bottom: var(--space-3);
+  transition:
+    background-color var(--duration) var(--ease),
+    color var(--duration) var(--ease),
+    transform var(--duration) var(--ease);
+}
+
+.card__title a {
+  color: var(--text);
+  text-decoration: none;
+}
+
+.speciality-card__summary {
+  flex: 1;
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+}
+
+.speciality-card__more {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  margin-top: var(--space-3);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  color: var(--text);
+  transition:
+    gap var(--duration) var(--ease),
+    color var(--duration) var(--ease);
+}

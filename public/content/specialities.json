@@ -1,0 +1,917 @@
+[
+  {
+    "slug": "emergency-critical-care",
+    "name": "Emergency & Critical Care",
+    "category": "medical",
+    "icon": "siren",
+    "summary": "24 × 7 emergency, trauma and intensive care with rapid-response teams.",
+    "overview": [
+      "Our emergency department is open around the clock with emergency physicians, trauma surgeons and critical-care specialists on site at all times.",
+      "Patients are triaged within minutes of arrival, and dedicated ICU, cardiac and neuro beds mean critically ill patients move straight into the right unit."
+    ],
+    "conditions": [
+      "Heart attack",
+      "Stroke",
+      "Road traffic injuries",
+      "Severe breathlessness",
+      "Poisoning",
+      "Burns",
+      "Sepsis"
+    ],
+    "procedures": [
+      "Advanced cardiac life support",
+      "Trauma resuscitation",
+      "Mechanical ventilation",
+      "Bedside ultrasound",
+      "Emergency surgery"
+    ],
+    "symptoms": [
+      "chest pain",
+      "unconscious",
+      "accident",
+      "injury",
+      "bleeding",
+      "severe pain",
+      "breathlessness",
+      "seizure"
+    ],
+    "faqs": [
+      {
+        "question": "Do I need an appointment for emergency care?",
+        "answer": "No. Come straight to the emergency department or call our emergency number for an ambulance; treatment starts before paperwork."
+      },
+      {
+        "question": "Is the emergency department open on holidays?",
+        "answer": "Yes, it is open 24 hours a day, 365 days a year, with specialists on call for every major speciality."
+      }
+    ],
+    "featured": true,
+    "order": 1,
+    "image": {
+      "src": "specialities/emergency",
+      "alt": "Ambulance on its way to the hospital",
+      "credit": "Unsplash"
+    }
+  },
+  {
+    "slug": "cardiology",
+    "name": "Cardiology & Cardiac Surgery",
+    "category": "medical",
+    "icon": "heart-pulse",
+    "summary": "Complete heart care, from preventive check-ups to angioplasty and bypass surgery.",
+    "overview": [
+      "Our heart team brings together interventional cardiologists, cardiac surgeons and cardiac anaesthetists to treat everything from high blood pressure to complex heart disease.",
+      "A round-the-clock cath lab means heart-attack patients can have their blocked artery opened within the critical first hour."
+    ],
+    "conditions": [
+      "Coronary artery disease",
+      "Heart attack",
+      "Heart failure",
+      "Arrhythmia",
+      "Valve disease",
+      "Congenital heart defects"
+    ],
+    "procedures": [
+      "Coronary angiography",
+      "Angioplasty and stenting",
+      "Bypass surgery (CABG)",
+      "Valve repair and replacement",
+      "Pacemaker implantation"
+    ],
+    "symptoms": [
+      "chest pain",
+      "palpitations",
+      "breathlessness",
+      "high blood pressure",
+      "swelling in legs",
+      "fainting"
+    ],
+    "faqs": [
+      {
+        "question": "When should I see a cardiologist?",
+        "answer": "See a cardiologist if you have chest discomfort, breathlessness on exertion, palpitations, or risk factors such as diabetes, high blood pressure or a family history of heart disease."
+      },
+      {
+        "question": "Is angioplasty a major surgery?",
+        "answer": "No. Angioplasty is done through a small puncture in the wrist or groin, and most patients go home within one or two days."
+      }
+    ],
+    "featured": true,
+    "order": 2,
+    "image": {
+      "src": "specialities/cardiology",
+      "alt": "ECG trace on a cardiac monitor",
+      "credit": "Unsplash"
+    }
+  },
+  {
+    "slug": "neurology",
+    "name": "Neurology & Neurosurgery",
+    "category": "medical",
+    "icon": "brain",
+    "summary": "Expert care for stroke, epilepsy, spine problems and brain tumours.",
+    "overview": [
+      "Our neurosciences team treats disorders of the brain, spine and nerves, combining medical neurology with advanced neurosurgery.",
+      "A stroke-ready protocol, neuro-ICU and neuro-navigation in the operating theatre help us act fast and operate with precision."
+    ],
+    "conditions": [
+      "Stroke",
+      "Epilepsy",
+      "Migraine",
+      "Parkinson's disease",
+      "Spine disorders",
+      "Brain tumours"
+    ],
+    "procedures": [
+      "Clot-dissolving therapy for stroke",
+      "EEG and nerve conduction studies",
+      "Spine surgery",
+      "Brain tumour surgery",
+      "Deep brain stimulation evaluation"
+    ],
+    "symptoms": [
+      "headache",
+      "seizure",
+      "numbness",
+      "weakness",
+      "dizziness",
+      "memory loss",
+      "back pain",
+      "tremor"
+    ],
+    "faqs": [
+      {
+        "question": "What are the warning signs of a stroke?",
+        "answer": "Remember BE FAST: Balance loss, Eye changes, Face drooping, Arm weakness, Speech difficulty — Time to call emergency services immediately."
+      },
+      {
+        "question": "Can migraines be treated?",
+        "answer": "Yes. Most people get good control with the right combination of lifestyle changes and preventive medicines."
+      }
+    ],
+    "featured": true,
+    "order": 3,
+    "image": {
+      "src": "specialities/neurology",
+      "alt": "Doctor reviewing brain scans on a tablet",
+      "credit": "Unsplash"
+    }
+  },
+  {
+    "slug": "orthopaedics",
+    "name": "Orthopaedics & Joint Replacement",
+    "category": "surgical",
+    "icon": "bone",
+    "summary": "Joint replacement, sports injuries, fractures and spine care.",
+    "overview": [
+      "Our orthopaedic surgeons treat bone and joint problems at every age, from childhood fractures to knee and hip replacement in later life.",
+      "Minimally invasive and arthroscopic techniques, combined with in-house physiotherapy, help patients walk sooner and recover faster."
+    ],
+    "conditions": [
+      "Knee and hip arthritis",
+      "Fractures",
+      "Sports injuries",
+      "Slipped disc",
+      "Osteoporosis",
+      "Shoulder pain"
+    ],
+    "procedures": [
+      "Total knee replacement",
+      "Hip replacement",
+      "Arthroscopy",
+      "Fracture fixation",
+      "Ligament reconstruction"
+    ],
+    "symptoms": [
+      "joint pain",
+      "knee pain",
+      "back pain",
+      "fracture",
+      "swelling",
+      "stiffness",
+      "sports injury"
+    ],
+    "faqs": [
+      {
+        "question": "How long does recovery take after knee replacement?",
+        "answer": "Most patients walk with support the day after surgery and return to normal daily activities in six to eight weeks."
+      },
+      {
+        "question": "Do all joint problems need surgery?",
+        "answer": "No. Many patients improve with medicines, physiotherapy, weight management and injections; surgery is advised only when these do not help."
+      }
+    ],
+    "featured": true,
+    "order": 4,
+    "image": {
+      "src": "specialities/orthopaedics",
+      "alt": "X-ray of a hand and wrist",
+      "credit": "Unsplash"
+    }
+  },
+  {
+    "slug": "oncology",
+    "name": "Cancer Care",
+    "category": "medical",
+    "icon": "ribbon",
+    "summary": "Medical, surgical and radiation oncology under one roof.",
+    "overview": [
+      "Our cancer centre brings medical, surgical and radiation oncologists together in a weekly tumour board, so every patient gets a single, agreed treatment plan.",
+      "Day-care chemotherapy, modern radiation therapy and counselling support help patients continue treatment with comfort and dignity."
+    ],
+    "conditions": [
+      "Breast cancer",
+      "Head and neck cancer",
+      "Lung cancer",
+      "Blood cancers",
+      "Gastrointestinal cancers",
+      "Gynaecological cancers"
+    ],
+    "procedures": [
+      "Chemotherapy",
+      "Immunotherapy",
+      "Radiation therapy",
+      "Cancer surgery",
+      "Cancer screening"
+    ],
+    "symptoms": [
+      "lump",
+      "unexplained weight loss",
+      "persistent cough",
+      "blood in stool",
+      "non-healing ulcer"
+    ],
+    "faqs": [
+      {
+        "question": "Can cancer be cured?",
+        "answer": "Many cancers can be cured when found early. Even in advanced stages, modern treatment can control the disease for years."
+      },
+      {
+        "question": "Do you offer cancer screening?",
+        "answer": "Yes. Our preventive packages include screening for common cancers such as breast, cervical, oral and colon cancer."
+      }
+    ],
+    "featured": true,
+    "order": 5,
+    "image": {
+      "src": "specialities/oncology",
+      "alt": "Medicine vials and an infusion bottle",
+      "credit": "Unsplash"
+    }
+  },
+  {
+    "slug": "obstetrics-gynaecology",
+    "name": "Obstetrics & Gynaecology",
+    "category": "women-children",
+    "icon": "venus",
+    "summary": "Pregnancy care, safe delivery and women's health at every stage of life.",
+    "overview": [
+      "From the first pregnancy test to menopause, our obstetricians and gynaecologists provide compassionate care for women at every stage of life.",
+      "Our birthing suites are supported by a level-3 neonatal ICU, so mother and baby are safe even in high-risk pregnancies."
+    ],
+    "conditions": [
+      "High-risk pregnancy",
+      "PCOS",
+      "Fibroids",
+      "Endometriosis",
+      "Infertility",
+      "Menopause problems"
+    ],
+    "procedures": [
+      "Normal and painless delivery",
+      "Caesarean section",
+      "Laparoscopic hysterectomy",
+      "Fertility treatment",
+      "Cervical cancer screening"
+    ],
+    "symptoms": [
+      "pregnancy",
+      "irregular periods",
+      "heavy bleeding",
+      "pelvic pain",
+      "infertility",
+      "white discharge"
+    ],
+    "faqs": [
+      {
+        "question": "Do you offer painless delivery?",
+        "answer": "Yes. Epidural analgesia is available round the clock and is given by experienced anaesthetists."
+      },
+      {
+        "question": "How often should I visit during pregnancy?",
+        "answer": "Usually once a month until 28 weeks, every two weeks until 36 weeks, and weekly after that — more often in a high-risk pregnancy."
+      }
+    ],
+    "featured": true,
+    "order": 6,
+    "image": {
+      "src": "specialities/obstetrics",
+      "alt": "Doctor talking with a pregnant patient",
+      "credit": "Unsplash"
+    }
+  },
+  {
+    "slug": "paediatrics",
+    "name": "Paediatrics & Neonatology",
+    "category": "women-children",
+    "icon": "baby",
+    "summary": "Child-friendly care for newborns, children and teenagers.",
+    "overview": [
+      "Our paediatricians care for children from birth to adolescence, covering vaccinations, growth, nutrition and illness.",
+      "Our neonatal ICU supports premature and sick newborns with specialist neonatologists and trained nurses around the clock."
+    ],
+    "conditions": [
+      "Fever and infections",
+      "Asthma",
+      "Premature birth",
+      "Neonatal jaundice",
+      "Growth and nutrition concerns",
+      "Childhood allergies"
+    ],
+    "procedures": [
+      "Vaccination",
+      "Neonatal intensive care",
+      "Developmental assessment",
+      "Paediatric emergency care"
+    ],
+    "symptoms": [
+      "fever in child",
+      "baby not feeding",
+      "cough in child",
+      "vaccination",
+      "rash",
+      "jaundice"
+    ],
+    "faqs": [
+      {
+        "question": "Do you follow the national vaccination schedule?",
+        "answer": "Yes, along with optional vaccines recommended by the Indian Academy of Pediatrics, which your paediatrician will discuss with you."
+      },
+      {
+        "question": "Is a paediatrician available at night?",
+        "answer": "Yes. Paediatricians are available 24 × 7 in the emergency department and neonatal ICU."
+      }
+    ],
+    "featured": true,
+    "order": 7,
+    "image": {
+      "src": "specialities/paediatrics",
+      "alt": "Smiling doctor examining a baby on its mother’s lap",
+      "credit": "Unsplash"
+    }
+  },
+  {
+    "slug": "gastroenterology",
+    "name": "Gastroenterology & Liver Care",
+    "category": "medical",
+    "icon": "pill",
+    "summary": "Stomach, liver and digestive care with advanced endoscopy.",
+    "overview": [
+      "Our gastroenterologists and GI surgeons treat problems of the food pipe, stomach, intestines, liver and pancreas.",
+      "A dedicated endoscopy suite allows quick diagnosis and many treatments without open surgery."
+    ],
+    "conditions": [
+      "Acidity and reflux",
+      "Fatty liver",
+      "Hepatitis",
+      "Gallstones",
+      "Irritable bowel syndrome",
+      "Pancreatitis"
+    ],
+    "procedures": [
+      "Endoscopy",
+      "Colonoscopy",
+      "ERCP",
+      "Laparoscopic gallbladder removal",
+      "Liver function evaluation"
+    ],
+    "symptoms": [
+      "stomach pain",
+      "acidity",
+      "vomiting",
+      "constipation",
+      "diarrhoea",
+      "jaundice",
+      "blood in stool"
+    ],
+    "faqs": [
+      {
+        "question": "Is endoscopy painful?",
+        "answer": "No. It is done under light sedation and usually takes 10 to 15 minutes; most patients go home the same day."
+      },
+      {
+        "question": "Can fatty liver be reversed?",
+        "answer": "In most cases, yes — with weight loss, regular exercise, a balanced diet and avoiding alcohol."
+      }
+    ],
+    "featured": true,
+    "order": 8,
+    "image": {
+      "src": "specialities/gastroenterology",
+      "alt": "Specialist holding an endoscope beside a monitor",
+      "credit": "Unsplash"
+    }
+  },
+  {
+    "slug": "nephrology",
+    "name": "Nephrology & Dialysis",
+    "category": "medical",
+    "icon": "droplets",
+    "summary": "Kidney disease care, dialysis and transplant support.",
+    "overview": [
+      "Our nephrologists diagnose and treat kidney disease early to slow its progress, and manage high blood pressure and diabetes that damage the kidneys.",
+      "Our dialysis units run in shifts through the day, with a comfortable chair for every patient and trained dialysis technicians."
+    ],
+    "conditions": [
+      "Chronic kidney disease",
+      "Acute kidney injury",
+      "Kidney stones",
+      "Nephrotic syndrome",
+      "Kidney failure"
+    ],
+    "procedures": [
+      "Haemodialysis",
+      "Peritoneal dialysis",
+      "Kidney biopsy",
+      "Kidney transplant work-up"
+    ],
+    "symptoms": [
+      "swelling in feet",
+      "reduced urine",
+      "foamy urine",
+      "high blood pressure",
+      "kidney stone"
+    ],
+    "faqs": [
+      {
+        "question": "How often is dialysis needed?",
+        "answer": "Most patients with kidney failure need haemodialysis two to three times a week, about four hours each session."
+      },
+      {
+        "question": "Can kidney damage be stopped?",
+        "answer": "Early treatment and good control of blood pressure and blood sugar can slow or stop the progress of many kidney diseases."
+      }
+    ],
+    "order": 9,
+    "image": {
+      "src": "specialities/nephrology",
+      "alt": "Hospital room with monitoring equipment and an infusion stand",
+      "credit": "Unsplash"
+    }
+  },
+  {
+    "slug": "urology",
+    "name": "Urology",
+    "category": "surgical",
+    "icon": "activity",
+    "summary": "Kidney stone, prostate and urinary tract treatment, often without cuts.",
+    "overview": [
+      "Our urologists treat conditions of the kidneys, bladder, prostate and urinary tract in men and women.",
+      "Laser and endoscopic techniques let us remove most kidney stones and treat prostate enlargement without open surgery."
+    ],
+    "conditions": [
+      "Kidney stones",
+      "Enlarged prostate",
+      "Urinary tract infection",
+      "Urinary incontinence",
+      "Prostate cancer"
+    ],
+    "procedures": ["Laser stone removal (RIRS)", "TURP", "Cystoscopy", "Lithotripsy"],
+    "symptoms": [
+      "burning urination",
+      "frequent urination",
+      "kidney stone",
+      "blood in urine",
+      "flank pain"
+    ],
+    "faqs": [
+      {
+        "question": "Can kidney stones be removed without surgery?",
+        "answer": "Many small stones pass with medicines and fluids. Larger stones can usually be removed with laser through the urinary passage, without any cut."
+      },
+      {
+        "question": "Is an enlarged prostate cancer?",
+        "answer": "No, it is usually a benign condition common after 50, but a urologist should check it to rule out other causes."
+      }
+    ],
+    "order": 10,
+    "image": {
+      "src": "specialities/urology",
+      "alt": "Surgical team at work in an operating theatre",
+      "credit": "Unsplash"
+    }
+  },
+  {
+    "slug": "pulmonology",
+    "name": "Pulmonology & Respiratory Care",
+    "category": "medical",
+    "icon": "wind",
+    "summary": "Asthma, COPD, sleep apnoea and lung infection care.",
+    "overview": [
+      "Our chest physicians diagnose and treat breathing problems, lung infections and sleep-related breathing disorders.",
+      "Lung function tests, bronchoscopy and a sleep lab help us find the cause and choose the right treatment."
+    ],
+    "conditions": [
+      "Asthma",
+      "COPD",
+      "Tuberculosis",
+      "Pneumonia",
+      "Sleep apnoea",
+      "Interstitial lung disease"
+    ],
+    "procedures": [
+      "Pulmonary function test",
+      "Bronchoscopy",
+      "Sleep study",
+      "Pulmonary rehabilitation"
+    ],
+    "symptoms": ["cough", "breathlessness", "wheezing", "snoring", "chest tightness"],
+    "faqs": [
+      {
+        "question": "How is asthma different from COPD?",
+        "answer": "Asthma often starts young and is largely reversible with inhalers; COPD usually follows years of smoking or smoke exposure and is more persistent."
+      },
+      {
+        "question": "Do you test for sleep apnoea?",
+        "answer": "Yes, our sleep lab performs overnight sleep studies; a home sleep test is also available."
+      }
+    ],
+    "order": 11,
+    "image": {
+      "src": "specialities/pulmonology",
+      "alt": "Model of human lungs and airways",
+      "credit": "Unsplash"
+    }
+  },
+  {
+    "slug": "general-surgery",
+    "name": "General & Laparoscopic Surgery",
+    "category": "surgical",
+    "icon": "bandage",
+    "summary": "Keyhole surgery for hernia, gallbladder, appendix and more.",
+    "overview": [
+      "Our general surgeons perform most routine operations through small keyhole incisions, which means less pain and a faster return home.",
+      "Day-care surgery is available for many procedures, so patients can go home on the same day."
+    ],
+    "conditions": [
+      "Hernia",
+      "Gallstones",
+      "Appendicitis",
+      "Piles and fissures",
+      "Thyroid swelling",
+      "Breast lumps"
+    ],
+    "procedures": [
+      "Laparoscopic hernia repair",
+      "Laparoscopic cholecystectomy",
+      "Appendectomy",
+      "Laser piles treatment",
+      "Thyroidectomy"
+    ],
+    "symptoms": ["hernia", "lump", "piles", "abdominal pain", "swelling"],
+    "faqs": [
+      {
+        "question": "How soon can I return to work after laparoscopic surgery?",
+        "answer": "Most patients return to desk work within a week, and to heavier work in three to four weeks."
+      },
+      {
+        "question": "Is laser treatment for piles permanent?",
+        "answer": "Laser treatment has a low recurrence rate, especially when combined with a fibre-rich diet and good bowel habits."
+      }
+    ],
+    "order": 12,
+    "image": {
+      "src": "specialities/general-surgery",
+      "alt": "Surgeons operating in a bright operating theatre",
+      "credit": "Unsplash"
+    }
+  },
+  {
+    "slug": "ent",
+    "name": "ENT (Ear, Nose & Throat)",
+    "category": "surgical",
+    "icon": "ear",
+    "summary": "Hearing, sinus, tonsil and voice problems for all ages.",
+    "overview": [
+      "Our ENT surgeons treat problems of the ear, nose, throat, head and neck in children and adults.",
+      "Endoscopic sinus surgery, microscope-assisted ear surgery and a full hearing-test lab are available on site."
+    ],
+    "conditions": [
+      "Sinusitis",
+      "Tonsillitis",
+      "Hearing loss",
+      "Ear infections",
+      "Vertigo",
+      "Voice disorders"
+    ],
+    "procedures": [
+      "Endoscopic sinus surgery",
+      "Tonsillectomy",
+      "Tympanoplasty",
+      "Audiometry",
+      "Hearing aid fitting"
+    ],
+    "symptoms": ["ear pain", "hearing loss", "blocked nose", "sore throat", "dizziness", "snoring"],
+    "faqs": [
+      {
+        "question": "Do children's tonsils always need removing?",
+        "answer": "No. Surgery is advised only for repeated severe infections or when enlarged tonsils affect breathing or sleep."
+      },
+      {
+        "question": "Can hearing loss be treated?",
+        "answer": "Many types can — with medicines, surgery or modern hearing aids. A hearing test is the first step."
+      }
+    ],
+    "order": 13
+  },
+  {
+    "slug": "ophthalmology",
+    "name": "Eye Care (Ophthalmology)",
+    "category": "surgical",
+    "icon": "eye",
+    "summary": "Cataract, glaucoma, retina and vision correction.",
+    "overview": [
+      "Our eye surgeons offer complete eye care, from routine vision checks to advanced cataract and retina surgery.",
+      "Stitch-less cataract surgery with premium lens options lets most patients see clearly the very next day."
+    ],
+    "conditions": [
+      "Cataract",
+      "Glaucoma",
+      "Diabetic retinopathy",
+      "Refractive errors",
+      "Dry eye",
+      "Squint"
+    ],
+    "procedures": [
+      "Phaco cataract surgery",
+      "Glaucoma treatment",
+      "Retina laser",
+      "LASIK evaluation",
+      "Squint correction"
+    ],
+    "symptoms": [
+      "blurred vision",
+      "eye pain",
+      "red eye",
+      "watering eyes",
+      "headache while reading"
+    ],
+    "faqs": [
+      {
+        "question": "When should cataract be operated?",
+        "answer": "When it starts affecting daily activities such as reading, driving or recognising faces — there is no need to wait for it to 'ripen'."
+      },
+      {
+        "question": "How often should diabetics have an eye check-up?",
+        "answer": "At least once a year, even with good vision, because diabetic eye damage can start without symptoms."
+      }
+    ],
+    "order": 14,
+    "image": {
+      "src": "specialities/ophthalmology",
+      "alt": "Patient having an eye examination",
+      "credit": "Unsplash"
+    }
+  },
+  {
+    "slug": "dental",
+    "name": "Dental Care",
+    "category": "surgical",
+    "icon": "tooth",
+    "summary": "Family dentistry, root canals, implants and smile design.",
+    "overview": [
+      "Our dental clinic offers gentle, modern care for the whole family, from children's first check-ups to implants and full-mouth rehabilitation.",
+      "Digital X-rays and strict sterilisation keep treatment safe, quick and comfortable."
+    ],
+    "conditions": [
+      "Tooth decay",
+      "Gum disease",
+      "Missing teeth",
+      "Misaligned teeth",
+      "Tooth sensitivity"
+    ],
+    "procedures": [
+      "Root canal treatment",
+      "Dental implants",
+      "Braces and aligners",
+      "Teeth whitening",
+      "Crowns and bridges"
+    ],
+    "symptoms": ["toothache", "bleeding gums", "sensitive teeth", "bad breath", "broken tooth"],
+    "faqs": [
+      {
+        "question": "Is root canal treatment painful?",
+        "answer": "With modern anaesthesia it feels much like a filling; most treatments are completed in one or two visits."
+      },
+      {
+        "question": "How long do dental implants last?",
+        "answer": "With good oral hygiene and regular check-ups, implants can last a lifetime."
+      }
+    ],
+    "order": 15,
+    "image": {
+      "src": "specialities/dental",
+      "alt": "Dental check-up with a mirror and probe",
+      "credit": "Unsplash"
+    }
+  },
+  {
+    "slug": "dermatology",
+    "name": "Dermatology & Cosmetology",
+    "category": "medical",
+    "icon": "sparkles",
+    "summary": "Skin, hair and nail conditions and aesthetic treatments.",
+    "overview": [
+      "Our dermatologists treat skin, hair and nail conditions with evidence-based medicine and modern procedures.",
+      "Aesthetic services such as chemical peels and laser treatments are performed in a medical setting by qualified specialists."
+    ],
+    "conditions": ["Acne", "Eczema", "Psoriasis", "Hair loss", "Pigmentation", "Fungal infections"],
+    "procedures": [
+      "Chemical peels",
+      "Laser hair reduction",
+      "PRP for hair loss",
+      "Skin biopsy",
+      "Mole removal"
+    ],
+    "symptoms": ["rash", "itching", "acne", "hair fall", "skin allergy", "dark spots"],
+    "faqs": [
+      {
+        "question": "Can psoriasis be cured?",
+        "answer": "Psoriasis is long-term, but modern treatments can keep the skin clear for long periods."
+      },
+      {
+        "question": "Is laser hair reduction safe for Indian skin?",
+        "answer": "Yes, when done with the right laser settings by a trained dermatologist."
+      }
+    ],
+    "order": 16,
+    "image": {
+      "src": "specialities/dermatology",
+      "alt": "Skin specialist treating a patient’s face",
+      "credit": "Unsplash"
+    }
+  },
+  {
+    "slug": "endocrinology",
+    "name": "Endocrinology & Diabetes",
+    "category": "medical",
+    "icon": "syringe",
+    "summary": "Diabetes, thyroid and hormone disorders.",
+    "overview": [
+      "Our endocrinologists treat diabetes, thyroid disease and other hormone disorders with personalised plans.",
+      "A diabetes education team helps patients with diet, insulin use and glucose monitoring to prevent complications."
+    ],
+    "conditions": [
+      "Type 1 and type 2 diabetes",
+      "Thyroid disorders",
+      "Obesity",
+      "PCOS",
+      "Osteoporosis",
+      "Growth disorders"
+    ],
+    "procedures": [
+      "Diabetes management plans",
+      "Insulin pump guidance",
+      "Continuous glucose monitoring",
+      "Thyroid ultrasound"
+    ],
+    "symptoms": [
+      "high sugar",
+      "excessive thirst",
+      "weight gain",
+      "weight loss",
+      "tiredness",
+      "thyroid"
+    ],
+    "faqs": [
+      {
+        "question": "Can type 2 diabetes go into remission?",
+        "answer": "Some people achieve remission with significant weight loss and lifestyle change, especially early after diagnosis."
+      },
+      {
+        "question": "How often should HbA1c be checked?",
+        "answer": "Every three months while treatment is being adjusted, and every six months once sugars are stable."
+      }
+    ],
+    "order": 17,
+    "image": {
+      "src": "specialities/endocrinology",
+      "alt": "Checking blood sugar with a glucose meter",
+      "credit": "Unsplash"
+    }
+  },
+  {
+    "slug": "radiology",
+    "name": "Radiology & Imaging",
+    "category": "diagnostics",
+    "icon": "scan",
+    "summary": "MRI, CT, ultrasound and digital X-ray with quick reports.",
+    "overview": [
+      "Our imaging department offers MRI, CT, ultrasound, mammography and digital X-ray, all reported by experienced radiologists.",
+      "Most reports are ready on the same day and are shared digitally with your doctor."
+    ],
+    "conditions": ["Diagnosis support for all specialities"],
+    "procedures": [
+      "3 Tesla MRI",
+      "128-slice CT",
+      "Ultrasound and Doppler",
+      "Digital mammography",
+      "Image-guided biopsy"
+    ],
+    "symptoms": ["mri", "ct scan", "x-ray", "ultrasound", "scan"],
+    "faqs": [
+      {
+        "question": "Do I need a prescription for a scan?",
+        "answer": "Yes, a doctor's prescription is needed for MRI, CT and most ultrasound scans."
+      },
+      {
+        "question": "How long does an MRI take?",
+        "answer": "Usually 20 to 45 minutes, depending on the body part being scanned."
+      }
+    ],
+    "order": 18,
+    "image": {
+      "src": "specialities/radiology",
+      "alt": "Scanning machine in an imaging suite",
+      "credit": "Unsplash"
+    }
+  },
+  {
+    "slug": "laboratory",
+    "name": "Laboratory Medicine",
+    "category": "diagnostics",
+    "icon": "microscope",
+    "summary": "Accurate blood tests with home sample collection.",
+    "overview": [
+      "Our fully automated laboratory runs routine and specialised tests in biochemistry, haematology, microbiology and pathology.",
+      "Home sample collection and online reports make testing convenient for families and older patients."
+    ],
+    "conditions": ["Diagnosis support for all specialities"],
+    "procedures": [
+      "Blood tests",
+      "Urine tests",
+      "Biopsy and histopathology",
+      "Culture and sensitivity",
+      "Home sample collection"
+    ],
+    "symptoms": ["blood test", "sugar test", "thyroid test", "lab report"],
+    "faqs": [
+      {
+        "question": "Do I need to fast before a blood test?",
+        "answer": "Only for some tests, such as fasting sugar and lipid profile — usually 8 to 12 hours. Water is allowed."
+      },
+      {
+        "question": "Can samples be collected at home?",
+        "answer": "Yes. Book a home collection by phone or WhatsApp and a trained phlebotomist will visit at your chosen time."
+      }
+    ],
+    "order": 19,
+    "image": {
+      "src": "specialities/laboratory",
+      "alt": "Blood sample tubes in a laboratory rack",
+      "credit": "Unsplash"
+    }
+  },
+  {
+    "slug": "physiotherapy",
+    "name": "Physiotherapy & Rehabilitation",
+    "category": "medical",
+    "icon": "footprints",
+    "summary": "Recovery after surgery, stroke or injury, and pain relief.",
+    "overview": [
+      "Our physiotherapists help patients regain strength, movement and independence after surgery, injury or illness.",
+      "Programmes are tailored for joint replacement, stroke, sports injuries, back pain and cardiac rehabilitation."
+    ],
+    "conditions": [
+      "Back and neck pain",
+      "Post-surgery stiffness",
+      "Stroke recovery",
+      "Sports injuries",
+      "Frozen shoulder"
+    ],
+    "procedures": [
+      "Exercise therapy",
+      "Electrotherapy",
+      "Manual therapy",
+      "Cardiac rehabilitation",
+      "Neuro rehabilitation"
+    ],
+    "symptoms": ["back pain", "neck pain", "stiffness", "difficulty walking", "shoulder pain"],
+    "faqs": [
+      {
+        "question": "How many physiotherapy sessions will I need?",
+        "answer": "It depends on the condition; your physiotherapist will set goals and review progress every few sessions."
+      },
+      {
+        "question": "Do I need a doctor's referral?",
+        "answer": "A referral helps but is not required; our physiotherapists will assess you and involve a doctor if needed."
+      }
+    ],
+    "order": 20,
+    "image": {
+      "src": "specialities/physiotherapy",
+      "alt": "Physiotherapist treating a patient’s shoulder",
+      "credit": "Unsplash"
+    }
+  }
+]

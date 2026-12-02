@@ -1,0 +1,86 @@
+{
+  "name": "hospital-website",
+  "version": "0.0.0",
+  "scripts": {
+    "ng": "ng",
+    "start": "ng serve",
+    "build": "npm run content && npm run validate && npm run brand && npm run images && ng build && node scripts/postbuild.ts",
+    "build:pages": "npm run content && npm run validate && npm run brand && npm run images && ng build --base-href /hospital_web/ && node scripts/postbuild.ts",
+    "watch": "ng build --watch --configuration development",
+    "test": "ng test --watch=false",
+    "lint": "ng lint",
+    "test:watch": "ng test",
+    "test:coverage": "ng test --watch=false --coverage",
+    "lint:fix": "ng lint --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "e2e": "playwright test",
+    "e2e:install": "playwright install chromium",
+    "verify": "npm run lint && npm run typecheck:scripts && npm run format:check && npm test && npm run build",
+    "validate": "node scripts/validate-content.ts",
+    "images": "node scripts/optimize-images.mjs",
+    "typecheck:scripts": "tsc -p tsconfig.scripts.json",
+    "content": "node scripts/build-markdown.ts",
+    "prestart": "npm run content && npm run brand && npm run images",
+    "pretest": "npm run content",
+    "brand": "node scripts/generate-brand-assets.ts",
+    "lighthouse": "lhci autorun",
+    "pretest:coverage": "npm run content",
+    "pretest:watch": "npm run content"
+  },
+  "private": true,
+  "packageManager": "npm@11.16.0",
+  "dependencies": {
+    "@angular/cdk": "^22.3.0",
+    "@angular/common": "^22.3.0",
+    "@angular/compiler": "^22.3.0",
+    "@angular/core": "^22.3.0",
+    "@angular/forms": "^22.3.0",
+    "@angular/platform-browser": "^22.3.0",
+    "@angular/platform-server": "^22.3.0",
+    "@angular/router": "^22.3.0",
+    "@angular/ssr": "^22.3.0",
+    "@fontsource-variable/inter": "^5.3.0",
+    "@fontsource-variable/plus-jakarta-sans": "^5.3.0",
+    "leaflet": "^1.9.4",
+    "lucide": "^1.85.0",
+    "rxjs": "~7.8.0",
+    "tslib": "^2.3.0"
+  },
+  "devDependencies": {
+    "@angular/build": "^22.3.0",
+    "@angular/cli": "^22.3.0",
+    "@angular/compiler-cli": "^22.3.0",
+    "@axe-core/playwright": "^4.14.1",
+    "@eslint/js": "^10.0.1",
+    "@lhci/cli": "^0.16.1",
+    "@playwright/test": "^1.65.1",
+    "@types/leaflet": "^1.9.23",
+    "@types/node": "^22.12.0",
+    "@vitest/coverage-v8": "^5.1.2",
+    "angular-eslint": "22.8.0",
+    "eslint": "^10.14.0",
+    "jsdom": "^31.0.0",
+    "lint-staged": "^17.6.3",
+    "marked": "^18.4.0",
+    "prettier": "^3.8.1",
+    "sharp": "^0.35.6",
+    "typescript": "~6.0.2",
+    "typescript-eslint": "8.72.2",
+    "vitest": "^5.0.0",
+    "zod": "^4.6.7"
+  },
+  "engines": {
+    "node": "^22.18.0 || >=24.0.0"
+  },
+  "lint-staged": {
+    "*.{ts,html}": [
+      "eslint --fix",
+      "prettier --write"
+    ],
+    "*.{scss,json,md,js,mjs}": [
+      "prettier --write"
+    ]
+  },
+  "type": "module"
+}

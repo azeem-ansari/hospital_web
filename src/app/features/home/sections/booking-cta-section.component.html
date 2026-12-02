@@ -1,0 +1,61 @@
+<section class="container booking-cta" aria-labelledby="booking-cta-title">
+  <div class="booking-cta__text">
+    <p class="eyebrow">Appointments</p>
+    <h2 id="booking-cta-title">See a specialist without the wait</h2>
+    <p>
+      Tell us who the appointment is for and we'll take you to the next step. Prefer to talk? Call
+      <a [href]="phone() | telHref">{{ phone() }}</a>.
+    </p>
+    <ul class="booking-cta__points">
+      <li><app-icon name="circle-check" size="18" /> Confirmed on WhatsApp or SMS</li>
+      <li><app-icon name="circle-check" size="18" /> Reschedule any time</li>
+      <li><app-icon name="circle-check" size="18" /> No booking fee</li>
+    </ul>
+  </div>
+
+  <form class="booking-cta__form" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+    <label class="field">
+      <span class="field__label">Patient name</span>
+      <input
+        class="input"
+        formControlName="name"
+        autocomplete="name"
+        placeholder="Full name"
+        [attr.aria-invalid]="showError('name')"
+        aria-describedby="cta-name-error"
+      />
+      @if (showError('name')) {
+        <span class="field__error" id="cta-name-error">Please enter the patient's name.</span>
+      }
+    </label>
+    <label class="field">
+      <span class="field__label">Mobile number</span>
+      <input
+        class="input"
+        type="tel"
+        formControlName="phone"
+        autocomplete="tel"
+        inputmode="tel"
+        placeholder="10-digit mobile"
+        [attr.aria-invalid]="showError('phone')"
+        aria-describedby="cta-phone-error"
+      />
+      @if (showError('phone')) {
+        <span class="field__error" id="cta-phone-error">Enter a valid 10-digit mobile number.</span>
+      }
+    </label>
+    <label class="field">
+      <span class="field__label">Speciality (optional)</span>
+      <select class="select" formControlName="speciality">
+        <option value="">Not sure — help me choose</option>
+        @for (speciality of specialities(); track speciality.slug) {
+          <option [value]="speciality.slug">{{ speciality.name }}</option>
+        }
+      </select>
+    </label>
+    <button appButton type="submit" size="lg" block>
+      Continue booking
+      <app-icon class="btn__arrow" name="arrow-right" size="18" />
+    </button>
+  </form>
+</section>

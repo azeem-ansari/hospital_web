@@ -1,0 +1,148 @@
+<app-page-hero
+  eyebrow="About us"
+  [title]="'The story of ' + brand().name"
+  [lead]="brand().tagline + '. ' + brand().about"
+  [crumbs]="[{ label: 'About us' }]"
+/>
+
+@if (about(); as a) {
+  <section class="section" aria-labelledby="story-title">
+    <div class="container story">
+      <div>
+        <p class="eyebrow">Our story</p>
+        <h2 id="story-title">Built on one simple promise</h2>
+        @for (p of a.intro; track $index) {
+          <p class="story__text">{{ p }}</p>
+        }
+        <div class="story__mv">
+          <div class="story__card">
+            <span class="icon-tile icon-tile--solid"><app-icon name="sparkles" size="22" /></span>
+            <h3>Our mission</h3>
+            <p>{{ a.mission }}</p>
+          </div>
+          <div class="story__card">
+            <span class="icon-tile icon-tile--accent"><app-icon name="eye" size="22" /></span>
+            <h3>Our vision</h3>
+            <p>{{ a.vision }}</p>
+          </div>
+        </div>
+      </div>
+      <app-media
+        class="story__media"
+        [image]="a.image"
+        icon="hospital"
+        ratio="4/5"
+        sizes="(min-width: 1024px) 36vw, 92vw"
+      />
+    </div>
+  </section>
+
+  <section class="about-stats" aria-label="Our numbers">
+    <div class="container about-stats__grid">
+      @for (stat of stats(); track stat.label) {
+        <div>
+          <p class="about-stats__value"><span [appCountUp]="stat.value"></span>{{ stat.suffix }}</p>
+          <p class="about-stats__label">{{ stat.label }}</p>
+        </div>
+      }
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="values-title">
+    <div class="container">
+      <app-section-header
+        titleId="values-title"
+        eyebrow="What we stand for"
+        title="Our values"
+        align="center"
+      />
+      <div class="grid grid--4">
+        @for (value of a.values; track value.title; let i = $index) {
+          <article class="value-card" appReveal [revealDelay]="i * 80">
+            <span class="icon-tile"><app-icon [name]="value.icon" size="24" /></span>
+            <h3>{{ value.title }}</h3>
+            <p>{{ value.text }}</p>
+          </article>
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--muted" aria-labelledby="journey-title">
+    <div class="container">
+      <app-section-header
+        titleId="journey-title"
+        eyebrow="Milestones"
+        title="Our journey"
+        align="center"
+      />
+      <ol class="timeline">
+        @for (m of a.timeline; track m.year; let odd = $odd) {
+          <li class="timeline__item" [class.timeline__item--right]="odd" appReveal>
+            <span class="timeline__dot" aria-hidden="true"></span>
+            <div class="timeline__card">
+              <p class="timeline__year">{{ m.year }}</p>
+              <h3>{{ m.title }}</h3>
+              <p>{{ m.text }}</p>
+            </div>
+          </li>
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="leaders-title">
+    <div class="container">
+      <app-section-header
+        titleId="leaders-title"
+        eyebrow="Leadership"
+        title="The people who lead us"
+      />
+      <div class="grid grid--4">
+        @for (leader of a.leadership; track leader.name) {
+          <article class="card leader-card">
+            <app-media
+              [image]="leader.photo"
+              [initials]="initials(leader.name)"
+              ratio="1"
+              sizes="(min-width: 1024px) 22vw, (min-width: 640px) 45vw, 90vw"
+              tone="secondary"
+            />
+            <div class="card__body">
+              <h3 class="card__title">{{ leader.name }}</h3>
+              <p class="leader-card__role">{{ leader.role }}</p>
+              <p class="leader-card__bio">{{ leader.bio }}</p>
+            </div>
+          </article>
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--muted" aria-labelledby="quality-title">
+    <div class="container">
+      <app-section-header
+        titleId="quality-title"
+        eyebrow="Quality & safety"
+        title="Accreditations and recognition"
+      />
+      <div class="grid grid--3">
+        @for (item of a.accreditations; track item.title) {
+          <article class="value-card value-card--row">
+            <span class="icon-tile icon-tile--solid"
+              ><app-icon [name]="item.icon" size="22"
+            /></span>
+            <div>
+              <h3>{{ item.title }}</h3>
+              <p>{{ item.text }}</p>
+            </div>
+          </article>
+        }
+      </div>
+      <div class="about-cta">
+        <a appButton size="lg" routerLink="/doctors">Meet our doctors</a>
+        <a appButton size="lg" variant="outline" routerLink="/careers">Work with us</a>
+      </div>
+    </div>
+  </section>
+}

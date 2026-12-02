@@ -1,0 +1,112 @@
+@use 'mixins' as *;
+
+.drawer {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  padding: var(--space-4) var(--space-5) var(--space-8);
+}
+
+.drawer__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: var(--space-4);
+  border-bottom: 1px solid var(--border);
+
+  a {
+    text-decoration: none;
+  }
+}
+
+.drawer__nav {
+  flex: 1;
+  padding-block: var(--space-4);
+
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+}
+
+.drawer__link,
+.drawer__group summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 52px;
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-sm);
+  color: var(--text);
+  font-family: var(--font-heading);
+  font-size: var(--text-lg);
+  font-weight: var(--weight-semibold);
+  text-decoration: none;
+  cursor: pointer;
+  list-style: none;
+
+  &::-webkit-details-marker {
+    display: none;
+  }
+
+  &.is-active {
+    color: var(--primary-600);
+  }
+}
+
+.drawer__group {
+  app-icon {
+    transition: transform var(--duration) var(--ease);
+  }
+
+  &[open] {
+    summary {
+      color: var(--primary-600);
+    }
+
+    app-icon {
+      transform: rotate(180deg);
+    }
+  }
+}
+
+.drawer__sub {
+  display: grid;
+  gap: 2px;
+  margin: 0 0 var(--space-3) var(--space-2) !important;
+  padding-left: var(--space-3) !important;
+  border-left: 2px solid var(--primary-100);
+
+  a {
+    display: block;
+    padding: var(--space-2) var(--space-3);
+    border-radius: var(--radius-sm);
+    color: var(--text-muted);
+    text-decoration: none;
+
+    &.is-active {
+      color: var(--primary-600);
+      background: var(--primary-50);
+    }
+  }
+}
+
+.drawer__view-all {
+  font-weight: var(--weight-semibold);
+  color: var(--primary-600) !important;
+}
+
+.drawer__actions {
+  display: grid;
+  gap: var(--space-3);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--border);
+}
+
+.drawer__hours {
+  margin: var(--space-4) 0 0;
+  font-size: var(--text-sm);
+  text-align: center;
+  color: var(--text-muted);
+}

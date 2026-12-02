@@ -1,0 +1,46 @@
+@use 'mixins' as *;
+
+.branches {
+  padding-block: var(--space-10) var(--space-16);
+}
+
+.branches__filters {
+  margin-bottom: var(--space-6);
+}
+
+.branches__layout {
+  display: grid;
+  gap: var(--space-6);
+
+  @include up(lg) {
+    grid-template-columns: 1.1fr 0.9fr;
+    align-items: start;
+  }
+}
+
+.branches__list {
+  display: grid;
+  gap: var(--space-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  @include up(md) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.branches__map {
+  height: 380px;
+
+  @include up(lg) {
+    position: sticky;
+    top: calc(var(--header-height) + var(--space-4));
+    height: calc(100dvh - var(--header-height) - var(--space-8));
+    order: 2;
+  }
+
+  app-map {
+    height: 100%;
+  }
+}

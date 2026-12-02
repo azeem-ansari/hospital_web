@@ -1,0 +1,66 @@
+[
+  {
+    "id": "t1",
+    "name": "Ramesh K.",
+    "city": "Lucknow",
+    "speciality": "cardiology",
+    "rating": 5,
+    "quote": "I reached the emergency with severe chest pain at 2 am. Within 40 minutes my blocked artery was opened. The team saved my life and explained every step to my family."
+  },
+  {
+    "id": "t2",
+    "name": "Sushma D.",
+    "city": "Kanpur",
+    "speciality": "orthopaedics",
+    "rating": 5,
+    "quote": "After years of knee pain I had both knees replaced. I was walking the next day and now I go for morning walks again without any support."
+  },
+  {
+    "id": "t3",
+    "name": "Ayesha R.",
+    "city": "Lucknow",
+    "speciality": "obstetrics-gynaecology",
+    "rating": 5,
+    "quote": "Mine was a high-risk pregnancy, but the doctors and nurses made me feel calm and safe. Our daughter was born healthy, and the NICU team checked on her every hour."
+  },
+  {
+    "id": "t4",
+    "name": "Prakash S.",
+    "city": "Varanasi",
+    "speciality": "neurology",
+    "rating": 5,
+    "quote": "My father had a stroke and was treated within the golden hour. Thanks to the quick response and rehab, he is talking and walking again."
+  },
+  {
+    "id": "t5",
+    "name": "Meenakshi T.",
+    "city": "Kanpur",
+    "speciality": "oncology",
+    "rating": 5,
+    "quote": "The cancer team planned my treatment together and the day-care chemo unit was comfortable and kind. I have now completed treatment and feel hopeful."
+  },
+  {
+    "id": "t6",
+    "name": "Vivek A.",
+    "city": "Lucknow",
+    "speciality": "general-surgery",
+    "rating": 4,
+    "quote": "My gallbladder surgery was done by keyhole in the morning and I went home the same evening. Clear instructions, no surprises in the bill."
+  },
+  {
+    "id": "t7",
+    "name": "Farida N.",
+    "city": "Lucknow",
+    "speciality": "paediatrics",
+    "rating": 5,
+    "quote": "Our son was born early and spent three weeks in the NICU. The doctors were patient with all our questions, and today he is a happy, healthy toddler."
+  },
+  {
+    "id": "t8",
+    "name": "Gopal M.",
+    "city": "Varanasi",
+    "speciality": "nephrology",
+    "rating": 5,
+    "quote": "I come for dialysis three times a week. The staff know me by name, the unit is spotless, and the timings are always on schedule."
+  }
+]

@@ -1,0 +1,30 @@
+<section class="container quick-tiles" aria-label="Quick actions">
+  <ul class="quick-tiles__grid">
+    @for (tile of tiles; track tile.path) {
+      <li>
+        <a class="quick-tiles__tile" [routerLink]="tile.path">
+          <span class="icon-tile">
+            <app-icon [name]="tile.icon" size="24" />
+          </span>
+          <span class="quick-tiles__text">
+            <strong>{{ tile.title }}</strong>
+            <span>{{ tile.text }}</span>
+          </span>
+          <app-icon class="quick-tiles__arrow" name="arrow-up-right" size="20" />
+        </a>
+      </li>
+    }
+    <li>
+      <a class="quick-tiles__tile quick-tiles__tile--emergency" [href]="emergencyPhone() | telHref">
+        <span class="icon-tile">
+          <app-icon name="siren" size="24" />
+        </span>
+        <span class="quick-tiles__text">
+          <strong>Emergency 24 × 7</strong>
+          <span>{{ emergencyPhone() }}</span>
+        </span>
+        <app-icon class="quick-tiles__arrow" name="phone-call" size="20" />
+      </a>
+    </li>
+  </ul>
+</section>

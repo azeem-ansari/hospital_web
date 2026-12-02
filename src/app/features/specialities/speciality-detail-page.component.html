@@ -1,0 +1,146 @@
+@if (speciality(); as s) {
+  <section class="spec-hero">
+    <div class="container spec-hero__inner">
+      <div>
+        <nav aria-label="Breadcrumb">
+          <ol class="breadcrumb">
+            <li><a routerLink="/">Home</a></li>
+            <li><a routerLink="/specialities">Specialities</a></li>
+            <li>
+              <span aria-current="page">{{ s.name }}</span>
+            </li>
+          </ol>
+        </nav>
+        <span class="icon-tile icon-tile--solid spec-hero__icon" style="--tile: 64px">
+          <app-icon [name]="s.icon" size="30" />
+        </span>
+        <h1>{{ s.name }}</h1>
+        <p class="lead">{{ s.summary }}</p>
+        <div class="cluster">
+          <a appButton size="lg" routerLink="/appointment" [queryParams]="{ speciality: s.slug }">
+            <app-icon name="calendar-check" size="18" />
+            Book a consultation
+          </a>
+          <a appButton size="lg" variant="outline" [href]="contact().appointments | telHref">
+            <app-icon name="phone" size="18" />
+            Talk to us
+          </a>
+        </div>
+      </div>
+      <app-media
+        class="spec-hero__media"
+        [image]="s.image"
+        [icon]="s.icon"
+        ratio="4/3"
+        sizes="(min-width: 1024px) 40vw, 92vw"
+        priority
+      />
+    </div>
+  </section>
+
+  <nav class="spec-tabs" aria-label="On this page">
+    <div class="container">
+      <a href="#overview">Overview</a>
+      <a href="#conditions">Conditions &amp; treatments</a>
+      @if (doctors().length) {
+        <a href="#doctors">Doctors</a>
+      }
+      @if (branches().length) {
+        <a href="#locations">Locations</a>
+      }
+      @if (faqItems().length) {
+        <a href="#faqs">FAQs</a>
+      }
+    </div>
+  </nav>
+
+  <div class="container spec-body">
+    <section id="overview" aria-labelledby="overview-title">
+      <h2 id="overview-title">Overview</h2>
+      @for (p of s.overview; track $index) {
+        <p class="spec-body__text">{{ p }}</p>
+      }
+    </section>
+
+    <section id="conditions" class="spec-columns" aria-label="Conditions and treatments">
+      <div class="spec-panel">
+        <h2>Conditions we treat</h2>
+        <ul class="spec-list">
+          @for (c of s.conditions; track c) {
+            <li><app-icon name="circle-check" size="18" /> {{ c }}</li>
+          }
+        </ul>
+      </div>
+      <div class="spec-panel spec-panel--accent">
+        <h2>Treatments &amp; procedures</h2>
+        <ul class="spec-list">
+          @for (p of s.procedures; track p) {
+            <li><app-icon name="sparkles" size="18" /> {{ p }}</li>
+          }
+        </ul>
+      </div>
+    </section>
+  </div>
+
+  @if (doctors().length) {
+    <section id="doctors" class="section section--muted" aria-labelledby="doctors-title">
+      <div class="container">
+        <div class="spec-section-head">
+          <h2 id="doctors-title">{{ s.name }} specialists</h2>
+          <a routerLink="/doctors" [queryParams]="{ speciality: s.slug }">
+            See all in the directory
+            <app-icon name="arrow-right" size="16" />
+          </a>
+        </div>
+        <div class="grid grid--auto" style="--min: 260px">
+          @for (doctor of doctors(); track doctor.slug) {
+            <app-doctor-card [doctor]="doctor" />
+          }
+        </div>
+      </div>
+    </section>
+  }
+
+  @if (branches().length) {
+    <section id="locations" class="section" aria-labelledby="locations-title">
+      <div class="container">
+        <h2 id="locations-title">Where we offer {{ s.name }}</h2>
+        <div class="grid grid--3">
+          @for (branch of branches(); track branch.slug) {
+            <app-branch-card [branch]="branch" />
+          }
+        </div>
+      </div>
+    </section>
+  }
+
+  @if (faqItems().length) {
+    <section id="faqs" class="section section--muted" aria-labelledby="faqs-title">
+      <div class="container spec-faqs">
+        <h2 id="faqs-title">Frequently asked questions</h2>
+        <app-accordion [items]="faqItems()" [openFirst]="true" />
+      </div>
+    </section>
+  }
+
+  @if (related().length) {
+    <section class="section" aria-labelledby="related-title">
+      <div class="container">
+        <h2 id="related-title">Related specialities</h2>
+        <div class="grid grid--4">
+          @for (r of related(); track r.slug) {
+            <app-speciality-card [speciality]="r" />
+          }
+        </div>
+      </div>
+    </section>
+  }
+} @else if (!specialityResource.isLoading()) {
+  <app-empty-state
+    icon="stethoscope"
+    title="We couldn't find that speciality"
+    text="Browse all our specialities to find the right department."
+    linkLabel="View all specialities"
+    linkPath="/specialities"
+  />
+}

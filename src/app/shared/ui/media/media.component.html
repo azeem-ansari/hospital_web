@@ -1,0 +1,20 @@
+@if (image(); as img) {
+  <img
+    class="media__img"
+    [ngSrc]="img.src"
+    [alt]="img.alt"
+    fill
+    [sizes]="sizes()"
+    [priority]="priority()"
+  />
+} @else {
+  <div class="media__art" aria-hidden="true">
+    <span class="media__ring media__ring--1"></span>
+    <span class="media__ring media__ring--2"></span>
+    @if (initials()) {
+      <span class="media__initials">{{ initials() }}</span>
+    } @else {
+      <app-icon class="media__icon" [name]="icon()" [size]="96" [strokeWidth]="1.1" />
+    }
+  </div>
+}

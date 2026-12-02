@@ -1,0 +1,51 @@
+<app-page-hero
+  eyebrow="Centres of excellence"
+  title="Our specialities"
+  lead="Specialist teams, modern technology and coordinated care across every major speciality. Search by department or by a symptom you have."
+  [crumbs]="[{ label: 'Specialities' }]"
+/>
+
+<section class="container specialities" aria-label="Specialities">
+  <div class="specialities__toolbar">
+    <label class="specialities__search">
+      <span class="visually-hidden">Search specialities or symptoms</span>
+      <app-icon name="search" size="20" />
+      <input
+        type="search"
+        placeholder="Search a speciality or symptom, e.g. back pain"
+        [value]="query()"
+        (input)="onSearch($event)"
+      />
+    </label>
+    <div class="cluster" role="group" aria-label="Filter by category">
+      @for (c of categories; track c.value) {
+        <button
+          type="button"
+          class="chip"
+          [attr.aria-pressed]="category() === c.value"
+          (click)="category.set(c.value)"
+        >
+          {{ c.label }}
+        </button>
+      }
+    </div>
+  </div>
+
+  <p class="specialities__count" aria-live="polite">
+    {{ results().length }} {{ results().length === 1 ? 'speciality' : 'specialities' }}
+  </p>
+
+  @if (results().length) {
+    <ul class="grid grid--auto specialities__grid" style="--min: 260px">
+      @for (s of results(); track s.slug; let i = $index) {
+        <li appReveal [revealDelay]="(i % 4) * 60">
+          <app-speciality-card [speciality]="s" />
+        </li>
+      }
+    </ul>
+  } @else {
+    <p class="specialities__empty">
+      No speciality matches "{{ query() }}". Try another word, or call us and we'll guide you.
+    </p>
+  }
+</section>

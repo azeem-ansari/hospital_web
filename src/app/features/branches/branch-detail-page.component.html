@@ -1,0 +1,133 @@
+@if (branch(); as b) {
+  <section class="branch-hero">
+    <div class="container">
+      <nav aria-label="Breadcrumb">
+        <ol class="breadcrumb">
+          <li><a routerLink="/">Home</a></li>
+          <li><a routerLink="/branches">Our hospitals</a></li>
+          <li>
+            <span aria-current="page">{{ b.name }}</span>
+          </li>
+        </ol>
+      </nav>
+      <div class="branch-hero__grid">
+        <div>
+          <div class="cluster">
+            <span class="badge"
+              >{{ b.type === 'hospital' ? 'Hospital' : 'Clinic' }} · {{ b.city }}</span
+            >
+            @if (b.emergency) {
+              <span class="badge badge--danger"
+                ><app-icon name="siren" size="12" /> 24 × 7 Emergency</span
+              >
+            }
+            @if (b.beds) {
+              <span class="badge badge--neutral">{{ b.beds }} beds</span>
+            }
+          </div>
+          <h1>{{ b.name }}</h1>
+          <p class="lead">{{ b.summary }}</p>
+          <ul class="branch-contact">
+            <li>
+              <app-icon name="map-pin" size="20" /> <span>{{ b.address }}</span>
+            </li>
+            <li>
+              <app-icon name="clock" size="20" /> <span>{{ b.timings }}</span>
+            </li>
+            <li>
+              <app-icon name="phone" size="20" />
+              <a [href]="b.phone | telHref">{{ b.phone }}</a>
+            </li>
+            @if (b.email) {
+              <li>
+                <app-icon name="mail" size="20" />
+                <a [href]="'mailto:' + b.email">{{ b.email }}</a>
+              </li>
+            }
+          </ul>
+          <div class="cluster">
+            <a appButton size="lg" routerLink="/appointment" [queryParams]="{ branch: b.slug }">
+              <app-icon name="calendar-check" size="18" />
+              Book at this location
+            </a>
+            <a
+              appButton
+              size="lg"
+              variant="outline"
+              [href]="directions()"
+              target="_blank"
+              rel="noopener"
+            >
+              <app-icon name="navigation" size="18" />
+              Get directions
+            </a>
+          </div>
+        </div>
+        <app-media
+          class="branch-hero__media"
+          [image]="b.image"
+          [icon]="b.type === 'hospital' ? 'hospital' : 'building'"
+          tone="secondary"
+          ratio="4/3"
+          sizes="(min-width: 1024px) 40vw, 92vw"
+          priority
+        />
+      </div>
+    </div>
+  </section>
+
+  <div class="container branch-body">
+    <section aria-labelledby="facilities-title">
+      <h2 id="facilities-title">Facilities</h2>
+      <ul class="facility-list">
+        @for (facility of b.facilities; track facility) {
+          <li><app-icon name="circle-check" size="18" /> {{ facility }}</li>
+        }
+      </ul>
+
+      <h2 id="specialities-title" class="branch-body__spaced">Specialities available</h2>
+      <ul class="speciality-links">
+        @for (s of b.specialityList; track s.slug) {
+          <li>
+            <a [routerLink]="['/specialities', s.slug]">
+              <span class="icon-tile" style="--tile: 36px"
+                ><app-icon [name]="s.icon" size="18"
+              /></span>
+              {{ s.name }}
+            </a>
+          </li>
+        }
+      </ul>
+    </section>
+
+    <aside aria-label="Map">
+      <app-map [markers]="markers()" [label]="'Map showing ' + b.name" height="360px" />
+    </aside>
+  </div>
+
+  @if (doctors().length) {
+    <section class="section section--muted" aria-labelledby="branch-doctors-title">
+      <div class="container">
+        <div class="branch-section-head">
+          <h2 id="branch-doctors-title">Doctors at {{ b.name }}</h2>
+          <a routerLink="/doctors" [queryParams]="{ branch: b.slug }">
+            Filter in the directory <app-icon name="arrow-right" size="16" />
+          </a>
+        </div>
+        <div class="grid grid--auto" style="--min: 260px">
+          @for (doctor of doctors(); track doctor.slug) {
+            <app-doctor-card [doctor]="doctor" />
+          }
+        </div>
+      </div>
+    </section>
+  }
+} @else if (!branchResource.isLoading()) {
+  <app-empty-state
+    icon="hospital"
+    title="We couldn't find that location"
+    text="See all our hospitals and clinics to find the one nearest you."
+    linkLabel="View all locations"
+    linkPath="/branches"
+  />
+}

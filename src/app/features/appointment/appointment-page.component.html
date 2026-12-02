@@ -1,0 +1,436 @@
+<app-page-hero
+  eyebrow="Appointments"
+  title="Book an appointment"
+  lead="Choose a hospital, doctor and time that suits you. It takes about a minute."
+  [crumbs]="[{ label: 'Book an appointment' }]"
+/>
+
+<section class="container booking" aria-label="Booking">
+  @if (result(); as r) {
+    <div class="confirm" role="status">
+      <span class="icon-tile icon-tile--solid confirm__icon" style="--tile: 72px">
+        <app-icon name="circle-check" size="36" />
+      </span>
+      @if (r.status === 'sent') {
+        <h2>Request received</h2>
+        <p class="lead mx-auto">
+          Thank you. Our care team will call you to confirm your appointment, usually within 2
+          working hours.
+        </p>
+      } @else {
+        <h2>Almost done — send the message</h2>
+        <p class="lead mx-auto">
+          We opened WhatsApp (or your email app) with your request filled in. Tap
+          <strong>Send</strong>
+          there, and our team will confirm your appointment.
+        </p>
+        @if (r.link) {
+          <a appButton size="lg" [href]="r.link" target="_blank" rel="noopener">
+            <app-icon name="send" size="18" />
+            Open it again
+          </a>
+        }
+      }
+      <dl class="confirm__details">
+        <div>
+          <dt>Reference</dt>
+          <dd>
+            <strong>{{ r.reference }}</strong>
+          </dd>
+        </div>
+        @if (summary().branch) {
+          <div>
+            <dt>Hospital</dt>
+            <dd>{{ summary().branch }}</dd>
+          </div>
+        }
+        @if (summary().doctor) {
+          <div>
+            <dt>Doctor</dt>
+            <dd>{{ summary().doctor }}</dd>
+          </div>
+        }
+        @if (selectedPackage(); as pkg) {
+          <div>
+            <dt>Package</dt>
+            <dd>{{ pkg.name }}</dd>
+          </div>
+        }
+        <div>
+          <dt>When</dt>
+          <dd>{{ summary().date }} at {{ summary().time }}</dd>
+        </div>
+      </dl>
+      <p class="confirm__help">
+        Questions? Call
+        <a [href]="contact().appointments | telHref">{{ contact().appointments }}</a>.
+      </p>
+      <a appButton variant="outline" routerLink="/">Back to home</a>
+    </div>
+  } @else {
+    <ol class="stepper" id="booking-steps" aria-label="Booking steps">
+      @for (s of steps(); track s; let i = $index) {
+        <li
+          class="stepper__step"
+          [class.is-current]="i === stepIndex()"
+          [class.is-done]="i < stepIndex()"
+          [attr.aria-current]="i === stepIndex() ? 'step' : null"
+        >
+          <button
+            type="button"
+            (click)="goTo(i)"
+            [disabled]="i > stepIndex() && !isStepComplete(steps()[i - 1])"
+          >
+            <span class="stepper__num">
+              @if (i < stepIndex()) {
+                <app-icon name="check" size="16" />
+              } @else {
+                {{ i + 1 }}
+              }
+            </span>
+            <span class="stepper__label">{{ stepLabels[s] }}</span>
+          </button>
+        </li>
+      }
+    </ol>
+
+    <div class="booking__layout">
+      <div class="booking__panel">
+        @switch (currentStep()) {
+          @case ('where') {
+            <h2 class="booking__title">Where would you like to be seen?</h2>
+            @if (selectedPackage(); as pkg) {
+              <div class="booking__package">
+                <app-icon name="shield-check" size="22" />
+                <div>
+                  <strong>{{ pkg.name }}</strong>
+                  <span
+                    >{{ pkg.price | currency: 'INR' : 'symbol' : '1.0-0' }} ·
+                    {{ pkg.preparation }}</span
+                  >
+                </div>
+              </div>
+            }
+            <fieldset class="booking__fieldset">
+              <legend class="field__label">Hospital or clinic</legend>
+              <div class="choice-grid">
+                @for (b of branchOptions(); track b.slug) {
+                  <label class="choice" [class.is-selected]="branchChoice() === b.slug">
+                    <input
+                      type="radio"
+                      name="branch"
+                      [value]="b.slug"
+                      [checked]="branchChoice() === b.slug"
+                      (change)="chooseBranch(b.slug)"
+                    />
+                    <span class="choice__title">{{ b.name }}</span>
+                    <span class="choice__meta"
+                      ><app-icon name="map-pin" size="14" /> {{ b.city }}</span
+                    >
+                  </label>
+                }
+              </div>
+            </fieldset>
+            @if (!isPackage()) {
+              <label class="field booking__speciality">
+                <span class="field__label">Speciality</span>
+                <select
+                  class="select"
+                  [value]="specialityChoice()"
+                  (change)="chooseSpeciality($event)"
+                  [disabled]="!branchChoice()"
+                >
+                  <option value="">
+                    {{ branchChoice() ? 'Choose a speciality' : 'Choose a hospital first' }}
+                  </option>
+                  @for (s of specialityOptions(); track s.slug) {
+                    <option [value]="s.slug">{{ s.name }}</option>
+                  }
+                </select>
+                <span class="field__hint"
+                  >Not sure? <a routerLink="/specialities">Find care by symptom</a> or call
+                  us.</span
+                >
+              </label>
+            }
+          }
+
+          @case ('doctor') {
+            <h2 class="booking__title">Choose your doctor</h2>
+            <div class="choice-grid choice-grid--doctors" role="radiogroup" aria-label="Doctor">
+              <label class="choice" [class.is-selected]="doctorChoice() === anyDoctor">
+                <input
+                  type="radio"
+                  name="doctor"
+                  [value]="anyDoctor"
+                  [checked]="doctorChoice() === anyDoctor"
+                  (change)="chooseDoctor(anyDoctor)"
+                />
+                <span class="choice__avatar choice__avatar--any"
+                  ><app-icon name="users" size="20"
+                /></span>
+                <span class="choice__title">First available doctor</span>
+                <span class="choice__meta">The earliest slot with any specialist</span>
+              </label>
+              @for (d of doctorOptions(); track d.slug) {
+                <label class="choice" [class.is-selected]="doctorChoice() === d.slug">
+                  <input
+                    type="radio"
+                    name="doctor"
+                    [value]="d.slug"
+                    [checked]="doctorChoice() === d.slug"
+                    (change)="chooseDoctor(d.slug)"
+                  />
+                  <span class="choice__avatar">{{ initials(d.name) }}</span>
+                  <span class="choice__title">{{ d.name }}</span>
+                  <span class="choice__meta"
+                    >{{ d.designation }} · {{ d.experienceYears }}+ yrs</span
+                  >
+                </label>
+              }
+            </div>
+            @if (!doctorOptions().length) {
+              <p class="booking__note">
+                No doctor of this speciality practises here yet. Choose "First available doctor" and
+                we'll arrange the best option.
+              </p>
+            }
+          }
+
+          @case ('when') {
+            <h2 class="booking__title">Pick a date and time</h2>
+            @if (!dates().length) {
+              <div class="date-strip">
+                @for (i of [1, 2, 3, 4, 5, 6, 7]; track i) {
+                  <span class="skeleton date-strip__skeleton"></span>
+                }
+              </div>
+            } @else {
+              <div class="date-strip" role="radiogroup" aria-label="Date">
+                @for (d of dates(); track d.iso) {
+                  <button
+                    type="button"
+                    role="radio"
+                    class="date-strip__day"
+                    [class.is-selected]="dateChoice() === d.iso"
+                    [attr.aria-checked]="dateChoice() === d.iso"
+                    [disabled]="!d.open"
+                    [attr.aria-label]="
+                      d.dayLabel +
+                      ' ' +
+                      d.dayNumber +
+                      ' ' +
+                      d.monthLabel +
+                      (d.open ? '' : ', not available')
+                    "
+                    (click)="chooseDate(d.iso)"
+                  >
+                    <span>{{ d.dayLabel }}</span>
+                    <strong>{{ d.dayNumber }}</strong>
+                    <span>{{ d.monthLabel }}</span>
+                  </button>
+                }
+              </div>
+            }
+            @if (dateChoice()) {
+              @if (slotGroups().length) {
+                @for (group of slotGroups(); track group.label) {
+                  <fieldset class="booking__fieldset">
+                    <legend class="field__label">{{ group.label }}</legend>
+                    <div class="slots">
+                      @for (slot of group.slots; track slot.value) {
+                        <button
+                          type="button"
+                          class="chip"
+                          [attr.aria-pressed]="timeChoice() === slot.value"
+                          (click)="timeChoice.set(slot.value)"
+                        >
+                          {{ slot.label }}
+                        </button>
+                      }
+                    </div>
+                  </fieldset>
+                }
+              } @else {
+                <p class="booking__note">No more slots on this day. Please pick another date.</p>
+              }
+            } @else if (dates().length) {
+              <p class="booking__note">Greyed-out days have no OPD for your choice.</p>
+            }
+          }
+
+          @case ('details') {
+            <h2 class="booking__title">Who is the appointment for?</h2>
+            <form
+              class="details"
+              [formGroup]="form"
+              (ngSubmit)="submit()"
+              novalidate
+              id="details-form"
+            >
+              <label class="field">
+                <span class="field__label">Patient's full name *</span>
+                <input
+                  class="input"
+                  formControlName="name"
+                  autocomplete="name"
+                  [attr.aria-invalid]="showError('name')"
+                />
+                @if (showError('name')) {
+                  <span class="field__error">Please enter the patient's name.</span>
+                }
+              </label>
+              <label class="field">
+                <span class="field__label">Mobile number *</span>
+                <input
+                  class="input"
+                  type="tel"
+                  inputmode="tel"
+                  formControlName="phone"
+                  autocomplete="tel"
+                  [attr.aria-invalid]="showError('phone')"
+                />
+                @if (showError('phone')) {
+                  <span class="field__error">Enter a valid 10-digit mobile number.</span>
+                }
+              </label>
+              <label class="field">
+                <span class="field__label">Email (optional)</span>
+                <input
+                  class="input"
+                  type="email"
+                  formControlName="email"
+                  autocomplete="email"
+                  [attr.aria-invalid]="showError('email')"
+                />
+                @if (showError('email')) {
+                  <span class="field__error">Check the email address.</span>
+                }
+              </label>
+              <div class="details__row">
+                <label class="field">
+                  <span class="field__label">Age</span>
+                  <input
+                    class="input"
+                    inputmode="numeric"
+                    formControlName="age"
+                    [attr.aria-invalid]="showError('age')"
+                  />
+                </label>
+                <label class="field">
+                  <span class="field__label">Gender</span>
+                  <select class="select" formControlName="gender">
+                    <option value="">Prefer not to say</option>
+                    <option value="Female">Female</option>
+                    <option value="Male">Male</option>
+                    <option value="Other">Other</option>
+                  </select>
+                </label>
+              </div>
+              <fieldset class="booking__fieldset">
+                <legend class="field__label">Visit type</legend>
+                <div class="cluster">
+                  <label class="checkbox"
+                    ><input type="radio" formControlName="visit" value="new" /> New
+                    consultation</label
+                  >
+                  <label class="checkbox"
+                    ><input type="radio" formControlName="visit" value="follow-up" />
+                    Follow-up</label
+                  >
+                </div>
+              </fieldset>
+              <label class="field details__full">
+                <span class="field__label">Anything we should know? (optional)</span>
+                <textarea class="textarea" formControlName="notes" rows="3"></textarea>
+              </label>
+              <label class="visually-hidden" aria-hidden="true">
+                Leave this empty
+                <input tabindex="-1" autocomplete="off" formControlName="website" />
+              </label>
+              <label class="checkbox details__full">
+                <input type="checkbox" formControlName="consent" />
+                <span
+                  >I agree to be contacted about this appointment and accept the
+                  <a routerLink="/privacy">privacy policy</a>. *</span
+                >
+              </label>
+              @if (showError('consent')) {
+                <span class="field__error details__full">Please accept to continue.</span>
+              }
+              @if (error()) {
+                <p class="booking__error details__full" role="alert">
+                  <app-icon name="circle-alert" size="18" /> {{ error() }}
+                </p>
+              }
+            </form>
+          }
+        }
+
+        <div class="booking__nav">
+          @if (stepIndex() > 0) {
+            <button type="button" appButton variant="ghost" (click)="goTo(stepIndex() - 1)">
+              Back
+            </button>
+          }
+          @if (currentStep() === 'details') {
+            <button type="submit" form="details-form" appButton size="lg" [disabled]="submitting()">
+              {{ submitting() ? 'Sending…' : 'Confirm booking' }}
+              <app-icon name="check" size="18" />
+            </button>
+          } @else {
+            <button
+              type="button"
+              appButton
+              size="lg"
+              [disabled]="!isStepComplete(currentStep())"
+              (click)="next()"
+            >
+              Continue
+              <app-icon class="btn__arrow" name="arrow-right" size="18" />
+            </button>
+          }
+        </div>
+      </div>
+
+      <aside class="booking__summary" aria-label="Your booking">
+        <h2>Your booking</h2>
+        <dl>
+          @if (selectedPackage(); as pkg) {
+            <div>
+              <dt>Package</dt>
+              <dd>{{ pkg.name }}</dd>
+            </div>
+          }
+          <div>
+            <dt>Hospital</dt>
+            <dd>{{ summary().branch || '—' }}</dd>
+          </div>
+          @if (!isPackage()) {
+            <div>
+              <dt>Speciality</dt>
+              <dd>{{ summary().speciality || '—' }}</dd>
+            </div>
+            <div>
+              <dt>Doctor</dt>
+              <dd>{{ summary().doctor || '—' }}</dd>
+            </div>
+          }
+          <div>
+            <dt>Date</dt>
+            <dd>{{ summary().date || '—' }}</dd>
+          </div>
+          <div>
+            <dt>Time</dt>
+            <dd>{{ summary().time || '—' }}</dd>
+          </div>
+        </dl>
+        <p class="booking__help">
+          <app-icon name="phone" size="16" />
+          Prefer to talk?
+          <a [href]="contact().appointments | telHref">{{ contact().appointments }}</a>
+        </p>
+      </aside>
+    </div>
+  }
+</section>

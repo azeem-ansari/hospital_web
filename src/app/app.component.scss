@@ -1,0 +1,43 @@
+@use 'mixins' as *;
+
+:host {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  // Room for the fixed quick-actions bar on phones.
+  padding-bottom: var(--quick-bar-height);
+
+  @include up(lg) {
+    padding-bottom: 0;
+  }
+}
+
+:host(.focus-mode) {
+  padding-bottom: 0;
+}
+
+main {
+  flex: 1;
+
+  &:focus {
+    outline: none;
+  }
+}
+
+.skip-link {
+  position: absolute;
+  top: var(--space-2);
+  left: var(--space-2);
+  z-index: calc(var(--z-header) + 1);
+  padding: var(--space-3) var(--space-5);
+  border-radius: var(--radius-sm);
+  background: var(--primary-600);
+  color: #ffffff;
+  font-weight: var(--weight-semibold);
+  transform: translateY(-200%);
+  transition: transform var(--duration-fast) var(--ease);
+
+  &:focus {
+    transform: none;
+  }
+}

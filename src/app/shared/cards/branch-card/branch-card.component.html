@@ -1,0 +1,47 @@
+@let b = branch();
+<article class="card card--interactive branch-card">
+  <div class="branch-card__media">
+    <app-media
+      [image]="b.image"
+      [icon]="b.type === 'hospital' ? 'hospital' : 'building'"
+      tone="secondary"
+      ratio="16/9"
+      sizes="(min-width: 1024px) 30vw, 90vw"
+    />
+    <div class="branch-card__badges">
+      <span class="badge badge--neutral">{{ b.type === 'hospital' ? 'Hospital' : 'Clinic' }}</span>
+      @if (b.emergency) {
+        <span class="badge badge--danger">
+          <app-icon name="siren" size="12" />
+          24 × 7 Emergency
+        </span>
+      }
+    </div>
+  </div>
+  <div class="card__body">
+    <p class="branch-card__city">{{ b.city }}</p>
+    <h3 class="card__title">
+      <a class="card__link" [routerLink]="['/branches', b.slug]">{{ b.name }}</a>
+    </h3>
+    <ul class="branch-card__meta">
+      <li>
+        <app-icon name="map-pin" size="16" />
+        <span>{{ b.address }}</span>
+      </li>
+      <li>
+        <app-icon name="clock" size="16" />
+        <span>{{ b.timings }}</span>
+      </li>
+    </ul>
+  </div>
+  <div class="branch-card__actions">
+    <a appButton variant="outline" size="sm" [href]="b.phone | telHref">
+      <app-icon name="phone" size="16" />
+      Call
+    </a>
+    <a appButton variant="outline" size="sm" [href]="directions()" target="_blank" rel="noopener">
+      <app-icon name="navigation" size="16" />
+      Directions
+    </a>
+  </div>
+</article>

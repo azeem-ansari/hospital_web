@@ -1,0 +1,46 @@
+// Shared Sass helpers. Use in any component stylesheet with:  @use 'mixins' as *;
+
+$breakpoints: (
+  sm: 640px,
+  md: 768px,
+  lg: 1024px,
+  xl: 1280px,
+);
+
+/// Styles for screens at least this wide (mobile-first).
+@mixin up($name) {
+  @media (min-width: map-get($breakpoints, $name)) {
+    @content;
+  }
+}
+
+/// Styles for screens narrower than this breakpoint.
+@mixin down($name) {
+  @media (max-width: calc(#{map-get($breakpoints, $name)} - 0.02px)) {
+    @content;
+  }
+}
+
+/// Visible keyboard focus ring, consistent across components.
+@mixin focus-ring($offset: 3px) {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: $offset;
+}
+
+/// Clamp text to a number of lines with an ellipsis.
+@mixin line-clamp($lines) {
+  display: -webkit-box;
+  -webkit-line-clamp: $lines;
+  line-clamp: $lines;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/// Hover effects only on devices that can hover (avoids sticky hover on phones).
+@mixin hover {
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      @content;
+    }
+  }
+}

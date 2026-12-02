@@ -1,0 +1,90 @@
+:host {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  width: 100%;
+  container-type: inline-size;
+  // Soft brand gradient doubles as the loading placeholder behind photos.
+  background: linear-gradient(135deg, var(--primary-100), var(--primary-200));
+}
+
+:host(.media--secondary) {
+  --art-from: var(--secondary-500);
+  --art-to: var(--primary-600);
+}
+
+:host(.media--accent) {
+  --art-from: var(--accent-500);
+  --art-to: var(--primary-500);
+}
+
+.media__img {
+  object-fit: cover;
+}
+
+// ---- Artwork used when no photo is set ----
+.media__art {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 20% 15%, rgb(255 255 255 / 22%), transparent 40%),
+    radial-gradient(circle at 85% 90%, rgb(0 0 0 / 18%), transparent 45%),
+    linear-gradient(
+      135deg,
+      var(--art-from, var(--primary-500)),
+      var(--art-to, var(--secondary-500))
+    );
+  color: rgb(255 255 255 / 85%);
+
+  // Fine dot grid for texture.
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgb(255 255 255 / 18%) 1px, transparent 1px);
+    background-size: 18px 18px;
+    mask-image: linear-gradient(160deg, #000 20%, transparent 80%);
+  }
+}
+
+.media__icon {
+  position: relative;
+  width: 34%;
+  max-width: 120px;
+
+  ::ng-deep svg {
+    width: 100%;
+    height: auto;
+  }
+}
+
+.media__initials {
+  position: relative;
+  font-family: var(--font-heading);
+  font-size: clamp(2.5rem, 12cqi, 4.5rem);
+  font-weight: var(--weight-extrabold);
+  letter-spacing: -0.03em;
+  color: #ffffff;
+  text-shadow: 0 6px 24px rgb(0 0 0 / 18%);
+}
+
+.media__ring {
+  position: absolute;
+  border: 1px solid rgb(255 255 255 / 22%);
+  border-radius: 50%;
+
+  &--1 {
+    width: 70%;
+    aspect-ratio: 1;
+  }
+
+  &--2 {
+    width: 105%;
+    aspect-ratio: 1;
+    border-style: dashed;
+    opacity: 0.6;
+  }
+}

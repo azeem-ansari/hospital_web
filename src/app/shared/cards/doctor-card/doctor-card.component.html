@@ -1,0 +1,45 @@
+@let d = doctor();
+<article class="card card--interactive doctor-card">
+  <div class="doctor-card__media">
+    <app-media
+      [image]="d.photo"
+      [initials]="initials()"
+      ratio="5/4"
+      sizes="(min-width: 1024px) 25vw, (min-width: 640px) 45vw, 85vw"
+    />
+    <span class="doctor-card__exp">
+      <app-icon name="award" size="14" />
+      {{ d.experienceYears }}+ yrs
+    </span>
+  </div>
+  <div class="card__body">
+    <p class="doctor-card__speciality">{{ speciality() }}</p>
+    @if (headingLevel() === 2) {
+      <h2 class="card__title">
+        <a class="card__link" [routerLink]="profileLink()">{{ d.name }}</a>
+      </h2>
+    } @else {
+      <h3 class="card__title">
+        <a class="card__link" [routerLink]="profileLink()">{{ d.name }}</a>
+      </h3>
+    }
+    <p class="doctor-card__designation">{{ d.designation }}</p>
+    <ul class="doctor-card__meta">
+      <li>
+        <app-icon name="map-pin" size="15" />
+        {{ d.cities.join(', ') }}
+      </li>
+      <li>
+        <app-icon name="languages" size="15" />
+        {{ d.languages.join(', ') }}
+      </li>
+    </ul>
+  </div>
+  <div class="doctor-card__actions">
+    <a appButton variant="outline" size="sm" [routerLink]="profileLink()">View profile</a>
+    <a appButton size="sm" routerLink="/appointment" [queryParams]="{ doctor: d.slug }">
+      <app-icon name="calendar-check" size="16" />
+      Book
+    </a>
+  </div>
+</article>

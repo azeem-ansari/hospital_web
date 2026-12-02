@@ -1,0 +1,120 @@
+@use 'mixins' as *;
+
+// ---- Mobile bottom bar ----
+.quick-bar {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: var(--z-fab);
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-around;
+  height: var(--quick-bar-height);
+  padding-bottom: env(safe-area-inset-bottom);
+  border-top: 1px solid var(--border);
+  background: var(--surface-glass);
+  backdrop-filter: blur(16px) saturate(170%);
+  -webkit-backdrop-filter: blur(16px) saturate(170%);
+  box-shadow: 0 -6px 24px rgb(16 32 48 / 8%);
+
+  @include up(lg) {
+    display: none;
+  }
+}
+
+.quick-bar__item {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  height: 100%;
+  color: var(--text-muted);
+  font-size: 0.68rem;
+  font-weight: var(--weight-semibold);
+  text-decoration: none;
+
+  &--emergency {
+    color: var(--danger);
+  }
+
+  &--primary {
+    justify-content: flex-end;
+    padding-bottom: 8px;
+    color: var(--primary-600);
+  }
+}
+
+.quick-bar__bubble {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  margin-bottom: 2px;
+  border: 4px solid var(--surface);
+  border-radius: var(--radius-full);
+  background: linear-gradient(135deg, var(--primary-500), var(--primary-700));
+  color: #ffffff;
+  box-shadow: var(--shadow-primary);
+  transform: translateY(-14px);
+  margin-top: -14px;
+}
+
+// ---- Desktop floating WhatsApp button ----
+.fab {
+  position: fixed;
+  right: var(--space-6);
+  bottom: var(--space-6);
+  z-index: var(--z-fab);
+  display: none;
+  align-items: center;
+  gap: var(--space-2);
+  height: 56px;
+  padding: 0 var(--space-4);
+  border-radius: var(--radius-full);
+  background: #1faa59;
+  color: #ffffff;
+  font-weight: var(--weight-semibold);
+  text-decoration: none;
+  box-shadow: 0 10px 28px rgb(31 170 89 / 35%);
+  transition: transform var(--duration) var(--ease);
+
+  @include up(lg) {
+    display: inline-flex;
+  }
+
+  @include hover {
+    transform: translateY(-3px);
+
+    .fab__label {
+      max-width: 140px;
+      opacity: 1;
+    }
+  }
+
+  // Gentle pulse ring to draw the eye once, without looping forever.
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: 0 0 0 0 rgb(31 170 89 / 50%);
+    animation: fab-pulse 2s var(--ease) 1.5s 3;
+  }
+}
+
+.fab__label {
+  max-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  opacity: 0;
+  transition:
+    max-width var(--duration) var(--ease),
+    opacity var(--duration) var(--ease);
+}
+
+@keyframes fab-pulse {
+  to {
+    box-shadow: 0 0 0 18px rgb(31 170 89 / 0%);
+  }
+}

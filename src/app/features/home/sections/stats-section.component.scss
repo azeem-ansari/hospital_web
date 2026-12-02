@@ -1,0 +1,68 @@
+@use 'mixins' as *;
+
+.stats {
+  position: relative;
+  padding-block: var(--space-16);
+  overflow: hidden;
+  background:
+    radial-gradient(
+      60% 120% at 0% 0%,
+      color-mix(in oklab, var(--brand-primary) 55%, transparent),
+      transparent 70%
+    ),
+    var(--surface-inverse);
+  color: #ffffff;
+
+  // Subtle dot texture.
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgb(255 255 255 / 10%) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+}
+
+.stats__grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-10) var(--space-6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  @include up(lg) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.stats__item {
+  text-align: center;
+
+  @include up(lg) {
+    & + & {
+      border-left: 1px solid rgb(255 255 255 / 12%);
+    }
+  }
+}
+
+.stats__icon {
+  color: var(--primary-300);
+  margin-bottom: var(--space-3);
+}
+
+.stats__value {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: clamp(2.25rem, 1.6rem + 2.6vw, 3.5rem);
+  font-weight: var(--weight-extrabold);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+.stats__label {
+  margin: var(--space-1) 0 0;
+  color: rgb(255 255 255 / 70%);
+}

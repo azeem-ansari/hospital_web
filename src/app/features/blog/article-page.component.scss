@@ -1,0 +1,116 @@
+.article-hero {
+  padding-block: var(--space-8) var(--space-12);
+  background:
+    radial-gradient(60% 120% at 100% 0%, var(--accent-100), transparent 60%), var(--surface-muted);
+
+  h1 {
+    margin-top: var(--space-4);
+    font-size: var(--text-4xl);
+  }
+}
+
+.article-hero__inner {
+  max-width: 880px;
+}
+
+.article-hero__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  margin: var(--space-6) 0 0;
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+}
+
+.article-hero__avatar {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--primary-500), var(--secondary-500));
+  color: #ffffff;
+  font-weight: var(--weight-bold);
+
+  &--lg {
+    width: 72px;
+    height: 72px;
+    font-size: var(--text-xl);
+  }
+}
+
+.article-body {
+  max-width: calc(880px + 2 * var(--gutter));
+  padding-block: var(--space-10) var(--space-16);
+}
+
+.article-body__cover {
+  margin-bottom: var(--space-10);
+  border-radius: var(--radius-lg);
+}
+
+.article-note {
+  display: flex;
+  gap: var(--space-3);
+  margin-top: var(--space-10);
+  padding: var(--space-4) var(--space-5);
+  border-radius: var(--radius);
+  background: var(--surface-muted);
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+
+  p {
+    margin: 0;
+  }
+}
+
+.article-share {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-6);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+
+  a {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    color: var(--text);
+
+    &:hover {
+      border-color: var(--primary-500);
+      color: var(--primary-600);
+    }
+  }
+}
+
+.author-card {
+  display: flex;
+  gap: var(--space-5);
+  margin-top: var(--space-10);
+  padding: var(--space-6);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+
+  h2 {
+    margin: 0 0 var(--space-1);
+    font-size: var(--text-xl);
+  }
+
+  p {
+    color: var(--text-muted);
+  }
+}
+
+.author-card__label {
+  margin: 0;
+  font-size: var(--text-xs);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}

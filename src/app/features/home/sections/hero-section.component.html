@@ -1,0 +1,149 @@
+<section
+  class="hero"
+  aria-roledescription="carousel"
+  aria-label="Highlights"
+  (mouseenter)="setHovering(true)"
+  (mouseleave)="setHovering(false)"
+  (focusin)="setHovering(true)"
+  (focusout)="setHovering(false)"
+>
+  <div class="hero__backdrop" aria-hidden="true">
+    <span class="hero__blob hero__blob--1"></span>
+    <span class="hero__blob hero__blob--2"></span>
+  </div>
+
+  <div class="container hero__inner">
+    <div class="hero__content">
+      <div class="hero__slides">
+        @for (slide of slides(); track slide.title; let i = $index) {
+          <div
+            class="hero__slide"
+            role="group"
+            aria-roledescription="slide"
+            [attr.aria-label]="i + 1 + ' of ' + slides().length"
+            [class.is-active]="i === active()"
+            [attr.aria-hidden]="i !== active()"
+            [inert]="i !== active()"
+          >
+            @if (slide.eyebrow) {
+              <p class="hero__eyebrow">
+                <span class="hero__pulse" aria-hidden="true"></span>
+                {{ slide.eyebrow }}
+              </p>
+            }
+            @let t = titles()[i];
+            @if (i === 0) {
+              <h1 class="hero__title">
+                {{ t.before }}<span class="hero__highlight">{{ t.highlight }}</span
+                >{{ t.after }}
+              </h1>
+            } @else {
+              <h2 class="hero__title">
+                {{ t.before }}<span class="hero__highlight">{{ t.highlight }}</span
+                >{{ t.after }}
+              </h2>
+            }
+            <p class="hero__subtitle">{{ slide.subtitle }}</p>
+            <div class="hero__actions">
+              <a appButton size="lg" [routerLink]="slide.primaryCta.path">
+                {{ slide.primaryCta.label }}
+                <app-icon class="btn__arrow" name="arrow-right" size="18" />
+              </a>
+              @if (slide.secondaryCta) {
+                <a appButton size="lg" variant="outline" [routerLink]="slide.secondaryCta.path">
+                  {{ slide.secondaryCta.label }}
+                </a>
+              }
+            </div>
+          </div>
+        }
+      </div>
+
+      @if (slides().length > 1) {
+        <div class="hero__controls">
+          <div class="hero__dots">
+            @for (slide of slides(); track slide.title; let i = $index) {
+              <button
+                type="button"
+                class="hero__dot"
+                [class.is-active]="i === active()"
+                [class.is-running]="i === active() && !paused()"
+                [attr.aria-label]="'Show slide ' + (i + 1)"
+                [attr.aria-current]="i === active() ? 'true' : null"
+                (click)="go(i)"
+              ></button>
+            }
+          </div>
+          <button
+            type="button"
+            class="hero__pause"
+            [attr.aria-label]="paused() ? 'Play slideshow' : 'Pause slideshow'"
+            (click)="togglePause()"
+          >
+            @if (paused()) {
+              <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+                <path d="M7 4l13 8-13 8z" fill="currentColor" />
+              </svg>
+            } @else {
+              <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+                <path d="M7 4h4v16H7zM14 4h4v16h-4z" fill="currentColor" />
+              </svg>
+            }
+          </button>
+        </div>
+      }
+
+      @if (trust().length) {
+        <ul class="hero__trust">
+          @for (stat of trust(); track stat.label) {
+            <li>
+              <strong>{{ stat.value }}{{ stat.suffix }}</strong>
+              <span>{{ stat.label }}</span>
+            </li>
+          }
+        </ul>
+      }
+    </div>
+
+    <div
+      class="hero__visual"
+      (pointerdown)="onPointerDown($event)"
+      (pointerup)="onPointerUp($event)"
+    >
+      <div class="hero__frame">
+        @for (slide of slides(); track slide.title; let i = $index) {
+          <app-media
+            class="hero__media"
+            [class.is-active]="i === active()"
+            [image]="slide.image"
+            [icon]="slide.icon || 'heart-pulse'"
+            [tone]="i % 2 ? 'secondary' : 'primary'"
+            ratio="4/5"
+            sizes="(min-width: 1024px) 40vw, 92vw"
+            [priority]="i === 0"
+          />
+        }
+      </div>
+
+      <a class="hero__float hero__float--emergency glass" [href]="emergencyPhone() | telHref">
+        <span class="icon-tile hero__float-icon" style="--tile: 44px">
+          <app-icon name="siren" size="22" />
+        </span>
+        <span>
+          <span class="hero__float-label">24 × 7 Emergency</span>
+          <strong>{{ emergencyPhone() }}</strong>
+        </span>
+      </a>
+
+      <a class="hero__float hero__float--booking glass" routerLink="/appointment">
+        <span class="icon-tile icon-tile--solid hero__float-icon" style="--tile: 44px">
+          <app-icon name="calendar-check" size="22" />
+        </span>
+        <span>
+          <span class="hero__float-label">Online appointment</span>
+          <strong>Book in under a minute</strong>
+        </span>
+      </a>
+    </div>
+  </div>
+</section>

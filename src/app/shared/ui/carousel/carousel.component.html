@@ -1,0 +1,31 @@
+<div class="carousel__controls">
+  <button
+    type="button"
+    class="carousel__button"
+    [disabled]="!canPrev()"
+    (click)="scroll(-1)"
+    [attr.aria-label]="'Previous: ' + label()"
+  >
+    <app-icon name="chevron-left" />
+  </button>
+  <button
+    type="button"
+    class="carousel__button"
+    [disabled]="!canNext()"
+    (click)="scroll(1)"
+    [attr.aria-label]="'Next: ' + label()"
+  >
+    <app-icon name="chevron-right" />
+  </button>
+</div>
+<div
+  #track
+  class="carousel__track"
+  role="region"
+  tabindex="0"
+  aria-roledescription="carousel"
+  [attr.aria-label]="label()"
+  (scroll)="onScroll()"
+>
+  <ng-content />
+</div>

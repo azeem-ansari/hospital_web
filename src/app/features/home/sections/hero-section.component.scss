@@ -1,0 +1,351 @@
+@use 'mixins' as *;
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding-block: var(--space-10) var(--space-24);
+  background:
+    radial-gradient(70% 60% at 100% 0%, var(--primary-100), transparent 70%),
+    radial-gradient(50% 50% at 0% 100%, var(--accent-100), transparent 70%), var(--surface-muted);
+
+  @include up(lg) {
+    padding-block: var(--space-16) calc(var(--space-24) + var(--space-8));
+  }
+}
+
+// ---- Decorative blobs ----
+.hero__backdrop {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.hero__blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(60px);
+  opacity: 0.45;
+  animation: hero-float 14s ease-in-out infinite alternate;
+
+  &--1 {
+    top: -120px;
+    right: 10%;
+    width: 420px;
+    height: 420px;
+    background: var(--primary-200);
+  }
+
+  &--2 {
+    bottom: -160px;
+    left: -80px;
+    width: 360px;
+    height: 360px;
+    background: var(--accent-100);
+    animation-delay: -6s;
+  }
+}
+
+@keyframes hero-float {
+  to {
+    transform: translate(30px, 40px) scale(1.08);
+  }
+}
+
+// ---- Layout ----
+.hero__inner {
+  position: relative;
+  display: grid;
+  gap: var(--space-12);
+  align-items: center;
+
+  @include up(lg) {
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: var(--space-16);
+  }
+}
+
+// ---- Text slides (stacked in one grid cell so the height never jumps) ----
+.hero__slides {
+  display: grid;
+}
+
+.hero__slide {
+  grid-area: 1 / 1;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(16px);
+  transition:
+    opacity var(--duration-slow) var(--ease-out),
+    transform var(--duration-slow) var(--ease-out),
+    visibility var(--duration-slow);
+
+  &.is-active {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+}
+
+.hero__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-5);
+  padding: 0.4rem 1rem;
+  border: 1px solid var(--primary-200);
+  border-radius: var(--radius-full);
+  background: var(--surface-raised);
+  color: var(--primary-700);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  box-shadow: var(--shadow-sm);
+}
+
+.hero__pulse {
+  position: relative;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--success);
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: -4px;
+    border-radius: 50%;
+    border: 2px solid var(--success);
+    animation: hero-pulse 2s ease-out infinite;
+  }
+}
+
+@keyframes hero-pulse {
+  from {
+    transform: scale(0.6);
+    opacity: 1;
+  }
+
+  to {
+    transform: scale(1.8);
+    opacity: 0;
+  }
+}
+
+.hero__title {
+  margin-bottom: var(--space-5);
+  font-size: var(--text-5xl);
+  font-weight: var(--weight-extrabold);
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+}
+
+.hero__highlight {
+  position: relative;
+  color: var(--primary-500);
+  white-space: nowrap;
+
+  // Hand-drawn style underline.
+  &::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0.04em;
+    height: 0.18em;
+    border-radius: 999px;
+    background: var(--accent-500);
+    opacity: 0.35;
+    z-index: -1;
+  }
+}
+
+.hero__subtitle {
+  max-width: 54ch;
+  margin-bottom: var(--space-8);
+  font-size: var(--text-lg);
+  color: var(--text-muted);
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+// ---- Slide controls ----
+.hero__controls {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  margin-top: var(--space-10);
+}
+
+.hero__dots {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.hero__dot {
+  position: relative;
+  width: 28px;
+  height: 6px;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: var(--border-strong);
+  transition: width var(--duration) var(--ease);
+
+  // Larger invisible hit area for touch.
+  &::before {
+    content: '';
+    position: absolute;
+    inset: -12px -2px;
+  }
+
+  &.is-active {
+    width: 56px;
+    background: var(--primary-200);
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--primary-500);
+      transform-origin: left;
+    }
+  }
+
+  &.is-running::after {
+    animation: hero-progress 7s linear forwards;
+  }
+}
+
+@keyframes hero-progress {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+.hero__pause {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--surface-raised);
+  color: var(--text);
+}
+
+// ---- Trust strip ----
+.hero__trust {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+  margin: var(--space-8) 0 0;
+  padding: var(--space-6) 0 0;
+  border-top: 1px solid var(--border);
+  list-style: none;
+
+  strong {
+    display: block;
+    font-family: var(--font-heading);
+    font-size: var(--text-2xl);
+    font-weight: var(--weight-extrabold);
+    color: var(--text);
+  }
+
+  span {
+    font-size: var(--text-sm);
+    color: var(--text-muted);
+  }
+}
+
+// ---- Picture with floating cards ----
+.hero__visual {
+  position: relative;
+  max-width: 520px;
+  margin-inline: auto;
+  width: 100%;
+  touch-action: pan-y;
+}
+
+.hero__frame {
+  position: relative;
+  display: grid;
+  border-radius: calc(var(--radius-lg) * 1.5);
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+  transform: rotate(1.5deg);
+}
+
+.hero__media {
+  grid-area: 1 / 1;
+  opacity: 0;
+  transform: scale(1.06);
+  transition:
+    opacity 700ms var(--ease-out),
+    transform 7s linear;
+
+  &.is-active {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.hero__float {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius);
+  color: var(--text);
+  text-decoration: none;
+  box-shadow: var(--shadow);
+  animation: hero-bob 6s ease-in-out infinite;
+  transition: transform var(--duration) var(--ease);
+
+  strong {
+    display: block;
+    font-size: var(--text-sm);
+  }
+
+  &--emergency {
+    top: 12%;
+    left: -6%;
+
+    .hero__float-icon {
+      background: var(--danger-bg);
+      color: var(--danger);
+    }
+  }
+
+  &--booking {
+    right: -6%;
+    bottom: 10%;
+    animation-delay: -3s;
+  }
+
+  @include down(sm) {
+    &--emergency {
+      left: 4%;
+    }
+
+    &--booking {
+      right: 4%;
+    }
+  }
+}
+
+.hero__float-label {
+  display: block;
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+}
+
+@keyframes hero-bob {
+  50% {
+    transform: translateY(-8px);
+  }
+}

@@ -1,0 +1,99 @@
+// Page layout primitives: container, sections, grids.
+@use 'mixins' as *;
+
+.container {
+  width: 100%;
+  max-width: calc(var(--container) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.section {
+  padding-block: var(--section-space);
+
+  &--muted {
+    background: var(--surface-muted);
+  }
+
+  &--tight {
+    padding-block: calc(var(--section-space) * 0.6);
+  }
+
+  &--inverse {
+    background: var(--surface-inverse);
+    color: var(--text-inverse);
+
+    h1,
+    h2,
+    h3,
+    h4 {
+      color: var(--text-inverse);
+    }
+  }
+}
+
+.grid {
+  display: grid;
+  gap: var(--space-6);
+
+  // Grid items may shrink below their content's width (carousels, tables, long words).
+  > * {
+    min-width: 0;
+  }
+
+  &--2 {
+    @include up(md) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  &--3 {
+    @include up(md) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @include up(lg) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  &--4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    @include up(lg) {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  // Cards that fill the row, each at least --min wide.
+  &--auto {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--min, 260px)), 1fr));
+  }
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap, var(--space-4));
+}
+
+.cluster {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--gap, var(--space-3));
+}
+
+// Page hero used by inner pages (title + breadcrumb on a tinted band).
+.page-hero {
+  position: relative;
+  padding-block: calc(var(--section-space) * 0.75);
+  background:
+    radial-gradient(60% 120% at 100% 0%, var(--primary-100), transparent 60%),
+    radial-gradient(40% 80% at 0% 100%, var(--accent-100), transparent 70%), var(--surface-muted);
+  overflow: hidden;
+
+  h1 {
+    margin-bottom: var(--space-3);
+  }
+}

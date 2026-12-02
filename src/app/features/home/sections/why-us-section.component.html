@@ -1,0 +1,39 @@
+@let s = section();
+<section class="section" aria-labelledby="why-us-title">
+  <div class="container">
+    <app-section-header
+      titleId="why-us-title"
+      [eyebrow]="s.eyebrow ?? ''"
+      [title]="s.title ?? ''"
+      [subtitle]="s.subtitle ?? ''"
+    />
+    <div class="bento">
+      <article class="bento__feature" appReveal>
+        @if (years(); as years) {
+          <p class="bento__years">
+            <span>{{ years }}</span>
+            years of trusted care
+          </p>
+        }
+        <p class="bento__feature-text">
+          From a single nursing home to a network of hospitals, we have grown with one promise:
+          treat every patient like family.
+        </p>
+        <a appButton variant="white" routerLink="/about">
+          Our story
+          <app-icon class="btn__arrow" name="arrow-right" size="18" />
+        </a>
+        <app-icon class="bento__watermark" name="heart-pulse" size="220" [strokeWidth]="1" />
+      </article>
+      @for (item of highlights(); track item.title; let i = $index) {
+        <article class="bento__item" appReveal [revealDelay]="i * 80">
+          <span class="icon-tile">
+            <app-icon [name]="item.icon" size="24" />
+          </span>
+          <h3>{{ item.title }}</h3>
+          <p>{{ item.text }}</p>
+        </article>
+      }
+    </div>
+  </div>
+</section>

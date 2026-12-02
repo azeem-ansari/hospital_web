@@ -1,0 +1,24 @@
+<section class="not-found container" aria-labelledby="not-found-title">
+  <p class="not-found__code" aria-hidden="true">404</p>
+  <h1 id="not-found-title">We couldn't find that page</h1>
+  <p class="lead mx-auto">
+    The page may have moved or the link may be mistyped. These links can help you get where you need
+    to go.
+  </p>
+  <ul class="not-found__shortcuts">
+    @for (shortcut of shortcuts; track shortcut.path) {
+      <li>
+        <a class="card card--interactive not-found__shortcut" [routerLink]="shortcut.path">
+          <span class="icon-tile">
+            <app-icon [name]="shortcut.icon" />
+          </span>
+          {{ shortcut.label }}
+        </a>
+      </li>
+    }
+  </ul>
+  <a appButton routerLink="/" size="lg">
+    <app-icon name="house" size="18" />
+    Back to home
+  </a>
+</section>

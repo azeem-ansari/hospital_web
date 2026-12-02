@@ -1,0 +1,96 @@
+@let s = section();
+<section class="section" aria-labelledby="symptom-title">
+  <div class="container">
+    <div class="finder">
+      <div class="finder__intro">
+        <app-section-header
+          titleId="symptom-title"
+          [eyebrow]="s.eyebrow ?? ''"
+          [title]="s.title ?? ''"
+          [subtitle]="s.subtitle ?? ''"
+        />
+        <label class="finder__search">
+          <span class="visually-hidden">Describe your symptom</span>
+          <app-icon name="search" size="22" />
+          <input
+            type="search"
+            placeholder="e.g. knee pain, fever in child, chest pain"
+            autocomplete="off"
+            [value]="query()"
+            (input)="onInput($event)"
+          />
+        </label>
+        <div class="finder__chips" role="group" aria-label="Common symptoms">
+          @for (symptom of suggestions(); track symptom) {
+            <button
+              type="button"
+              class="chip"
+              [attr.aria-pressed]="query() === symptom"
+              (click)="pick(symptom)"
+            >
+              {{ symptom }}
+            </button>
+          }
+        </div>
+        <p class="finder__note">
+          <app-icon name="info" size="16" />
+          This tool helps you choose a department. It is not a diagnosis. In an emergency, call us
+          immediately.
+        </p>
+      </div>
+
+      <div class="finder__results" aria-live="polite">
+        @if (!query()) {
+          <div class="finder__empty">
+            <span class="icon-tile icon-tile--solid" style="--tile: 64px">
+              <app-icon name="stethoscope" size="30" />
+            </span>
+            <p>Your matching specialities and doctors will appear here.</p>
+          </div>
+        } @else if (!matches().length) {
+          <div class="finder__empty">
+            <p>
+              We couldn't match "{{ query() }}". Try a simpler word, or
+              <a routerLink="/contact">ask our care team</a>.
+            </p>
+          </div>
+        } @else {
+          <h3 class="finder__heading">Specialities that can help</h3>
+          <ul class="finder__specialities">
+            @for (speciality of matches(); track speciality.slug) {
+              <li>
+                <a [routerLink]="['/specialities', speciality.slug]">
+                  <span class="icon-tile" style="--tile: 40px">
+                    <app-icon [name]="speciality.icon" size="20" />
+                  </span>
+                  {{ speciality.name }}
+                  <app-icon class="finder__arrow" name="arrow-right" size="16" />
+                </a>
+              </li>
+            }
+          </ul>
+          @if (matchedDoctors().length) {
+            <h3 class="finder__heading">Doctors you can consult</h3>
+            <ul class="finder__doctors">
+              @for (doctor of matchedDoctors(); track doctor.slug) {
+                <li>
+                  <a [routerLink]="['/doctors', doctor.slug]">
+                    <span class="finder__avatar" aria-hidden="true">{{
+                      initials(doctor.name)
+                    }}</span>
+                    <span>
+                      <strong>{{ doctor.name }}</strong>
+                      <span
+                        >{{ doctor.specialityList[0]?.name }} · {{ doctor.cities.join(', ') }}</span
+                      >
+                    </span>
+                  </a>
+                </li>
+              }
+            </ul>
+          }
+        }
+      </div>
+    </div>
+  </div>
+</section>

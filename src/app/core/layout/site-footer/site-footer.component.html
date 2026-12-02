@@ -1,0 +1,87 @@
+<footer class="footer">
+  <div class="container">
+    <div class="footer__cta">
+      <div>
+        <h2 class="footer__cta-title">Not sure which doctor to see?</h2>
+        <p>Call our care team and we will guide you to the right specialist.</p>
+      </div>
+      <div class="cluster">
+        <a appButton variant="white" size="lg" [href]="contact().appointments | telHref">
+          <app-icon name="phone-call" size="18" />
+          {{ contact().appointments }}
+        </a>
+        <a appButton variant="accent" size="lg" routerLink="/appointment">
+          Book online
+          <app-icon name="arrow-right" size="18" class="btn__arrow" />
+        </a>
+      </div>
+    </div>
+
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <app-logo [name]="brand().name" [src]="brand().logoDark || brand().logo" [inverse]="true" />
+        <p class="footer__about">{{ brand().about }}</p>
+        <ul class="footer__contact">
+          <li>
+            <app-icon name="map-pin" size="18" />
+            <span>{{ contact().address }}</span>
+          </li>
+          <li>
+            <app-icon name="siren" size="18" />
+            <a [href]="contact().emergency | telHref">Emergency: {{ contact().emergency }}</a>
+          </li>
+          <li>
+            <app-icon name="mail" size="18" />
+            <a [href]="'mailto:' + contact().email">{{ contact().email }}</a>
+          </li>
+        </ul>
+        @if (socialLinks().length) {
+          <ul class="footer__social" aria-label="Social media">
+            @for (social of socialLinks(); track social.network) {
+              <li>
+                <a
+                  [href]="social.url"
+                  target="_blank"
+                  rel="noopener"
+                  [attr.aria-label]="social.label"
+                >
+                  <app-icon [name]="social.network" size="18" />
+                </a>
+              </li>
+            }
+          </ul>
+        }
+      </div>
+
+      @for (column of columns(); track column.title) {
+        @if (column.links.length) {
+          <nav class="footer__column" [attr.aria-label]="column.title">
+            <h3 class="footer__heading">{{ column.title }}</h3>
+            <ul>
+              @for (link of column.links.slice(0, 8); track link.label) {
+                <li>
+                  @if (link.path) {
+                    <a [routerLink]="link.path">{{ link.label }}</a>
+                  } @else {
+                    <a [href]="link.href" target="_blank" rel="noopener">{{ link.label }}</a>
+                  }
+                </li>
+              }
+            </ul>
+          </nav>
+        }
+      }
+    </div>
+
+    <div class="footer__bottom">
+      <p>© {{ year }} {{ brand().legalName || brand().name }}. All rights reserved.</p>
+      <ul>
+        @for (link of legalLinks(); track link.label) {
+          <li>
+            <a [routerLink]="link.path">{{ link.label }}</a>
+          </li>
+        }
+      </ul>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,65 @@
+<div class="search">
+  <div class="search__bar">
+    <app-icon name="search" size="22" />
+    <input
+      class="search__input"
+      type="search"
+      role="combobox"
+      aria-label="Search the site"
+      aria-autocomplete="list"
+      aria-controls="search-results"
+      [attr.aria-expanded]="results().length > 0"
+      [attr.aria-activedescendant]="results().length ? 'search-result-' + active() : null"
+      placeholder="Search doctors, specialities, symptoms, packages…"
+      autocomplete="off"
+      [value]="query()"
+      (input)="onInput($event)"
+      (keydown)="onKeydown($event)"
+    />
+    <button type="button" class="search__close" aria-label="Close search" (click)="close()">
+      Esc
+    </button>
+  </div>
+
+  @if (results().length) {
+    <ul class="search__results" id="search-results" role="listbox" aria-label="Results">
+      @for (r of results(); track r.path; let i = $index) {
+        <!-- Combobox pattern: keyboard focus stays in the input (arrow keys + Enter there),
+             so options only need pointer handlers. -->
+        <!-- eslint-disable-next-line @angular-eslint/template/click-events-have-key-events, @angular-eslint/template/interactive-supports-focus -->
+        <li
+          role="option"
+          class="search__result"
+          [id]="'search-result-' + i"
+          [class.is-active]="i === active()"
+          [attr.aria-selected]="i === active()"
+          (click)="open(r)"
+          (mousemove)="active.set(i)"
+        >
+          <span class="icon-tile" style="--tile: 40px"><app-icon [name]="r.icon" size="20" /></span>
+          <span class="search__text">
+            <strong>{{ r.title }}</strong>
+            <span>{{ r.subtitle }}</span>
+          </span>
+          <span class="badge badge--neutral">{{ r.kind }}</span>
+        </li>
+      }
+    </ul>
+  } @else if (query().length >= 2) {
+    <p class="search__empty">
+      No results for "{{ query() }}". Try a symptom, a speciality or a doctor's name.
+    </p>
+  } @else {
+    <div class="search__suggest">
+      <p>Popular searches</p>
+      <div class="cluster">
+        @for (s of suggestions; track s) {
+          <button type="button" class="chip" (click)="query.set(s)">{{ s }}</button>
+        }
+      </div>
+    </div>
+  }
+  <p class="search__hint">
+    <kbd>↑</kbd> <kbd>↓</kbd> to move · <kbd>Enter</kbd> to open · <kbd>Esc</kbd> to close
+  </p>
+</div>

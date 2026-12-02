@@ -1,0 +1,180 @@
+<div class="utility-bar">
+  <div class="container utility-bar__inner">
+    <p class="utility-bar__hours">
+      <app-icon name="clock" size="16" />
+      {{ contact().hours }}
+    </p>
+    <ul class="utility-bar__links">
+      <li>
+        <a class="utility-bar__emergency" [href]="contact().emergency | telHref">
+          <app-icon name="siren" size="16" />
+          Emergency: <strong>{{ contact().emergency }}</strong>
+        </a>
+      </li>
+      <li>
+        <a [href]="contact().appointments | telHref">
+          <app-icon name="phone" size="16" />
+          Appointments: {{ contact().appointments }}
+        </a>
+      </li>
+      @if (links().labReports) {
+        <li>
+          <a [href]="links().labReports" target="_blank" rel="noopener">
+            <app-icon name="flask-conical" size="16" />
+            Lab reports
+          </a>
+        </li>
+      }
+      <li>
+        <a [href]="'mailto:' + contact().email">
+          <app-icon name="mail" size="16" />
+          {{ contact().email }}
+        </a>
+      </li>
+    </ul>
+  </div>
+</div>
+
+<div class="main-bar">
+  <div class="container main-bar__inner">
+    <a routerLink="/" class="main-bar__logo" [attr.aria-label]="brand().name + ' home'">
+      <app-logo [name]="brand().name" [src]="brand().logo" />
+    </a>
+
+    <nav class="nav" aria-label="Main">
+      <ul class="nav__list">
+        @for (item of menu(); track item.label; let i = $index) {
+          <li
+            class="nav__item"
+            (mouseenter)="hasDropdown(item) && openOnHover(i)"
+            (mouseleave)="hasDropdown(item) && closeMenus()"
+          >
+            @if (hasDropdown(item)) {
+              <button
+                type="button"
+                class="nav__link nav__link--toggle"
+                [attr.aria-expanded]="openIndex() === i"
+                [attr.aria-controls]="'nav-panel-' + i"
+                (click)="toggle(i)"
+              >
+                {{ item.label }}
+                <app-icon name="chevron-down" size="16" class="nav__chevron" />
+              </button>
+              <div
+                class="nav__panel"
+                [class.nav__panel--mega]="isMega(item)"
+                [id]="'nav-panel-' + i"
+                [class.is-open]="openIndex() === i"
+              >
+                @if (item.description || item.path) {
+                  <div class="nav__panel-head">
+                    @if (item.description) {
+                      <p>{{ item.description }}</p>
+                    }
+                    @if (item.path) {
+                      <a [routerLink]="item.path" class="nav__view-all">
+                        View all {{ item.label | lowercase }}
+                        <app-icon name="arrow-right" size="16" />
+                      </a>
+                    }
+                  </div>
+                }
+                <ul class="nav__panel-list">
+                  @for (child of item.children; track child.label) {
+                    <li>
+                      @if (child.path) {
+                        <a
+                          class="nav__panel-link"
+                          [routerLink]="child.path"
+                          routerLinkActive="is-active"
+                        >
+                          @if (child.icon) {
+                            <span class="icon-tile" style="--tile: 38px">
+                              <app-icon [name]="child.icon" size="18" />
+                            </span>
+                          }
+                          <span>
+                            <span class="nav__panel-label">{{ child.label }}</span>
+                            @if (child.description) {
+                              <span class="nav__panel-desc">{{ child.description }}</span>
+                            }
+                          </span>
+                        </a>
+                      } @else {
+                        <a
+                          class="nav__panel-link"
+                          [href]="child.href"
+                          target="_blank"
+                          rel="noopener"
+                        >
+                          <span class="nav__panel-label">{{ child.label }}</span>
+                        </a>
+                      }
+                    </li>
+                  }
+                </ul>
+              </div>
+            } @else if (item.path) {
+              <a
+                class="nav__link"
+                [routerLink]="item.path"
+                routerLinkActive="is-active"
+                ariaCurrentWhenActive="page"
+              >
+                {{ item.label }}
+              </a>
+            } @else {
+              <a class="nav__link" [href]="item.href" target="_blank" rel="noopener">{{
+                item.label
+              }}</a>
+            }
+          </li>
+        }
+      </ul>
+    </nav>
+
+    <div class="main-bar__actions">
+      <button
+        type="button"
+        appButton
+        variant="ghost"
+        iconOnly
+        aria-label="Search (Ctrl + K)"
+        title="Search (Ctrl + K)"
+        aria-haspopup="dialog"
+        (click)="openSearch()"
+      >
+        <app-icon name="search" />
+      </button>
+      @if (features().darkMode) {
+        <button
+          type="button"
+          appButton
+          variant="ghost"
+          iconOnly
+          [attr.aria-label]="themeLabel()"
+          [title]="themeLabel()"
+          (click)="toggleColorMode()"
+        >
+          <app-icon [name]="colorMode() === 'dark' ? 'sun' : 'moon'" />
+        </button>
+      }
+      <a appButton routerLink="/appointment" class="main-bar__book">
+        <app-icon name="calendar-check" size="18" />
+        Book appointment
+      </a>
+      <button
+        type="button"
+        appButton
+        variant="outline"
+        iconOnly
+        class="main-bar__menu"
+        aria-label="Open menu"
+        aria-haspopup="dialog"
+        (click)="openMobileMenu()"
+      >
+        <app-icon name="menu" />
+      </button>
+    </div>
+  </div>
+</div>

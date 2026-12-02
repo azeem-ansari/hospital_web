@@ -1,0 +1,56 @@
+@let p = pkg();
+<article class="card package-card" [id]="p.slug">
+  @if (p.popular) {
+    <span class="package-card__ribbon">
+      <app-icon name="star" size="14" />
+      Most popular
+    </span>
+  }
+  <div class="card__body">
+    <span class="badge badge--neutral">{{ audience() }}</span>
+    <h3 class="card__title package-card__title">{{ p.name }}</h3>
+    <p class="package-card__summary">{{ p.summary }}</p>
+
+    <div class="package-card__price">
+      <span class="package-card__amount">{{ p.price | currency: 'INR' : 'symbol' : '1.0-0' }}</span>
+      @if (savings()) {
+        <s class="package-card__mrp">
+          <span class="visually-hidden">Regular price</span>
+          {{ p.mrp | currency: 'INR' : 'symbol' : '1.0-0' }}
+        </s>
+        <span class="badge badge--accent">Save {{ savings() }}%</span>
+      }
+    </div>
+
+    <p class="package-card__count">
+      <app-icon name="flask-conical" size="16" />
+      {{ testCount() }} tests &amp; checks
+    </p>
+    <ul class="package-card__groups">
+      @for (group of groups(); track group.name) {
+        <li>
+          <app-icon name="circle-check" size="16" />
+          {{ group.name }}
+        </li>
+      }
+      @if (moreGroups() > 0) {
+        <li class="package-card__more">+ {{ moreGroups() }} more</li>
+      }
+    </ul>
+
+    @if (p.validUntil) {
+      <p class="package-card__validity">Offer valid till {{ p.validUntil | date: 'd MMM y' }}</p>
+    }
+  </div>
+  <div class="package-card__actions">
+    <a
+      appButton
+      block
+      [variant]="p.popular ? 'primary' : 'outline'"
+      routerLink="/appointment"
+      [queryParams]="{ package: p.slug }"
+    >
+      Book this package
+    </a>
+  </div>
+</article>

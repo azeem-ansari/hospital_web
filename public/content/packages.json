@@ -1,0 +1,134 @@
+[
+  {
+    "slug": "essential-health-check",
+    "name": "Essential Health Check",
+    "audience": "everyone",
+    "summary": "A quick yearly check of blood sugar, cholesterol, kidneys, liver and blood count.",
+    "testGroups": [
+      { "name": "Blood", "tests": ["Complete blood count", "ESR"] },
+      { "name": "Diabetes", "tests": ["Fasting blood sugar", "HbA1c"] },
+      { "name": "Heart", "tests": ["Lipid profile"] },
+      { "name": "Kidney & liver", "tests": ["Serum creatinine", "Liver function test"] },
+      { "name": "Consultation", "tests": ["Physician consultation"] }
+    ],
+    "mrp": 2400,
+    "price": 999,
+    "validUntil": "2027-03-31",
+    "branches": [],
+    "preparation": "Fast for 10 – 12 hours before your visit; water is allowed.",
+    "featured": true
+  },
+  {
+    "slug": "comprehensive-men",
+    "name": "Comprehensive Health Check — Men",
+    "audience": "men",
+    "summary": "A detailed head-to-toe check for men, including heart, thyroid and prostate screening.",
+    "testGroups": [
+      { "name": "Blood", "tests": ["Complete blood count", "ESR", "Blood group"] },
+      { "name": "Diabetes", "tests": ["Fasting blood sugar", "HbA1c"] },
+      { "name": "Heart", "tests": ["Lipid profile", "ECG", "2D Echo"] },
+      { "name": "Kidney & liver", "tests": ["Kidney function test", "Liver function test"] },
+      {
+        "name": "Thyroid & hormones",
+        "tests": ["Thyroid profile (T3, T4, TSH)", "PSA (prostate)"]
+      },
+      { "name": "Imaging", "tests": ["Chest X-ray", "Ultrasound abdomen"] },
+      { "name": "Consultation", "tests": ["Physician consultation", "Diet consultation"] }
+    ],
+    "mrp": 8500,
+    "price": 3999,
+    "validUntil": "2027-03-31",
+    "branches": [],
+    "preparation": "Fast for 10 – 12 hours. Allow about 3 hours for all tests.",
+    "featured": true,
+    "popular": true
+  },
+  {
+    "slug": "comprehensive-women",
+    "name": "Comprehensive Health Check — Women",
+    "audience": "women",
+    "summary": "A detailed check for women with thyroid, bone health, breast and cervical cancer screening.",
+    "testGroups": [
+      { "name": "Blood", "tests": ["Complete blood count", "ESR", "Iron studies"] },
+      { "name": "Diabetes", "tests": ["Fasting blood sugar", "HbA1c"] },
+      { "name": "Heart", "tests": ["Lipid profile", "ECG"] },
+      { "name": "Kidney & liver", "tests": ["Kidney function test", "Liver function test"] },
+      {
+        "name": "Thyroid & bones",
+        "tests": ["Thyroid profile (T3, T4, TSH)", "Vitamin D", "Vitamin B12", "Calcium"]
+      },
+      {
+        "name": "Cancer screening",
+        "tests": ["Pap smear", "Breast examination", "Ultrasound breast"]
+      },
+      { "name": "Consultation", "tests": ["Gynaecologist consultation", "Diet consultation"] }
+    ],
+    "mrp": 9200,
+    "price": 4299,
+    "validUntil": "2027-03-31",
+    "branches": [],
+    "preparation": "Fast for 10 – 12 hours. Please avoid booking during your periods for the Pap smear.",
+    "featured": true
+  },
+  {
+    "slug": "heart-check",
+    "name": "Heart Check",
+    "audience": "everyone",
+    "summary": "For anyone with diabetes, high blood pressure, smoking or a family history of heart disease.",
+    "testGroups": [
+      {
+        "name": "Heart",
+        "tests": ["ECG", "2D Echo", "Treadmill test (TMT)", "Lipid profile", "hs-CRP"]
+      },
+      { "name": "Diabetes", "tests": ["Fasting blood sugar", "HbA1c"] },
+      { "name": "Kidney", "tests": ["Serum creatinine"] },
+      { "name": "Consultation", "tests": ["Cardiologist consultation"] }
+    ],
+    "mrp": 7000,
+    "price": 3499,
+    "validUntil": "2027-03-31",
+    "branches": ["hazratganj-lucknow", "sigra-varanasi"],
+    "preparation": "Fast for 10 – 12 hours. Wear comfortable shoes for the treadmill test."
+  },
+  {
+    "slug": "senior-citizen-check",
+    "name": "Senior Citizen Health Check",
+    "audience": "seniors",
+    "summary": "A gentle, thorough check for people over 60, covering heart, bones, eyes and memory.",
+    "testGroups": [
+      { "name": "Blood", "tests": ["Complete blood count", "ESR"] },
+      { "name": "Diabetes", "tests": ["Fasting blood sugar", "HbA1c"] },
+      { "name": "Heart", "tests": ["Lipid profile", "ECG", "2D Echo"] },
+      {
+        "name": "Kidney & liver",
+        "tests": ["Kidney function test", "Liver function test", "Urine routine"]
+      },
+      { "name": "Bones & vitamins", "tests": ["Vitamin D", "Vitamin B12", "Bone density scan"] },
+      { "name": "Eyes & ears", "tests": ["Eye check-up", "Hearing test"] },
+      { "name": "Consultation", "tests": ["Physician consultation", "Physiotherapy assessment"] }
+    ],
+    "mrp": 9800,
+    "price": 4499,
+    "validUntil": "2027-03-31",
+    "branches": [],
+    "preparation": "Fast for 10 – 12 hours. Bring your current medicines and old reports. A companion is welcome."
+  },
+  {
+    "slug": "diabetes-care-check",
+    "name": "Diabetes Care Check",
+    "audience": "everyone",
+    "summary": "A complete review for people with diabetes, including eyes, kidneys, nerves and feet.",
+    "testGroups": [
+      { "name": "Diabetes", "tests": ["Fasting and post-meal blood sugar", "HbA1c"] },
+      { "name": "Heart", "tests": ["Lipid profile", "ECG"] },
+      { "name": "Kidney", "tests": ["Kidney function test", "Urine microalbumin"] },
+      { "name": "Eyes & feet", "tests": ["Retina check", "Diabetic foot examination"] },
+      { "name": "Consultation", "tests": ["Diabetologist consultation", "Diet consultation"] }
+    ],
+    "mrp": 5600,
+    "price": 2499,
+    "validUntil": "2027-03-31",
+    "branches": [],
+    "preparation": "Fast for 10 – 12 hours; take your diabetes medicines after the fasting sample."
+  }
+]
